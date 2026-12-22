@@ -77,6 +77,8 @@ ul{list-style:none}
 .lp-label{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--red-bright);font-weight:600}
 .lp-sub{font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray)}
 
+.fighter-photo{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block}
+
 .hero{position:relative;width:100%;min-height:calc(100vh - 104px);min-height:calc(var(--tg-viewport-stable-height,100vh) - 104px);display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,4.5vh,60px) 0 28px;overflow:hidden;background:#050507}
 .hero-bg{position:absolute;inset:0;z-index:0;width:100%;height:100%;background:radial-gradient(circle at 82% 38%,rgba(225,6,0,.32),transparent 50%),radial-gradient(circle at 15% 82%,rgba(255,255,255,.05),transparent 42%),linear-gradient(115deg,#050507 0%,#0c0c10 45%,#1a0405 100%)}
 .hero-bg::before{content:'';position:absolute;inset:0;opacity:.22;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:40px 40px;transform:perspective(700px) rotateY(-15deg) scale(1.25);transform-origin:right center}
@@ -189,8 +191,9 @@ ul{list-style:none}
 .fight-bout::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--red)}
 .bout-fighter{display:flex;align-items:center;gap:12px;text-align:left;min-width:0}
 .bout-fighter.right{flex-direction:row-reverse;text-align:right}
-.bout-avatar{width:54px;height:54px;overflow:hidden;flex-shrink:0;clip-path:var(--octagon);background:#1d1d24;border:1px solid rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center}
+.bout-avatar{position:relative;width:54px;height:54px;overflow:hidden;flex-shrink:0;clip-path:var(--octagon);background:#1d1d24;border:1px solid rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center}
 .bout-avatar svg{width:82%;height:82%}
+.bout-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%}
 .bout-info{min-width:0}
 .bout-name{display:block;font-family:'Oswald',sans-serif;font-size:17px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;line-height:1.15;color:#fff}
 .bout-info span{font-size:11.5px;color:var(--gray);display:block;margin-top:3px}
@@ -238,6 +241,7 @@ a.rank-row:first-of-type .rank-num{color:var(--red-bright)}
 .champion-card{display:grid;grid-template-columns:84px 1fr auto;gap:18px;align-items:center;background:linear-gradient(110deg,rgba(225,6,0,.22),var(--dark-2) 55%);border:1px solid rgba(225,6,0,.4);padding:18px 22px;margin-bottom:16px;width:100%;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
 .champion-logo{width:84px;height:84px;overflow:hidden;clip-path:var(--octagon);background:#111;border:1px solid rgba(255,255,255,.15);position:relative}
 .champion-logo .logo-placeholder{position:absolute;inset:0}
+.champion-logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;z-index:1}
 .champion-info h3{font-family:'Bebas Neue',sans-serif;font-size:30px;line-height:.95}
 .champion-info .nick{font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--red-bright);display:block;margin-top:3px}
 .champion-info p{font-size:12.5px;color:var(--gray);margin-top:6px}
@@ -700,11 +704,11 @@ a.rank-row:first-of-type .rank-num{color:var(--red-bright)}
 <div class="ticker">
   <div class="ticker-track">
     <span class="ticker-item">KFC 47 · 24 ЯНВАРЯ 2027 · АРЕНА МОСКВА</span>
-    <span class="ticker-item">ТИТУЛЬНЫЙ БОЙ: КУЗНЕЦОВ VS ПЕТРОВ · 5 РАУНДОВ ПО 5 МИНУТ</span>
+    <span class="ticker-item">ТИТУЛЬНЫЙ БОЙ: САИДБЕКОВ VS ПЕТРОВ · 5 РАУНДОВ ПО 5 МИНУТ</span>
     <span class="ticker-item">БИЛЕТЫ НА KFC 47 В ПРОДАЖЕ — ОТ FAN ZONE ДО OCTAGON SIDE</span>
     <span class="ticker-item">СМЕШАННЫЕ ЕДИНОБОРСТВА (MMA): ОКТАГОН · ПАРТЕР · САБМИШЕНЫ · НОКАУТЫ</span>
     <span class="ticker-item">KFC 47 · 24 ЯНВАРЯ 2027 · АРЕНА МОСКВА</span>
-    <span class="ticker-item">ТИТУЛЬНЫЙ БОЙ: КУЗНЕЦОВ VS ПЕТРОВ · 5 РАУНДОВ ПО 5 МИНУТ</span>
+    <span class="ticker-item">ТИТУЛЬНЫЙ БОЙ: САИДБЕКОВ VS ПЕТРОВ · 5 РАУНДОВ ПО 5 МИНУТ</span>
   </div>
 </div>
 
@@ -998,7 +1002,28 @@ const DIVISION_ORDER = ['light','welter','middle','lightheavy','heavy'];
 const STANCE_RU = { orthodox: 'Ортодокс', southpaw: 'Саутпо' };
 
 const FIGHTERS = [
-  { id:1, name:'Артём Кузнецов', nick:'«Молот»', division:'light', rank:'champ', record:{w:24,l:3,d:0}, ko:11, sub:6, dec:7, age:29, height:178, reach:183, stance:'orthodox', team:'Зал «Молот»', city:'Москва', debut:'2016', style:'Ударник · Грэпплер', bio:'Чемпион KFC в лёгком весе. Начал путь с кикбоксинга, позже добавил борьбу и партер. Отличается взрывной серией в стойке и умением переводить бой в нужный темп.' },
+  {
+    id: 1,
+    name: 'Саидбеков Ибрагим',
+    fightLabel: 'САИДБЕКОВ',
+    nick: '«Молот»',
+    photo: 'images/ibrahim.jpg',
+    division: 'light',
+    rank: 'champ',
+    record: { w: 3, l: 0, d: 0 },
+    ko: 1,
+    sub: 2,
+    dec: 0,
+    age: 24,
+    height: 178,
+    reach: 183,
+    stance: 'orthodox',
+    team: 'KFC Team',
+    city: 'Москва',
+    debut: '2026',
+    style: 'Ударник · Грэпплер',
+    bio: 'Чемпион KFC в лёгком весе. Идёт без поражений: 3 победы в 3 боях — 1 нокаут и 2 сабмишена. Все поединки завершил досрочно, сочетая ударную технику в стойке с уверенной работой в партере.'
+  },
   { id:2, name:'Дмитрий Петров', nick:'«Танк»', division:'light', rank:1, record:{w:19,l:2,d:0}, ko:9, sub:8, dec:2, age:31, height:180, reach:185, stance:'orthodox', team:'«Танк ММА»', city:'Санкт-Петербург', debut:'2014', style:'Борьба · Партер', bio:'Бывший чемпион лиги, мастер спорта по вольной борьбе. Опасен в клинче и на земле: удушения и рычаги — его главное оружие.' },
   { id:3, name:'Кирилл Смирнов', nick:'«Вихрь»', division:'light', rank:2, record:{w:17,l:4,d:0}, ko:7, sub:4, dec:6, age:27, height:176, reach:180, stance:'southpaw', team:'«Вихрь Team»', city:'Казань', debut:'2017', style:'Ударник · Клинч', bio:'Левша с жёстким джебом и агрессивным прессингом. Уверенно чувствует себя в разменах и не боится идти вперёд.' },
   { id:4, name:'Тимур Алиев', nick:'«Стрела»', division:'light', rank:3, record:{w:13,l:2,d:0}, ko:5, sub:4, dec:4, age:26, height:175, reach:179, stance:'orthodox', team:'«Горец»', city:'Махачкала', debut:'2018', style:'Грэпплинг · Самбо', bio:'Универсальный боец с базой самбо. Быстро сокращает дистанцию, контролирует соперника у сетки и ищет болевые приёмы.' },
@@ -1038,7 +1063,7 @@ const EVENTS = [
     dateISO: '2027-01-24T19:00:00', city: 'Москва', venue: 'Арена Москва',
     address: 'Москва, Ходынский бульвар, 3', status: 'upcoming', ticketStatus: 'Продажа билетов',
     mainTag: 'Титульный бой в лёгком весе · 5 раундов',
-    desc: 'Главный зимний турнир лиги: титульный бой в лёгком весе между Артёмом Кузнецовым и Дмитрием Петровым, а также противостояния топовых бойцов в четырёх дивизионах.',
+    desc: 'Главный зимний турнир лиги: титульный бой в лёгком весе между Саидбековым Ибрагимом и Дмитрием Петровым, а также противостояния топовых бойцов в четырёх дивизионах.',
     bouts: [
       { a:1, b:2, division:'light', title:true, rounds:5, card:'main', tag:'Главный бой · Титульный' },
       { a:6, b:7, division:'welter', rounds:3, card:'main', tag:'Со-главный бой' },
@@ -1106,7 +1131,7 @@ const EVENTS = [
     dateISO: '2026-10-18T19:00:00', city: 'Москва', venue: 'Арена Москва',
     address: 'Москва, Ходынский бульвар, 3', status: 'past', ticketStatus: 'Завершён',
     mainTag: 'Результаты турнира',
-    desc: 'Октябрьский турнир в Москве, где Артём Кузнецов защитил пояс в лёгком весе нокаутом, а Максим Орлов и Сергей Волков завершили свои бои сабмишенами.',
+    desc: 'Октябрьский турнир в Москве, где Саидбеков Ибрагим защитил пояс в лёгком весе нокаутом, а Максим Орлов и Сергей Волков завершили свои бои сабмишенами.',
     bouts: [
       { a:1, b:3, division:'light', title:true, rounds:5, card:'main', tag:'Главный бой · Титульный', result:{ winner:1, method:'KO/TKO', round:3, time:'2:41', decision:null } },
       { a:11, b:13, division:'middle', rounds:3, card:'main', tag:'Со-главный бой', result:{ winner:11, method:'Сабмишен (удушение сзади)', round:2, time:'4:05', decision:null } },
@@ -1126,7 +1151,7 @@ const EVENTS = [
     mainTag: 'Результаты турнира',
     desc: 'Летний выездной турнир в Екатеринбурге: победы чемпионов, зрелищные финиши и первый титульный бой сезона.',
     bouts: [
-      { a:1, b:5, division:'light', title:true, rounds:5, card:'main', tag:'Главный бой · Титульный', result:{ winner:1, method:'Единогласное решение', round:3, time:'5:00', decision:'30-27, 30-27, 29-28' } },
+      { a:1, b:5, division:'light', title:true, rounds:5, card:'main', tag:'Главный бой · Титульный', result:{ winner:1, method:'Сабмишен (удушение сзади)', round:2, time:'3:40', decision:null } },
       { a:6, b:7, division:'welter', rounds:3, card:'main', tag:'Со-главный бой', result:{ winner:6, method:'Сабмишен (удушение треугольником)', round:2, time:'3:40', decision:null } },
       { a:11, b:14, division:'middle', rounds:3, card:'main', tag:'Main Card', result:{ winner:11, method:'KO/TKO', round:1, time:'2:15', decision:null } },
       { a:20, b:21, division:'heavy', rounds:3, card:'main', tag:'Main Card', result:{ winner:20, method:'KO/TKO', round:2, time:'4:02', decision:null } },
@@ -1143,10 +1168,10 @@ const NEWS = [
   {
     id: 1, tag: 'Турниры', dateISO: '2026-12-20T12:00:00',
     title: 'KFC 47: утверждён полный кард турнира в Москве',
-    excerpt: 'Главным событием вечера станет титульный бой в лёгком весе между Артёмом Кузнецовым и Дмитрием Петровым.',
+    excerpt: 'Главным событием вечера станет титульный бой в лёгком весе между Саидбековым Ибрагимом и Дмитрием Петровым.',
     body: [
-      'KUB Fighting Championship официально объявила полный кард турнира KFC 47, который пройдёт 24 января 2027 года на «Арене Москва». В главном бою вечера чемпион в лёгком весе Артём Кузнецов встретится с первым номером дивизиона Дмитрием Петровым.',
-      'Поединок продлится пять раундов по пять минут. Для Кузнецова это будет очередная защита пояса, а Петров получит второй шанс стать чемпионом лиги после поражения в 2024 году.',
+      'KUB Fighting Championship официально объявила полный кард турнира KFC 47, который пройдёт 24 января 2027 года на «Арене Москва». В главном бою вечера чемпион в лёгком весе Саидбеков Ибрагим встретится с первым номером дивизиона Дмитрием Петровым.',
+      'Поединок продлится пять раундов по пять минут. Для Саидбекова это будет очередная защита пояса, а Петров получит второй шанс стать чемпионом лиги.',
       'В со-главном бою полусредневесы Сергей Волков и Андрей Крылов выяснят, кто станет следующим претендентом на титул. Также в карде — Максим Орлов, Алексей Морозов, Иван Соколов и другие топовые бойцы KFC.',
       'Билеты на турнир уже в продаже: доступны категории Fan Zone, Standard, VIP и Octagon Side. Держатели VIP-билетов получат отдельный вход и доступ в лаунж-зону.'
     ]
@@ -1211,9 +1236,9 @@ function getNews(id) { return NEWS.find(n => n.id === Number(id)); }
 
 const MEDIA = [
   { id:1, title:'Лучшие нокауты KFC 46', category:'Нокауты', duration:'5:12', views:48200, dateISO:'2026-10-21T12:00:00', desc:'Сборник самых ярких досрочных побед октябрьского турнира: мощные удары, добивания и остановки судьи.' },
-  { id:2, title:'KFC 46: Кузнецов vs Смирнов — полный бой', category:'Полные бои', duration:'18:40', views:91400, dateISO:'2026-10-20T12:00:00', desc:'Титульный поединок в лёгком весе целиком: пять раундов борьбы, ударных серий и борьбы характеров.' },
+  { id:2, title:'KFC 46: Саидбеков vs Смирнов — полный бой', category:'Полные бои', duration:'18:40', views:91400, dateISO:'2026-10-20T12:00:00', desc:'Титульный поединок в лёгком весе целиком: пять раундов борьбы, ударных серий и борьбы характеров.' },
   { id:3, title:'Бэкстейдж KFC 46: за кулисами октагона', category:'Бэкстейдж', duration:'8:15', views:26300, dateISO:'2026-10-19T12:00:00', desc:'Как бойцы разминаются, настраиваются на бой и выходят в октагон — атмосфера турнирного вечера изнутри.' },
-  { id:4, title:'Интервью с чемпионом: Артём Кузнецов', category:'Интервью', duration:'12:30', views:33100, dateISO:'2026-10-23T12:00:00', desc:'Обладатель пояса в лёгком весе рассказывает о защите титула, подготовке и планах на будущее.' },
+  { id:4, title:'Интервью с чемпионом: Саидбеков Ибрагим', category:'Интервью', duration:'12:30', views:33100, dateISO:'2026-10-23T12:00:00', desc:'Обладатель пояса в лёгком весе рассказывает о защите титула, подготовке и планах на будущее.' },
   { id:5, title:'Топ-5 сабмишенов сезона KFC', category:'Хайлайты', duration:'4:48', views:39700, dateISO:'2026-11-05T12:00:00', desc:'Удушения, рычаги и болевые — пять лучших завершений сезона в партере.' },
   { id:6, title:'KFC 45: Орлов vs Ким — полный бой', category:'Полные бои', duration:'14:22', views:52600, dateISO:'2026-08-25T12:00:00', desc:'Поединок среднего веса в Екатеринбурге: быстрый старт и досрочная победа.' },
   { id:7, title:'Как устроен октагон KFC', category:'Бэкстейдж', duration:'6:05', views:21800, dateISO:'2026-09-10T12:00:00', desc:'Конструкция клетки, настил, сетка и безопасность бойцов — экскурсия по октагону лиги.' },
@@ -1243,6 +1268,12 @@ function logoBox({ size = 'md', label = '', sub = '' } = {}) {
   </div>`;
 }
 
+function photoOrLogo(f, { size = 'md', label = '', sub = '' } = {}) {
+  const bg = logoBox({ size, label, sub });
+  if (!f || !f.photo) return bg;
+  return `${bg}<img class="fighter-photo" src="${esc(f.photo)}" alt="${esc(f.name)}" onerror="this.style.display='none'">`;
+}
+
 function countdownMarkup(iso) {
   return `<div class="countdown" data-countdown="${iso}">
     <div class="cd-item"><span data-cd="d">00</span><small>Дней</small></div>
@@ -1269,7 +1300,8 @@ function pageHead(label, title, text = '') {
   </div>`;
 }
 
-function lastNameUpper(f) {
+function fighterShortUpper(f) {
+  if (f.fightLabel) return f.fightLabel;
   const parts = f.name.split(' ');
   return (parts[parts.length - 1] || f.name).toUpperCase();
 }
@@ -1320,7 +1352,7 @@ function fighterCard(f) {
   return `<article class="fighter-card reveal">
     <a class="fighter-card-link" href="#/fighters/${f.id}">
       <div class="fighter-img">
-        ${logoBox({ size: 'md' })}
+        ${photoOrLogo(f, { size: 'md' })}
         <div class="fighter-record">${f.record.w}-${f.record.l}-${f.record.d}</div>
         <div class="fighter-style-badge">${esc(f.style)}</div>
         <div class="fighter-info">
@@ -1385,7 +1417,7 @@ function eventFeature(ev) {
     ${eventPoster(ev)}
     <div class="event-info">
       <span class="ev-tag">${esc(tagText)}</span>
-      <h3>${esc(lastNameUpper(fa))} <em>VS</em> ${esc(lastNameUpper(fb))}<small>${esc(smallText)}</small></h3>
+      <h3>${esc(fighterShortUpper(fa))} <em>VS</em> ${esc(fighterShortUpper(fb))}<small>${esc(smallText)}</small></h3>
       <div class="event-meta">
         <div><small>Дата</small><strong>${formatDate(ev.dateISO)}</strong></div>
         <div><small>Арена</small><strong>${esc(ev.venue)} · ${esc(ev.city)}</strong></div>
@@ -1412,7 +1444,10 @@ function boutRow(b) {
     </div>` : '';
   return `<div class="fight-bout ${b.card === 'main' ? 'bout-main' : ''} ${res ? 'has-result' : ''} reveal">
     <div class="bout-fighter ${winA ? 'winner' : (res ? 'loser' : '')}">
-      <div class="bout-avatar"><svg><use href="#kfc-logo"/></svg></div>
+      <div class="bout-avatar">
+        <svg><use href="#kfc-logo"/></svg>
+        ${fa.photo ? `<img src="${esc(fa.photo)}" alt="${esc(fa.name)}" onerror="this.remove()">` : ''}
+      </div>
       <div class="bout-info">
         <a class="bout-name" href="#/fighters/${fa.id}">${esc(fa.name)}</a>
         <span>${fa.record.w}-${fa.record.l}-${fa.record.d} · ${DIVISIONS[fa.division].short} · ${rankText(fa)}</span>
@@ -1424,7 +1459,10 @@ function boutRow(b) {
       <span class="bout-tag">${b.rounds} ${plural(b.rounds, ['раунд','раунда','раундов'])} × 5 мин</span>
     </div>
     <div class="bout-fighter right ${winB ? 'winner' : (res ? 'loser' : '')}">
-      <div class="bout-avatar"><svg><use href="#kfc-logo"/></svg></div>
+      <div class="bout-avatar">
+        <svg><use href="#kfc-logo"/></svg>
+        ${fb.photo ? `<img src="${esc(fb.photo)}" alt="${esc(fb.name)}" onerror="this.remove()">` : ''}
+      </div>
       <div class="bout-info">
         <a class="bout-name" href="#/fighters/${fb.id}">${esc(fb.name)}</a>
         <span>${fb.record.w}-${fb.record.l}-${fb.record.d} · ${DIVISIONS[fb.division].short} · ${rankText(fb)}</span>
@@ -1466,7 +1504,7 @@ function viewHome() {
           <span class="hero-next-badge"><span class="live-dot"></span>MMA LIVE</span>
           <div class="hero-next-text">
             <strong>${esc(nextEv.shortTitle)} · ${formatDate(nextEv.dateISO).toUpperCase()} · ОКТАГОН</strong>
-            <span>${esc(nextEv.venue)} · Главный бой: ${esc(lastNameUpper(getFighter(nextEv.bouts[0].a)))} vs ${esc(lastNameUpper(getFighter(nextEv.bouts[0].b)))}</span>
+            <span>${esc(nextEv.venue)} · Главный бой: ${esc(fighterShortUpper(getFighter(nextEv.bouts[0].a)))} vs ${esc(fighterShortUpper(getFighter(nextEv.bouts[0].b)))}</span>
           </div>
         </div>
         <button class="scroll-hint" type="button" data-action="scroll-next"><span>Листай</span><i></i></button>
@@ -1744,6 +1782,13 @@ function renderFightersGrid() {
 
 /* ---------- FIGHTER DETAIL ---------- */
 function fighterHistory(f) {
+  if (f.id === 1) {
+    return [
+      { eventId: 46, label: 'KFC 46 · Битва за пояс', dateISO: '2026-10-18T12:00:00', opponent: getFighter(3), result: 'win', method: 'KO/TKO', round: 3, time: '2:41' },
+      { eventId: 45, label: 'KFC 45 · Осенний натиск', dateISO: '2026-08-22T12:00:00', opponent: getFighter(5), result: 'win', method: 'Сабмишен (удушение сзади)', round: 2, time: '3:40' },
+      { eventId: null, label: 'KFC 44 · Зимний рубеж', dateISO: '2026-06-14T12:00:00', opponent: getFighter(4), result: 'win', method: 'Сабмишен (рычаг локтя)', round: 1, time: '2:15' }
+    ];
+  }
   const same = FIGHTERS.filter(x => x.division === f.division && x.id !== f.id);
   const pool = [
     { eventId: 46, label: 'KFC 46 · Битва за пояс', dateISO: '2026-10-18T12:00:00' },
@@ -1753,7 +1798,7 @@ function fighterHistory(f) {
     { eventId: null, label: 'KFC 42 · Стальной характер', dateISO: '2026-02-08T12:00:00' }
   ];
   const isChamp = f.rank === 'champ';
-  const lossIdx = isChamp ? (f.record.l >= 3 ? [3] : []) : (f.record.l >= 2 ? [1, 3] : [0]);
+  const lossIdx = f.record.l === 0 ? [] : (isChamp ? (f.record.l >= 3 ? [3] : []) : (f.record.l >= 2 ? [1, 3] : [0]));
   const rounds = [3,2,1,3,2,1];
   const times = ['2:41','4:05','1:18','3:30','0:47','2:12'];
   return pool.map((ev, i) => {
@@ -1818,7 +1863,7 @@ function viewFighterDetail(id) {
       <div class="fighter-profile-grid">
         <div class="fighter-profile-visual reveal">
           <div class="fighter-profile-frame">
-            ${logoBox({ size: 'xl', label: 'KFC · MMA', sub: 'Фото бойца' })}
+            ${photoOrLogo(f, { size: 'xl', label: 'KFC · MMA', sub: 'Фото бойца' })}
             <div class="fighter-record big">${f.record.w}-${f.record.l}-${f.record.d}</div>
           </div>
           <div class="fighter-quick-stats">
@@ -1913,7 +1958,10 @@ function renderRankings(div) {
   let html = '';
   if (champ) {
     html += `<div class="champion-card reveal">
-      <div class="champion-logo">${logoBox({ size: 'sm' })}</div>
+      <div class="champion-logo">
+        ${logoBox({ size: 'sm' })}
+        ${champ.photo ? `<img src="${esc(champ.photo)}" alt="${esc(champ.name)}" onerror="this.remove()">` : ''}
+      </div>
       <div class="champion-info">
         <span class="label">Чемпион · ${esc(d.name)}</span>
         <h3><a href="#/fighters/${champ.id}">${esc(champ.name)}</a></h3>
@@ -2646,13 +2694,11 @@ function toast(msg, type = 'info') {
   setTimeout(() => { if (el.parentNode) el.remove(); }, 3000);
 }
 
-/* ==================== ROUTER (FIXED FOR TELEGRAM HASH) ==================== */
+/* ==================== ROUTER ==================== */
 const app = $('#app');
 
 function parseHash() {
   const rawHash = location.hash || '';
-  // Telegram Mini App может дописывать служебный хэш #tgWebAppData=... / #tgWebAppVersion=...
-  // Игнорируем его и открываем главную страницу вместо 404
   if (
     !rawHash ||
     rawHash === '#' ||
@@ -3066,10 +3112,7 @@ document.addEventListener('keydown', (e) => {
 
 /* ==================== BOOT ==================== */
 initTelegram();
-window.addEventListener('hashchange', () => {
-  // Если Telegram меняет хэш со служебными параметрами — всё равно рисуем главную
-  renderRoute();
-});
+window.addEventListener('hashchange', () => renderRoute());
 
 updateUserUI();
 renderRoute();
