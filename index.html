@@ -1,0 +1,3455 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KFC — KUB Fighting Championship | Лига смешанных единоборств (ММА)</title>
+<meta name="description" content="KUB Fighting Championship (KFC) — профессиональная лига смешанных единоборств (MMA). Турниры в октагоне, рейтинги дивизионов, кард боёв, билеты и новости.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============ RESET & BASE ============ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  background:#070709;color:#fff;overflow-x:hidden;width:100%;
+  -webkit-font-smoothing:antialiased;
+}
+body.modal-open{overflow:hidden}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+ul{list-style:none}
+.hidden{display:none!important}
+
+:root{
+  --red:#E10600;
+  --red-bright:#ff1e14;
+  --red-dark:#A80400;
+  --red-soft:rgba(225,6,0,.16);
+  --white:#ffffff;
+  --silver:#d4d8de;
+  --black:#070709;
+  --dark:#0e0e11;
+  --dark-2:#141418;
+  --dark-3:#1b1b21;
+  --gray:#8a8d96;
+  --gray-light:#c6c9d2;
+  --border:rgba(255,255,255,.09);
+  --container:100%;
+  --pad-x:clamp(18px, 3.2vw, 64px);
+  --octagon:polygon(29% 0%, 71% 0%, 100% 29%, 100% 71%, 71% 100%, 29% 100%, 0% 71%, 0% 29%);
+  --cut:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
+}
+
+/* ПОЛНАЯ ШИРИНА ОТ ЛЕВОГО ДО ПРАВОГО КРАЯ */
+.container{
+  width:100%;max-width:none;margin:0 auto;
+  padding-left:var(--pad-x);padding-right:var(--pad-x);
+}
+
+/* ============ SCROLL PROGRESS ============ */
+.scroll-progress{
+  position:fixed;top:0;left:0;height:3px;width:0%;
+  background:linear-gradient(90deg,var(--red),#fff);z-index:1000;
+  transition:width .1s linear;box-shadow:0 0 12px var(--red);
+}
+
+/* ============ TOP TICKER ============ */
+.ticker{
+  background:var(--red);overflow:hidden;position:relative;z-index:90;
+  height:38px;display:flex;align-items:center;width:100%;
+  border-bottom:1px solid rgba(255,255,255,.15);
+}
+.ticker-track{
+  display:flex;gap:60px;white-space:nowrap;
+  animation:ticker 38s linear infinite;padding-left:100%;
+}
+.ticker-track:hover{animation-play-state:paused}
+.ticker-item{
+  font-family:'Oswald',sans-serif;font-size:13px;font-weight:600;
+  text-transform:uppercase;letter-spacing:.12em;
+  display:flex;align-items:center;gap:10px;
+}
+.ticker-item::before{content:'⬢';font-size:11px;opacity:.85}
+@keyframes ticker{to{transform:translateX(-100%)}}
+
+/* ============ SVG LOGO ============ */
+.logo-svg{
+  width:54px;height:54px;flex:0 0 54px;
+  aspect-ratio:1/1;display:block;
+  filter:drop-shadow(0 2px 10px rgba(225,6,0,.35));
+  transition:transform .3s;
+}
+a:hover .logo-svg{transform:scale(1.05)}
+
+/* ============ NAV ============ */
+.nav{
+  position:sticky;top:0;z-index:80;width:100%;
+  background:rgba(7,7,9,.88);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+  transition:background .3s;
+}
+.nav-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  height:84px;gap:20px;width:100%;
+}
+.brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.brand-text{display:flex;flex-direction:column;line-height:1;text-align:left}
+.brand-text strong{
+  font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:.04em;
+}
+.brand-text strong span{color:var(--red)}
+.brand-text small{
+  font-family:'Oswald',sans-serif;font-size:9.5px;font-weight:600;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--gray);margin-top:2px;
+}
+.nav-links{display:flex;gap:clamp(4px, 1vw, 18px);align-items:center}
+.nav-links a{
+  font-family:'Oswald',sans-serif;font-size:14px;font-weight:500;
+  text-transform:uppercase;letter-spacing:.09em;
+  padding:10px 12px;position:relative;color:var(--gray-light);
+  transition:color .25s;white-space:nowrap;
+}
+.nav-links a::after{
+  content:'';position:absolute;left:12px;right:12px;bottom:4px;
+  height:2px;background:var(--red);transform:scaleX(0);
+  transform-origin:left;transition:transform .3s;
+}
+.nav-links a:hover,.nav-links a.active{color:#fff}
+.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1)}
+.mobile-account{display:none!important}
+
+.nav-right{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.nav-user{
+  font-family:'Oswald',sans-serif;font-size:13px;font-weight:600;
+  text-transform:uppercase;letter-spacing:.08em;color:var(--gray-light);
+  padding:10px 14px;border:1px solid var(--border);transition:all .25s;
+  display:flex;align-items:center;gap:7px;white-space:nowrap;
+}
+.nav-user:hover{border-color:var(--red);color:#fff}
+.user-dot{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red)}
+
+.nav-cta{
+  background:var(--red);color:#fff;
+  font-family:'Oswald',sans-serif;font-size:14px;font-weight:600;
+  text-transform:uppercase;letter-spacing:.08em;
+  padding:12px 24px;clip-path:var(--cut);
+  transition:background .25s,transform .25s;white-space:nowrap;
+}
+.nav-cta:hover{background:var(--red-dark);transform:translateY(-2px)}
+
+.burger{display:none;flex-direction:column;gap:5px;padding:8px}
+.burger span{width:24px;height:2px;background:#fff;transition:.3s}
+.burger.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.active span:nth-child(2){opacity:0}
+.burger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ============ LOGO PLACEHOLDER (ALL IMAGES = LOGO) ============ */
+.logo-placeholder{
+  position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;
+  width:100%;height:100%;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(225,6,0,.38), transparent 55%),
+    radial-gradient(circle at 80% 85%, rgba(255,255,255,.08), transparent 45%),
+    linear-gradient(145deg,#17171f 0%,#09090c 60%,#1c0404 100%);
+}
+.logo-placeholder .cage-mesh{position:absolute;inset:0;width:100%;height:100%;opacity:.28;pointer-events:none}
+.logo-placeholder .lp-inner{
+  position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:8px;text-align:center;padding:14px;
+}
+.logo-placeholder .lp-logo{
+  width:var(--lp-size,110px);height:var(--lp-size,110px);
+  filter:drop-shadow(0 12px 30px rgba(225,6,0,.45));
+}
+.lp-sm{--lp-size:64px}
+.lp-md{--lp-size:96px}
+.lp-lg{--lp-size:124px}
+.lp-xl{--lp-size:clamp(130px, 12vw, 180px)}
+.lp-label{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--red-bright);font-weight:600}
+.lp-sub{font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray)}
+
+/* ============ HERO (FULL WIDTH, WITHOUT EXTRA LOGO PANEL) ============ */
+.hero{
+  position:relative;width:100%;min-height:calc(100vh - 122px);
+  display:flex;flex-direction:column;justify-content:center;
+  padding:clamp(36px, 4.5vh, 64px) 0 32px;overflow:hidden;background:#050507;
+}
+.hero-bg{position:absolute;inset:0;z-index:0;width:100%;height:100%;
+  background:
+    radial-gradient(circle at 82% 38%, rgba(225,6,0,.32), transparent 50%),
+    radial-gradient(circle at 15% 82%, rgba(255,255,255,.05), transparent 42%),
+    linear-gradient(115deg, #050507 0%, #0c0c10 45%, #1a0405 100%);
+}
+.hero-bg::before{
+  content:'';position:absolute;inset:0;opacity:.22;
+  background-image:
+    linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px);
+  background-size:40px 40px;
+  transform:perspective(700px) rotateY(-15deg) scale(1.25);
+  transform-origin:right center;
+}
+.hero-bg::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(0deg,rgba(7,7,9,.98) 0%,transparent 42%),
+             linear-gradient(90deg,rgba(7,7,9,.92) 0%,rgba(7,7,9,.52) 58%,rgba(7,7,9,.24) 100%);
+}
+.hero-grid{
+  position:relative;z-index:2;
+  display:flex;flex-direction:column;align-items:flex-start;
+  width:100%;gap:0;
+}
+.hero-content{text-align:left;min-width:0;max-width:1040px}
+.hero-label{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:'Oswald',sans-serif;font-size:13px;font-weight:600;
+  text-transform:uppercase;letter-spacing:.22em;color:var(--red-bright);
+  margin-bottom:14px;
+}
+.hero-label::before{content:'';width:34px;height:2px;background:var(--red)}
+.hero-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(92px, 13vw, 224px);line-height:.82;
+  letter-spacing:.01em;text-shadow:0 0 90px rgba(225,6,0,.36);
+  margin-left:-4px;
+}
+.hero-title span{color:var(--red)}
+.hero-sub{
+  font-family:'Oswald',sans-serif;
+  font-size:clamp(15px, 1.7vw, 23px);font-weight:500;
+  text-transform:uppercase;letter-spacing:.26em;
+  color:var(--silver);margin-top:12px;
+}
+.hero-desc{max-width:780px;margin-top:22px;font-size:clamp(15px, 1.05vw, 18px);line-height:1.68;color:var(--gray-light)}
+.hero-desc strong{color:#fff}
+.hero-actions{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap;justify-content:flex-start}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  font-family:'Oswald',sans-serif;font-size:15px;font-weight:600;
+  text-transform:uppercase;letter-spacing:.08em;
+  padding:17px 36px;transition:all .3s;clip-path:var(--cut);
+  cursor:pointer;text-align:center;
+}
+.btn-sm{padding:12px 20px;font-size:13px}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 10px 40px -10px rgba(225,6,0,.8)}
+.btn-red:hover{background:var(--red-dark);transform:translateY(-3px);box-shadow:0 16px 50px -10px rgba(225,6,0,.95)}
+.btn-outline{border:2px solid rgba(255,255,255,.28);color:#fff;background:rgba(0,0,0,.3)}
+.btn-outline:hover{border-color:var(--red);background:var(--red-soft);transform:translateY(-3px)}
+
+.hero-bottom{
+  position:relative;z-index:2;margin-top:clamp(34px, 5vh, 56px);padding-top:24px;
+  border-top:1px solid rgba(255,255,255,.1);width:100%;
+  display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap;
+}
+.hero-next{display:flex;align-items:center;gap:16px;text-align:left}
+.hero-next-badge{
+  display:flex;align-items:center;gap:8px;
+  font-family:'Oswald',sans-serif;font-size:12px;font-weight:600;
+  letter-spacing:.14em;text-transform:uppercase;
+  background:var(--red);padding:7px 13px;clip-path:var(--cut);flex-shrink:0;
+}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#fff;animation:pulse 1.4s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+.hero-next-text{text-align:left}
+.hero-next-text strong{display:block;font-family:'Bebas Neue',sans-serif;font-size:clamp(24px,2.4vw,34px);letter-spacing:.03em;line-height:1.1}
+.hero-next-text span{font-size:14px;color:var(--gray);letter-spacing:.04em}
+.scroll-hint{
+  display:flex;flex-direction:column;align-items:flex-start;gap:8px;
+  font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--gray);background:none;border:none;padding:0;
+}
+.scroll-hint i{width:1px;height:38px;background:linear-gradient(var(--red),transparent);animation:scrollLine 1.8s infinite}
+@keyframes scrollLine{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ============ SECTION HEADINGS ============ */
+.section{position:relative;padding:clamp(56px, 5.5vw, 96px) 0;width:100%}
+.section-head{margin-bottom:clamp(28px, 3.2vw, 46px);position:relative;text-align:left}
+.section-head .label,.label{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:'Oswald',sans-serif;font-size:13px;font-weight:600;
+  text-transform:uppercase;letter-spacing:.22em;color:var(--red-bright);
+  margin-bottom:12px;
+}
+.section-head .label::before,.label::before{content:'';width:28px;height:2px;background:var(--red)}
+.section-head h2{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(40px, 4.8vw, 76px);line-height:.95;letter-spacing:.01em;
+}
+.section-head p{color:var(--gray);max-width:700px;margin-top:14px;font-size:15px;line-height:1.65}
+.section-head .head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.link-more{
+  font-family:'Oswald',sans-serif;font-size:14px;font-weight:600;
+  text-transform:uppercase;letter-spacing:.1em;color:var(--red-bright);
+  display:inline-flex;align-items:center;gap:8px;transition:gap .25s;
+}
+.link-more:hover{gap:14px}
+
+.page-head{padding-top:8px;margin-bottom:36px;text-align:left}
+.page-head h1{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(46px, 6vw, 92px);line-height:.92;letter-spacing:.01em;
+}
+.page-head p{color:var(--gray);max-width:760px;margin-top:14px;font-size:15px;line-height:1.65}
+.breadcrumbs{
+  display:flex;align-items:center;gap:9px;flex-wrap:wrap;
+  font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--gray);margin-bottom:24px;
+}
+.breadcrumbs a{color:var(--gray-light);transition:color .2s}
+.breadcrumbs a:hover{color:var(--red-bright)}
+.breadcrumbs .sep{opacity:.4}
+.breadcrumbs .current{color:#fff}
+
+/* ============ NEXT EVENT / EVENT FEATURE ============ */
+.next-event{background:var(--dark);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.event-feature{
+  display:grid;grid-template-columns:minmax(0, .95fr) minmax(0, 1.05fr);gap:0;width:100%;
+  border:1px solid var(--border);background:var(--dark-2);
+  position:relative;overflow:hidden;
+  clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px);
+}
+.event-feature::before{
+  content:'';position:absolute;top:0;left:0;width:4px;height:100%;
+  background:linear-gradient(var(--red),#fff);z-index:3;
+}
+.event-poster{
+  position:relative;min-height:clamp(420px, 36vw, 580px);height:100%;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:space-between;padding:clamp(20px, 2vw, 28px);
+}
+.event-poster > .logo-placeholder{position:absolute;inset:0;z-index:1}
+.event-poster::after{
+  content:'';position:absolute;inset:0;z-index:2;
+  background:linear-gradient(90deg,transparent 48%,rgba(20,20,24,.88) 100%),
+             linear-gradient(0deg,rgba(7,7,9,.85) 0%,transparent 50%);
+  pointer-events:none;
+}
+.event-poster-top{position:relative;z-index:3;text-align:left}
+.event-num{
+  font-family:'Bebas Neue',sans-serif;font-size:clamp(62px, 5.6vw, 96px);line-height:.8;color:#fff;
+  text-shadow:0 4px 30px rgba(0,0,0,.85);
+}
+.event-num span{
+  display:block;font-family:'Oswald',sans-serif;font-size:12px;font-weight:600;
+  letter-spacing:.2em;color:var(--red-bright);margin-bottom:4px;
+}
+.poster-discipline{
+  display:inline-block;margin-top:10px;
+  font-family:'Oswald',sans-serif;font-size:11px;font-weight:600;
+  letter-spacing:.16em;text-transform:uppercase;
+  color:#fff;background:rgba(225,6,0,.92);padding:5px 10px;
+}
+.poster-bottom{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.poster-logo{
+  display:flex;align-items:center;gap:12px;
+  background:rgba(7,7,9,.88);padding:9px 14px;border:1px solid var(--border);
+  clip-path:var(--cut);
+}
+.poster-logo .logo-svg{width:44px;height:44px;flex:0 0 44px}
+.poster-logo strong{font-family:'Bebas Neue',sans-serif;font-size:17px;display:block;line-height:1;letter-spacing:.03em}
+.poster-logo span{font-size:10px;color:var(--red-bright);letter-spacing:.12em;text-transform:uppercase}
+.poster-cage-tag{
+  font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--silver);
+  border-left:2px solid var(--red);padding-left:10px;text-align:left;
+}
+.event-info{
+  padding:clamp(24px, 2.8vw, 48px);
+  display:flex;flex-direction:column;justify-content:center;
+  position:relative;z-index:2;text-align:left;align-items:flex-start;
+}
+.event-info .ev-tag{
+  display:inline-block;background:var(--red);color:#fff;
+  font-family:'Oswald',sans-serif;font-size:12px;font-weight:600;
+  letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;margin-bottom:16px;width:max-content;
+}
+.event-info h3{
+  font-family:'Bebas Neue',sans-serif;font-size:clamp(36px, 4.2vw, 68px);
+  line-height:.95;letter-spacing:.01em;text-align:left;
+}
+.event-info h3 em{font-style:normal;color:var(--red)}
+.event-info h3 small{
+  display:block;font-family:'Oswald',sans-serif;font-size:13px;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--gray);margin-top:8px;font-weight:500;
+}
+.event-meta{
+  display:flex;gap:clamp(18px, 2.2vw, 36px);flex-wrap:wrap;margin-top:18px;
+  padding-bottom:20px;border-bottom:1px solid var(--border);width:100%;justify-content:flex-start;
+}
+.event-meta div{display:flex;flex-direction:column;gap:4px;text-align:left}
+.event-meta small{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gray)}
+.event-meta strong{font-size:15px;font-weight:600}
+
+.countdown{
+  display:flex;align-items:center;gap:0;margin-top:22px;width:100%;
+  background:rgba(255,255,255,.03);border:1px solid var(--border);
+  padding:12px clamp(14px, 1.6vw, 22px);clip-path:var(--cut);justify-content:flex-start;
+}
+.cd-item{display:flex;align-items:baseline;gap:6px;padding:0 clamp(12px, 1.5vw, 22px);border-left:1px solid var(--border);text-align:left}
+.cd-item:first-child{padding-left:0;border-left:none}
+.cd-item span{font-family:'Bebas Neue',sans-serif;font-size:32px;line-height:1;color:#fff;min-width:34px}
+.cd-item small{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gray)}
+
+/* ============ TOOLBAR / FILTERS ============ */
+.toolbar{
+  display:flex;justify-content:space-between;align-items:center;gap:18px;
+  flex-wrap:wrap;margin-bottom:28px;width:100%;
+}
+.filter-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.filter-tab{
+  font-family:'Oswald',sans-serif;font-size:13px;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;padding:11px 18px;
+  border:1px solid var(--border);color:var(--gray-light);
+  transition:all .25s;clip-path:var(--cut);background:rgba(255,255,255,.02);
+}
+.filter-tab:hover{border-color:rgba(225,6,0,.55);color:#fff}
+.filter-tab.active{background:var(--red);border-color:var(--red);color:#fff}
+.search-input{
+  min-width:260px;flex:0 1 340px;padding:12px 16px;
+  background:var(--dark-2);border:1px solid var(--border);color:#fff;
+  font-family:'Inter',sans-serif;font-size:14px;outline:none;transition:border-color .2s;
+}
+.search-input:focus{border-color:var(--red)}
+.search-input::placeholder{color:var(--gray)}
+.toolbar-right{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.events-count{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray)}
+
+/* ============ EVENTS GRID / CARDS ============ */
+.events-grid{display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:clamp(16px, 1.6vw, 26px);width:100%}
+.event-card{
+  position:relative;overflow:hidden;background:var(--dark-2);min-width:0;
+  border:1px solid var(--border);transition:transform .35s,border-color .35s;
+  display:flex;flex-direction:column;
+  clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);
+}
+.event-card:hover{transform:translateY(-8px);border-color:rgba(225,6,0,.55)}
+.event-card-link{display:flex;flex-direction:column;height:100%}
+.event-card-img{position:relative;aspect-ratio:4/3;overflow:hidden}
+.event-card-img > .logo-placeholder{position:absolute;inset:0}
+.event-card-img::after{content:'';position:absolute;inset:0;z-index:2;background:linear-gradient(0deg,rgba(7,7,9,.92),transparent 60%);pointer-events:none}
+.event-date{
+  position:absolute;top:16px;left:16px;z-index:3;
+  background:var(--red);text-align:center;padding:8px 12px;min-width:60px;clip-path:var(--cut);
+}
+.event-date strong{display:block;font-family:'Bebas Neue',sans-serif;font-size:28px;line-height:1}
+.event-date span{display:block;font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.event-status-badge{
+  position:absolute;top:16px;right:16px;z-index:3;
+  font-family:'Oswald',sans-serif;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  background:rgba(7,7,9,.86);border:1px solid rgba(255,255,255,.18);padding:5px 9px;color:var(--silver);
+}
+.event-status-badge.past{color:var(--red-bright);border-color:rgba(225,6,0,.45)}
+.event-card-body{padding:clamp(18px, 1.6vw, 24px);position:relative;z-index:3;text-align:left;display:flex;flex-direction:column;flex:1}
+.event-card-body h3{
+  font-family:'Bebas Neue',sans-serif;font-size:clamp(24px, 1.8vw, 30px);line-height:1.02;
+  letter-spacing:.01em;margin-bottom:10px;
+}
+.event-card-body .ev-loc{font-size:13px;color:var(--gray);display:flex;align-items:center;gap:8px}
+.event-card-body .ev-loc::before{content:'';width:6px;height:6px;background:var(--red);border-radius:50%;flex-shrink:0}
+.event-card-foot{
+  padding-top:15px;margin-top:18px;border-top:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;
+  font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gray);
+}
+.event-card-foot .status{color:var(--red-bright);font-weight:600}
+.empty-state{
+  grid-column:1/-1;text-align:center;padding:56px 24px;border:1px dashed var(--border);
+  background:var(--dark-2);color:var(--gray);font-size:15px;
+}
+.empty-state strong{display:block;font-family:'Bebas Neue',sans-serif;font-size:28px;color:#fff;margin-bottom:8px;letter-spacing:.02em}
+
+/* ============ FIGHT CARD / BOUTS ============ */
+.fight-card-section{background:#09090c;border-bottom:1px solid var(--border)}
+.fight-card-list{display:flex;flex-direction:column;gap:14px;width:100%}
+.fight-bout{
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;width:100%;
+  background:var(--dark-2);border:1px solid var(--border);
+  padding:20px clamp(18px, 2vw, 30px);transition:border-color .3s,transform .3s;
+  position:relative;overflow:hidden;
+}
+.fight-bout:hover{border-color:rgba(225,6,0,.55);transform:translateX(4px)}
+.fight-bout::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--red);
+  transform:scaleY(0);transition:transform .3s;
+}
+.fight-bout:hover::before{transform:scaleY(1)}
+.bout-fighter{display:flex;align-items:center;gap:16px;text-align:left;min-width:0}
+.bout-fighter.right{flex-direction:row-reverse;text-align:right}
+.bout-avatar{
+  width:64px;height:64px;overflow:hidden;flex-shrink:0;
+  clip-path:var(--octagon);background:#1d1d24;border:1px solid rgba(255,255,255,.15);
+  display:flex;align-items:center;justify-content:center;
+}
+.bout-avatar svg{width:82%;height:82%}
+.bout-info{min-width:0}
+.bout-name{
+  display:block;font-family:'Oswald',sans-serif;font-size:20px;font-weight:600;
+  letter-spacing:.02em;text-transform:uppercase;line-height:1.15;transition:color .2s;
+}
+.bout-name:hover{color:var(--red-bright)}
+.bout-info span{font-size:12px;color:var(--gray);letter-spacing:.04em;display:block;margin-top:3px}
+.bout-vs{display:flex;flex-direction:column;align-items:center;gap:4px;padding:0 10px}
+.bout-vs .vs-badge{font-family:'Bebas Neue',sans-serif;font-size:32px;line-height:1;color:var(--red)}
+.bout-vs .bout-tag{
+  font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--gray);white-space:nowrap;
+}
+.bout-main .bout-name{font-size:23px;color:#fff}
+.bout-fighter.winner .bout-name{color:#fff}
+.bout-fighter.loser{opacity:.6}
+.bout-result{
+  grid-column:1/-1;display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  padding-top:14px;margin-top:2px;border-top:1px dashed rgba(255,255,255,.14);
+  font-size:13px;color:var(--gray-light);
+}
+.result-badge{
+  font-family:'Oswald',sans-serif;font-size:11px;font-weight:600;letter-spacing:.12em;
+  text-transform:uppercase;background:var(--red);color:#fff;padding:4px 9px;
+}
+.bout-result strong{color:#fff}
+
+/* ============ FIGHTERS ============ */
+.fighters{background:var(--dark);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.fighters-grid{display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:clamp(16px, 1.6vw, 26px);width:100%}
+.fighter-card{
+  position:relative;background:var(--dark-2);border:1px solid var(--border);min-width:0;
+  overflow:hidden;transition:border-color .35s,transform .35s;
+}
+.fighter-card:hover{border-color:var(--red);transform:translateY(-6px)}
+.fighter-card-link{display:block}
+.fighter-img{position:relative;aspect-ratio:3/3.6;overflow:hidden}
+.fighter-img > .logo-placeholder{position:absolute;inset:0}
+.fighter-img::after{
+  content:'';position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(0deg,rgba(7,7,9,.98) 0%,rgba(7,7,9,.25) 50%,transparent 75%);
+}
+.fighter-record{
+  position:absolute;top:14px;right:14px;z-index:3;
+  font-family:'Oswald',sans-serif;font-size:13px;font-weight:600;
+  letter-spacing:.06em;background:rgba(225,6,0,.94);
+  padding:6px 12px;clip-path:var(--cut);
+}
+.fighter-record.big{font-size:18px;padding:9px 16px}
+.fighter-style-badge{
+  position:absolute;top:14px;left:14px;z-index:3;
+  font-family:'Oswald',sans-serif;font-size:10px;font-weight:600;
+  letter-spacing:.14em;text-transform:uppercase;
+  background:rgba(7,7,9,.85);border:1px solid rgba(255,255,255,.2);
+  padding:5px 10px;color:var(--silver);
+}
+.fighter-info{position:absolute;bottom:0;left:0;right:0;padding:20px;z-index:3;text-align:left}
+.fighter-info h3{font-family:'Bebas Neue',sans-serif;font-size:clamp(25px, 1.9vw, 31px);line-height:.95;letter-spacing:.02em}
+.fighter-info .nick{
+  font-family:'Oswald',sans-serif;font-size:12px;font-weight:500;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--red-bright);
+  margin-top:4px;display:block;
+}
+.fighter-meta{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  margin-top:13px;padding-top:11px;border-top:1px solid rgba(255,255,255,.12);
+  font-size:12px;color:var(--gray-light);
+}
+.fighter-meta .rank{font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:.06em;color:#fff;white-space:nowrap}
+.fighter-card::after{content:'';position:absolute;bottom:0;left:0;height:3px;width:0;background:var(--red);transition:width .4s;z-index:4}
+.fighter-card:hover::after{width:100%}
+
+/* ============ RANKINGS ============ */
+.rankings{background:var(--dark);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.rank-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.rank-tab{
+  font-family:'Oswald',sans-serif;font-size:13px;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;padding:12px 20px;
+  border:1px solid var(--border);color:var(--gray-light);
+  transition:all .25s;clip-path:var(--cut);
+}
+.rank-tab:hover{border-color:rgba(225,6,0,.55);color:#fff}
+.rank-tab.active{background:var(--red);border-color:var(--red);color:#fff}
+.rank-table{border:1px solid var(--border);background:var(--dark-2);width:100%}
+.rank-head{
+  display:grid;grid-template-columns:64px 1.4fr 140px 220px 100px;gap:16px;
+  padding:15px clamp(16px, 1.8vw, 26px);border-bottom:1px solid var(--border);
+  font-family:'Oswald',sans-serif;font-size:11px;font-weight:600;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--gray);text-align:left;
+}
+a.rank-row{
+  display:grid;grid-template-columns:64px 1.4fr 140px 220px 100px;gap:16px;
+  padding:17px clamp(16px, 1.8vw, 26px);align-items:center;
+  border-bottom:1px solid var(--border);transition:background .25s;text-align:left;
+}
+a.rank-row:last-child{border-bottom:none}
+a.rank-row:hover{background:rgba(225,6,0,.08)}
+.rank-num{font-family:'Bebas Neue',sans-serif;font-size:32px;line-height:1;color:var(--gray)}
+a.rank-row:first-of-type .rank-num{color:var(--red-bright)}
+.rank-fighter{display:flex;flex-direction:column;gap:3px}
+.rank-fighter strong{font-family:'Oswald',sans-serif;font-size:18px;font-weight:600;letter-spacing:.02em;text-transform:uppercase}
+.rank-fighter span{font-size:12px;color:var(--gray);letter-spacing:.04em}
+.rank-record{font-family:'Oswald',sans-serif;font-size:15px;font-weight:500;color:var(--gray-light)}
+.rank-finish{font-size:13px;color:var(--gray)}
+.rank-points{font-family:'Bebas Neue',sans-serif;font-size:26px;line-height:1;color:#fff;text-align:right}
+
+.champion-card{
+  display:grid;grid-template-columns:96px 1fr auto;gap:22px;align-items:center;
+  background:linear-gradient(110deg,rgba(225,6,0,.22),var(--dark-2) 55%);
+  border:1px solid rgba(225,6,0,.4);padding:22px 26px;margin-bottom:18px;width:100%;
+  clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px);
+}
+.champion-logo{
+  width:96px;height:96px;overflow:hidden;clip-path:var(--octagon);
+  background:#111;border:1px solid rgba(255,255,255,.15);position:relative;
+}
+.champion-logo .logo-placeholder{position:absolute;inset:0}
+.champion-info .label{margin-bottom:6px}
+.champion-info h3{font-family:'Bebas Neue',sans-serif;font-size:34px;line-height:.95;letter-spacing:.02em}
+.champion-info h3 a:hover{color:var(--red-bright)}
+.champion-info .nick{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--red-bright);display:block;margin-top:4px}
+.champion-info p{font-size:13px;color:var(--gray);margin-top:8px}
+.champion-actions{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.champion-record{font-family:'Bebas Neue',sans-serif;font-size:30px;line-height:1;color:#fff}
+.rank-note{
+  margin-top:24px;padding:18px 22px;border-left:3px solid var(--red);
+  background:rgba(255,255,255,.03);font-size:13px;line-height:1.6;color:var(--gray);
+}
+.rankings-preview-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px, 4vw, 64px);align-items:center;width:100%}
+.rank-preview-card{border:1px solid var(--border);background:var(--dark-2);padding:8px}
+.mini-rank-row{
+  display:grid;grid-template-columns:42px 1fr auto;gap:12px;align-items:center;
+  padding:13px 16px;border-bottom:1px solid var(--border);
+}
+.mini-rank-row:last-child{border-bottom:none}
+.mini-rank-row .rnum{font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--gray);line-height:1}
+.mini-rank-row:first-child .rnum{color:var(--red-bright)}
+.mini-rank-row strong{font-family:'Oswald',sans-serif;font-size:16px;font-weight:600;text-transform:uppercase;letter-spacing:.02em;display:block}
+.mini-rank-row small{font-size:11px;color:var(--gray)}
+.mini-rank-row .rrec{font-family:'Oswald',sans-serif;font-size:13px;color:var(--gray-light)}
+
+/* ============ NEWS ============ */
+.news-grid{display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:clamp(16px, 1.6vw, 26px);width:100%}
+.news-card{
+  background:var(--dark-2);border:1px solid var(--border);min-width:0;
+  overflow:hidden;transition:border-color .35s,transform .35s;
+  display:flex;flex-direction:column;text-align:left;
+}
+.news-card:hover{border-color:rgba(225,6,0,.55);transform:translateY(-6px)}
+.news-card-link{display:flex;flex-direction:column;height:100%}
+.news-img{aspect-ratio:16/10;overflow:hidden;position:relative}
+.news-img > .logo-placeholder{position:absolute;inset:0}
+.news-body{padding:clamp(18px, 1.6vw, 24px);display:flex;flex-direction:column;flex:1}
+.news-tag{font-family:'Oswald',sans-serif;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--red-bright);margin-bottom:10px}
+.news-body h3{font-family:'Oswald',sans-serif;font-size:clamp(18px, 1.4vw, 22px);font-weight:600;line-height:1.3;margin-bottom:10px}
+.news-body p{font-size:14px;line-height:1.6;color:var(--gray);flex:1}
+.news-date{
+  margin-top:16px;padding-top:14px;border-top:1px solid var(--border);
+  font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gray);
+}
+.news-banner{position:relative;aspect-ratio:21/9;border:1px solid var(--border);overflow:hidden;margin-bottom:28px}
+.news-banner > .logo-placeholder{position:absolute;inset:0}
+.article{max-width:960px;margin:0 auto;text-align:left}
+.article h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(36px, 4.6vw, 64px);line-height:.95;letter-spacing:.01em;margin-bottom:14px}
+.article-meta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.article-meta .news-tag{margin:0}
+.article-meta time{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray)}
+.article-body p{font-size:16px;line-height:1.8;color:var(--gray-light);margin-bottom:18px}
+.article-body p:first-of-type::first-letter{
+  font-family:'Bebas Neue',sans-serif;font-size:54px;float:left;line-height:.8;
+  padding:6px 10px 0 0;color:var(--red);
+}
+.article-actions{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0 44px}
+
+/* ============ MEDIA ============ */
+.media-grid{display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:clamp(14px, 1.4vw, 22px);width:100%}
+.media-card{
+  position:relative;aspect-ratio:16/10;overflow:hidden;cursor:pointer;min-width:0;
+  border:1px solid var(--border);background:#0a0a0d;
+}
+.media-card > .logo-placeholder{position:absolute;inset:0;transition:transform .5s}
+.media-card:hover > .logo-placeholder{transform:scale(1.05)}
+.media-card::after{
+  content:'';position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(0deg,rgba(7,7,9,.95),transparent 55%);
+}
+.media-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:3}
+.media-play i{
+  width:56px;height:56px;border-radius:50%;
+  background:rgba(225,6,0,.94);display:flex;align-items:center;justify-content:center;
+  transition:transform .3s,box-shadow .3s;box-shadow:0 0 0 0 rgba(225,6,0,.5);
+}
+.media-card:hover .media-play i{transform:scale(1.12);box-shadow:0 0 0 14px rgba(225,6,0,0)}
+.media-play i::before{content:'';border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #fff;margin-left:4px}
+.media-title{
+  position:absolute;left:0;right:0;bottom:0;padding:18px 16px 14px;z-index:3;
+  font-family:'Oswald',sans-serif;font-size:14px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;
+  text-align:left;
+}
+.media-duration{
+  position:absolute;right:12px;bottom:12px;z-index:4;
+  font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.08em;
+  background:rgba(7,7,9,.88);border:1px solid rgba(255,255,255,.18);padding:3px 7px;color:#fff;
+}
+.media-cat{
+  display:inline-block;font-family:'Oswald',sans-serif;font-size:10px;font-weight:600;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--red-bright);
+}
+.media-card .media-cat{position:absolute;top:12px;left:12px;z-index:4;background:rgba(7,7,9,.82);padding:4px 8px;border-left:2px solid var(--red)}
+
+/* ============ NEWSLETTER ============ */
+.newsletter{background:var(--red);position:relative;overflow:hidden;padding:clamp(52px, 5vw, 84px) 0;width:100%}
+.newsletter::before{
+  content:'KFC';position:absolute;right:-2%;bottom:-32%;
+  font-family:'Bebas Neue',sans-serif;font-size:clamp(200px, 24vw, 420px);line-height:1;
+  color:rgba(0,0,0,.09);pointer-events:none;user-select:none;
+}
+.newsletter-inner{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px, 4vw, 64px);align-items:center;position:relative;z-index:2;width:100%}
+.newsletter h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(36px, 4.6vw, 68px);line-height:.95;text-align:left}
+.newsletter p{font-size:15px;line-height:1.6;margin-top:12px;max-width:520px;color:rgba(255,255,255,.92);text-align:left}
+.newsletter-form{display:flex;gap:10px;flex-wrap:wrap}
+.newsletter-form input{
+  flex:1;min-width:220px;padding:18px 20px;border:none;background:#fff;color:#070709;
+  font-size:15px;font-family:'Inter',sans-serif;outline:none;
+}
+.newsletter-form button{
+  padding:18px 34px;background:#070709;color:#fff;
+  font-family:'Oswald',sans-serif;font-size:15px;font-weight:600;
+  letter-spacing:.08em;text-transform:uppercase;transition:background .25s,transform .25s;
+  clip-path:var(--cut);
+}
+.newsletter-form button:hover{background:#1b1b21;transform:translateY(-2px)}
+
+/* ============ FOOTER ============ */
+.footer{background:#050507;padding:clamp(48px, 4.8vw, 76px) 0 32px;border-top:1px solid var(--border);width:100%}
+.footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:clamp(24px, 3vw, 52px);padding-bottom:44px;border-bottom:1px solid var(--border);width:100%}
+.footer-brand .brand{margin-bottom:16px}
+.footer-brand p{font-size:14px;line-height:1.65;color:var(--gray);max-width:340px;text-align:left}
+.socials{display:flex;gap:10px;margin-top:20px}
+.socials button{
+  width:42px;height:42px;border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  transition:all .25s;font-family:'Oswald',sans-serif;font-size:13px;font-weight:600;
+}
+.socials button:hover{background:var(--red);border-color:var(--red);transform:translateY(-3px)}
+.footer-col h4{font-family:'Oswald',sans-serif;font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-bottom:18px;text-align:left}
+.footer-col a{display:block;font-size:14px;color:var(--gray);padding:7px 0;transition:color .25s,padding-left .25s;text-align:left}
+.footer-col a:hover{color:var(--red-bright);padding-left:6px}
+.footer-bottom{
+  padding-top:26px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;
+  font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray);
+}
+
+/* ============ EVENT DETAIL ============ */
+.event-detail-hero{padding-top:26px;padding-bottom:44px;border-bottom:1px solid var(--border);background:var(--dark);width:100%}
+.event-detail-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(24px, 3vw, 48px);align-items:stretch;width:100%}
+.event-detail-poster{position:relative;min-height:clamp(400px, 36vw, 560px);overflow:hidden;border:1px solid var(--border);
+  clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px);}
+.event-detail-poster .event-poster{position:absolute;inset:0;min-height:0;height:100%}
+.event-detail-info{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;min-width:0}
+.event-detail-info .ev-tag{
+  display:inline-block;background:var(--red);color:#fff;
+  font-family:'Oswald',sans-serif;font-size:12px;font-weight:600;
+  letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;margin-bottom:16px;
+}
+.event-detail-info h1{
+  font-family:'Bebas Neue',sans-serif;font-size:clamp(38px, 4.6vw, 70px);line-height:.93;letter-spacing:.01em;
+}
+.event-detail-lead{font-size:15px;line-height:1.65;color:var(--gray-light);margin-top:16px;max-width:660px}
+.event-detail-info .event-meta{margin-top:22px}
+.event-result-banner{
+  margin-top:22px;width:100%;padding:16px 20px;border:1px solid rgba(225,6,0,.4);
+  background:rgba(225,6,0,.1);font-family:'Oswald',sans-serif;font-size:14px;
+  letter-spacing:.1em;text-transform:uppercase;color:#fff;
+}
+.card-block{margin-bottom:42px;width:100%}
+.sub-heading{
+  font-family:'Bebas Neue',sans-serif;font-size:clamp(28px, 2.8vw, 44px);
+  letter-spacing:.02em;margin-bottom:18px;text-align:left;
+}
+.venue-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;width:100%}
+.venue-card{
+  background:var(--dark-2);border:1px solid var(--border);padding:28px;text-align:left;
+  clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);
+}
+.venue-card h3{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:.02em;margin-bottom:10px}
+.venue-card p{font-size:14px;color:var(--gray-light);line-height:1.6}
+.venue-card .venue-city{color:var(--red-bright);font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-top:6px}
+.ticket-mini-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.ticket-mini{border:1px solid var(--border);background:rgba(255,255,255,.03);padding:12px 14px;display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:13px;color:var(--gray-light)}
+.ticket-mini strong{font-family:'Oswald',sans-serif;color:#fff;font-size:14px;white-space:nowrap}
+
+/* ============ FIGHTER PROFILE ============ */
+.fighter-profile-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(26px, 3.4vw, 52px);align-items:start;width:100%}
+.fighter-profile-frame{position:relative;aspect-ratio:1/1.08;overflow:hidden;border:1px solid var(--border);
+  clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px);}
+.fighter-profile-frame > .logo-placeholder{position:absolute;inset:0}
+.fighter-quick-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.fighter-quick-stats div{border:1px solid var(--border);background:var(--dark-2);padding:12px 8px;text-align:center}
+.fighter-quick-stats small{display:block;font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);margin-bottom:5px}
+.fighter-quick-stats strong{font-family:'Bebas Neue',sans-serif;font-size:22px;line-height:1;color:#fff}
+.fighter-profile-info{text-align:left;min-width:0}
+.fighter-profile-info h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(44px, 5vw, 84px);line-height:.9;letter-spacing:.01em;margin-top:6px}
+.fighter-profile-info .nick{font-family:'Oswald',sans-serif;font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:var(--red-bright);display:block;margin-top:8px}
+.fighter-bio{font-size:15px;line-height:1.7;color:var(--gray-light);margin-top:18px;max-width:720px}
+.fighter-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px;padding-top:20px;border-top:1px solid var(--border)}
+.fighter-facts small{display:block;font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gray);margin-bottom:5px}
+.fighter-facts strong{font-size:14px;font-weight:600;color:#fff}
+.record-breakdown{margin-top:26px;padding:20px;border:1px solid var(--border);background:var(--dark-2)}
+.record-breakdown h4{font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+.rb-bar{display:flex;height:12px;background:rgba(255,255,255,.08);overflow:hidden}
+.rb-bar span{display:block;height:100%}
+.rb-ko{background:var(--red)}
+.rb-sub{background:#f0f2f6}
+.rb-dec{background:#6f7480}
+.rb-legend{display:flex;gap:20px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--gray-light)}
+.rb-legend i{display:inline-block;width:9px;height:9px;margin-right:6px}
+.rb-legend .dot.ko{background:var(--red)}
+.rb-legend .dot.sub{background:#f0f2f6}
+.rb-legend .dot.dec{background:#6f7480}
+.next-bout-card{
+  margin-top:22px;padding:18px 20px;border:1px solid rgba(225,6,0,.4);
+  background:rgba(225,6,0,.08);display:flex;flex-direction:column;gap:6px;text-align:left;
+}
+.next-bout-card .label{margin:0}
+.next-bout-card strong{font-family:'Oswald',sans-serif;font-size:18px;text-transform:uppercase;letter-spacing:.03em}
+.next-bout-card span{font-size:13px;color:var(--gray-light)}
+.next-bout-card a:not(.link-more){color:#fff;text-decoration:underline;text-decoration-color:var(--red)}
+.next-bout-card .link-more{margin-top:6px}
+.fighter-history{margin-top:56px;width:100%}
+.history-table{border:1px solid var(--border);background:var(--dark-2);overflow-x:auto;width:100%}
+.history-head,.history-row{
+  display:grid;grid-template-columns:100px 1.5fr 1.3fr 110px 1.2fr 130px;gap:14px;
+  padding:14px clamp(16px, 1.8vw, 24px);align-items:center;min-width:780px;text-align:left;
+  font-size:13px;color:var(--gray-light);border-bottom:1px solid var(--border);
+}
+.history-head{
+  font-family:'Oswald',sans-serif;font-size:11px;font-weight:600;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--gray);
+}
+.history-row:last-child{border-bottom:none}
+.history-row a{color:#fff}
+.history-row a:hover{color:var(--red-bright)}
+.hist-event a{font-size:12px}
+.hist-opp small{color:var(--gray);margin-left:6px;font-size:11px}
+.hist-res{font-family:'Oswald',sans-serif;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;width:max-content}
+.hist-res.win{background:rgba(225,6,0,.9);color:#fff}
+.hist-res.loss{background:rgba(255,255,255,.12);color:var(--gray-light)}
+
+/* ============ TICKETS PAGE ============ */
+.tickets-layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px, 26vw, 460px);gap:clamp(20px, 2.4vw, 34px);align-items:start;width:100%}
+.tickets-block{background:var(--dark-2);border:1px solid var(--border);padding:clamp(18px, 2vw, 28px);margin-bottom:20px;text-align:left}
+.block-title{font-family:'Oswald',sans-serif;font-size:16px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:16px}
+.event-select-row{display:flex;gap:10px;flex-wrap:wrap}
+.event-select-btn{
+  border:1px solid var(--border);background:rgba(255,255,255,.02);padding:12px 16px;
+  text-align:left;transition:all .25s;min-width:170px;
+}
+.event-select-btn:hover{border-color:rgba(225,6,0,.55)}
+.event-select-btn.active{border-color:var(--red);background:rgba(225,6,0,.14);box-shadow:inset 0 0 0 1px var(--red)}
+.event-select-btn strong{display:block;font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.03em;line-height:1.05}
+.event-select-btn span{display:block;font-size:11px;color:var(--gray);margin-top:4px}
+.ticket-types{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.ticket-type{
+  border:1px solid var(--border);background:rgba(255,255,255,.02);padding:18px;
+  transition:all .25s;display:flex;flex-direction:column;gap:10px;
+}
+.ticket-type.selected{border-color:var(--red);background:rgba(225,6,0,.1)}
+.tt-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.tt-top h4{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:.03em}
+.tt-price{font-family:'Oswald',sans-serif;font-size:16px;font-weight:600;color:var(--red-bright);white-space:nowrap}
+.ticket-type p{font-size:13px;line-height:1.5;color:var(--gray);flex:1}
+.tt-qty{display:flex;align-items:center;gap:0;width:max-content;border:1px solid var(--border)}
+.qty-btn{
+  width:38px;height:38px;display:flex;align-items:center;justify-content:center;
+  font-size:20px;font-family:'Oswald',sans-serif;background:rgba(255,255,255,.04);transition:background .2s;
+}
+.qty-btn:hover{background:var(--red);color:#fff}
+.qty-val{
+  width:46px;height:38px;display:flex;align-items:center;justify-content:center;
+  font-family:'Oswald',sans-serif;font-size:16px;font-weight:600;border-left:1px solid var(--border);border-right:1px solid var(--border);
+}
+.promo-row{display:flex;gap:10px;flex-wrap:wrap}
+.promo-row input{
+  flex:1;min-width:200px;padding:12px 14px;background:rgba(255,255,255,.03);
+  border:1px solid var(--border);color:#fff;font-family:'Inter',sans-serif;font-size:14px;outline:none;
+}
+.promo-row input:focus{border-color:var(--red)}
+.promo-msg{font-size:13px;margin-top:10px;min-height:18px}
+.promo-msg.success{color:#6ee787}
+.promo-msg.error{color:#ff6b6b}
+
+.checkout-form .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px;text-align:left}
+.field.full{grid-column:1/-1}
+.field label{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gray)}
+.field input,.field select,.field textarea{
+  padding:13px 14px;background:rgba(255,255,255,.03);border:1px solid var(--border);
+  color:#fff;font-family:'Inter',sans-serif;font-size:14px;outline:none;transition:border-color .2s;
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--red)}
+.field select option{background:#15151a;color:#fff}
+.field textarea{min-height:120px;resize:vertical}
+.radio-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.radio-card{
+  display:flex;align-items:center;gap:8px;border:1px solid var(--border);
+  padding:11px 12px;font-size:13px;color:var(--gray-light);cursor:pointer;transition:all .2s;
+}
+.radio-card:hover{border-color:rgba(225,6,0,.5)}
+.radio-card input{accent-color:var(--red)}
+.form-error{color:#ff6b6b;font-size:13px;margin:12px 0;min-height:18px}
+.form-success{display:none;margin-top:14px;padding:14px 16px;border:1px solid rgba(110,231,135,.4);background:rgba(110,231,135,.08);color:#c9f7d4;font-size:14px;line-height:1.5}
+.form-success.show{display:block}
+
+.tickets-summary{position:sticky;top:104px}
+.summary-card{background:var(--dark-2);border:1px solid var(--border);padding:24px;text-align:left;
+  clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);}
+.summary-card h3{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:.03em;margin-bottom:14px}
+.summary-event{padding-bottom:14px;border-bottom:1px solid var(--border);margin-bottom:14px}
+.summary-event strong{display:block;font-family:'Oswald',sans-serif;font-size:18px;text-transform:uppercase;letter-spacing:.03em}
+.summary-event span{font-size:12px;color:var(--gray)}
+.summary-empty{font-size:13px;color:var(--gray);padding:14px 0}
+.summary-items{display:flex;flex-direction:column;gap:9px;padding-bottom:14px;border-bottom:1px solid var(--border);margin-bottom:14px}
+.summary-item{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--gray-light)}
+.summary-item span:first-child{flex:1}
+.summary-rows{display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--gray-light)}
+.summary-rows > div{display:flex;justify-content:space-between;gap:12px}
+.summary-rows .discount{color:#6ee787}
+.summary-rows .total{padding-top:10px;margin-top:4px;border-top:1px solid var(--border);font-size:16px;color:#fff;font-weight:600}
+.summary-rows .total span:last-child{font-family:'Bebas Neue',sans-serif;font-size:26px;line-height:1;color:#fff}
+.summary-note{margin-top:14px;font-size:12px;color:var(--gray);line-height:1.5}
+
+/* ============ ABOUT ============ */
+.about-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px, 3.4vw, 52px);align-items:center;margin-bottom:44px;width:100%}
+.about-hero-visual{position:relative;aspect-ratio:16/11;border:1px solid var(--border);overflow:hidden;
+  clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px);}
+.about-hero-visual > .logo-placeholder{position:absolute;inset:0}
+.about-hero-text h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px, 5vw, 76px);line-height:.94;letter-spacing:.01em}
+.about-hero-text p{font-size:15px;line-height:1.75;color:var(--gray-light);margin-top:16px}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:34px 0 10px;width:100%}
+.stat-card{background:var(--dark-2);border:1px solid var(--border);padding:20px;text-align:left;border-left:3px solid var(--red)}
+.stat-card strong{display:block;font-family:'Bebas Neue',sans-serif;font-size:clamp(34px, 3.4vw, 52px);line-height:1;color:#fff}
+.stat-card span{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gray);display:block;margin-top:6px}
+.acc-list{display:flex;flex-direction:column;gap:10px;width:100%}
+.acc-item{border:1px solid var(--border);background:var(--dark-2);text-align:left}
+.acc-head{
+  width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;
+  padding:18px 20px;font-family:'Oswald',sans-serif;font-size:16px;font-weight:600;
+  letter-spacing:.03em;text-transform:uppercase;text-align:left;color:#fff;
+}
+.acc-head:hover{color:var(--red-bright)}
+.acc-icon{position:relative;width:16px;height:16px;flex-shrink:0;transition:transform .25s}
+.acc-icon::before,.acc-icon::after{content:'';position:absolute;background:var(--red)}
+.acc-icon::before{left:0;top:7px;width:16px;height:2px}
+.acc-icon::after{left:7px;top:0;width:2px;height:16px}
+.acc-item.open .acc-icon{transform:rotate(45deg)}
+.acc-body{display:none;padding:0 20px 20px;font-size:14px;line-height:1.7;color:var(--gray-light)}
+.acc-item.open .acc-body{display:block}
+.weight-table{border:1px solid var(--border);background:var(--dark-2);overflow-x:auto;width:100%}
+.weight-row{
+  display:grid;grid-template-columns:1.2fr 1fr 1.4fr;gap:14px;padding:15px clamp(16px, 2vw, 24px);
+  border-bottom:1px solid var(--border);align-items:center;font-size:14px;min-width:560px;text-align:left;
+}
+.weight-row:last-child{border-bottom:none}
+.weight-row.head{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gray)}
+.weight-row strong{font-family:'Oswald',sans-serif;font-size:16px;text-transform:uppercase;letter-spacing:.02em}
+.weight-row a{color:#fff;text-decoration:underline;text-decoration-color:var(--red)}
+.timeline{position:relative;padding-left:28px;display:flex;flex-direction:column;gap:24px;text-align:left}
+.timeline::before{content:'';position:absolute;left:6px;top:4px;bottom:4px;width:2px;background:linear-gradient(var(--red),rgba(255,255,255,.12))}
+.timeline-item{position:relative}
+.timeline-item::before{content:'';position:absolute;left:-27px;top:5px;width:12px;height:12px;background:var(--red);transform:rotate(45deg);box-shadow:0 0 14px rgba(225,6,0,.8)}
+.timeline-item strong{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:.04em;color:var(--red-bright);display:block}
+.timeline-item p{font-size:14px;color:var(--gray-light);line-height:1.6;margin-top:4px}
+
+/* ============ CONTACT ============ */
+.contact-info-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px;width:100%}
+.info-card{background:var(--dark-2);border:1px solid var(--border);padding:22px;text-align:left;border-top:3px solid var(--red)}
+.info-card small{display:block;font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gray);margin-bottom:8px}
+.info-card strong{display:block;font-family:'Oswald',sans-serif;font-size:17px;font-weight:600;line-height:1.35;color:#fff}
+.info-card span{display:block;font-size:12px;color:var(--gray);margin-top:6px}
+.contact-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:28px;align-items:start;width:100%}
+.contact-panel{background:var(--dark-2);border:1px solid var(--border);padding:clamp(20px, 2vw, 28px);text-align:left}
+.contact-panel h2{font-family:'Bebas Neue',sans-serif;font-size:36px;letter-spacing:.02em;margin-bottom:18px}
+.map-card{position:relative;min-height:260px;border:1px solid var(--border);overflow:hidden;margin-top:22px}
+.map-card > .logo-placeholder{position:absolute;inset:0}
+.map-card .btn{position:absolute;left:18px;bottom:18px;z-index:3}
+
+/* ============ ACCOUNT ============ */
+.auth-layout{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;width:100%}
+.auth-info h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(42px, 5.6vw, 80px);line-height:.92}
+.auth-info p{font-size:15px;line-height:1.7;color:var(--gray-light);margin-top:16px;max-width:560px}
+.auth-benefits{margin-top:22px;display:flex;flex-direction:column;gap:10px}
+.auth-benefits li{padding-left:22px;position:relative;font-size:14px;color:var(--gray-light)}
+.auth-benefits li::before{content:'◆';position:absolute;left:0;color:var(--red);font-size:11px;top:2px}
+.auth-card{background:var(--dark-2);border:1px solid var(--border);padding:28px;text-align:left}
+.auth-tabs{display:flex;gap:8px;margin-bottom:22px}
+.auth-tab{
+  flex:1;padding:12px;border:1px solid var(--border);
+  font-family:'Oswald',sans-serif;font-size:13px;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--gray-light);transition:all .25s;
+}
+.auth-tab.active{background:var(--red);border-color:var(--red);color:#fff}
+.auth-form{display:flex;flex-direction:column;gap:14px}
+.auth-hint{font-size:12px;color:var(--gray);margin-top:16px;line-height:1.5}
+.account-grid{display:grid;grid-template-columns:320px minmax(0,1fr);gap:28px;align-items:start;width:100%}
+.profile-card{background:var(--dark-2);border:1px solid var(--border);padding:22px;text-align:left}
+.profile-avatar{position:relative;width:96px;height:96px;overflow:hidden;clip-path:var(--octagon);margin-bottom:16px}
+.profile-avatar .logo-placeholder{position:absolute;inset:0}
+.profile-card h3{font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:.02em}
+.profile-card .p-email{font-size:13px;color:var(--gray);margin-top:4px;word-break:break-all}
+.profile-card .p-joined{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);margin-top:10px;display:block}
+.profile-actions{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+.account-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px}
+.account-stat{border:1px solid var(--border);background:var(--dark-2);padding:18px;text-align:left}
+.account-stat strong{display:block;font-family:'Bebas Neue',sans-serif;font-size:38px;line-height:1;color:#fff}
+.account-stat span{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);display:block;margin-top:5px}
+.subscription-card{border:1px solid var(--border);background:var(--dark-2);padding:18px 20px;margin-bottom:22px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;text-align:left}
+.subscription-card strong{font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:.06em;text-transform:uppercase;display:block}
+.subscription-card span{font-size:12px;color:var(--gray)}
+.orders-list{display:flex;flex-direction:column;gap:14px}
+.order-card{border:1px solid var(--border);background:var(--dark-2);padding:20px;text-align:left}
+.order-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
+.order-head strong{font-family:'Oswald',sans-serif;font-size:16px;letter-spacing:.04em;display:block}
+.order-head span{font-size:12px;color:var(--gray)}
+.order-status{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:rgba(110,231,135,.14);border:1px solid rgba(110,231,135,.4);color:#a9f0bd;padding:4px 9px;white-space:nowrap}
+.order-event{padding-bottom:12px;border-bottom:1px solid var(--border);margin-bottom:12px}
+.order-event strong{display:block;font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:.02em}
+.order-event span{font-size:12px;color:var(--gray)}
+.order-items{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--gray-light);margin-bottom:14px}
+.order-items div{display:flex;justify-content:space-between;gap:12px}
+.order-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--border)}
+.order-foot > span{font-size:13px;color:var(--gray-light)}
+.order-foot > span strong{font-family:'Bebas Neue',sans-serif;font-size:24px;color:#fff;margin-left:6px;letter-spacing:.02em}
+.order-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ============ MODAL / VIDEO / TICKET ============ */
+.modal-backdrop{
+  position:fixed;inset:0;z-index:500;background:rgba(0,0,0,.8);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto;
+}
+.modal{
+  position:relative;background:#121216;border:1px solid rgba(255,255,255,.14);
+  width:100%;max-width:680px;padding:26px;text-align:left;
+  clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px);
+  max-height:92vh;overflow-y:auto;
+}
+.video-modal{max-width:920px}
+.ticket-modal{max-width:780px}
+.modal-close{
+  position:absolute;top:12px;right:14px;width:36px;height:36px;
+  font-size:24px;line-height:1;color:var(--gray-light);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;z-index:5;transition:all .2s;
+}
+.modal-close:hover{background:var(--red);border-color:var(--red);color:#fff}
+.modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;justify-content:flex-end}
+.modal-success-head{text-align:left;margin-bottom:18px}
+.modal-success-head h3{font-family:'Bebas Neue',sans-serif;font-size:34px;letter-spacing:.02em}
+.modal-success-head p{font-size:13px;color:var(--gray);margin-top:4px}
+.success-icon{
+  display:inline-flex;width:42px;height:42px;align-items:center;justify-content:center;
+  background:var(--red);color:#fff;font-size:22px;margin-bottom:10px;
+  clip-path:var(--octagon);
+}
+.video-head h3{font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:.02em;line-height:1;margin:6px 0}
+.video-meta{font-size:12px;color:var(--gray);display:block}
+.fake-player{
+  position:relative;aspect-ratio:16/9;border:1px solid var(--border);overflow:hidden;
+  background:#000;margin-top:16px;display:flex;align-items:flex-end;
+}
+.fake-player > .logo-placeholder{position:absolute;inset:0;z-index:1}
+.fake-player::after{content:'';position:absolute;inset:0;z-index:2;background:linear-gradient(0deg,rgba(0,0,0,.85),transparent 50%);pointer-events:none}
+.vp-controls{position:relative;z-index:3;width:100%;display:flex;align-items:center;gap:12px;padding:14px 16px;background:rgba(7,7,9,.7)}
+.vp-play{
+  width:40px;height:40px;background:var(--red);color:#fff;font-size:14px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .2s;
+}
+.vp-play:hover{background:var(--red-dark)}
+.vp-bar{flex:1;height:6px;background:rgba(255,255,255,.18);cursor:pointer;position:relative}
+.vp-progress{height:100%;width:0%;background:var(--red);transition:width .2s linear}
+.vp-time{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.06em;color:#fff;white-space:nowrap}
+.video-desc{font-size:14px;line-height:1.65;color:var(--gray-light);margin-top:14px}
+
+.ticket-stub{display:grid;grid-template-columns:1fr 190px;border:1px solid var(--border);background:var(--dark-2);overflow:hidden}
+.stub-main{padding:20px;border-right:1px dashed rgba(255,255,255,.25);position:relative}
+.stub-top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.stub-logo{width:48px;height:48px;flex:0 0 48px}
+.stub-top strong{display:block;font-family:'Bebas Neue',sans-serif;font-size:19px;letter-spacing:.03em;line-height:1}
+.stub-top span{display:block;font-size:9px;letter-spacing:.12em;color:var(--red-bright);text-transform:uppercase;margin-top:2px}
+.stub-main h4{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:.02em;line-height:1}
+.stub-meta{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.08em;color:var(--gray);text-transform:uppercase;margin-top:6px}
+.stub-items{margin:14px 0;padding:12px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:7px;font-size:13px;color:var(--gray-light)}
+.stub-item{display:flex;justify-content:space-between;gap:12px}
+.stub-total{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;color:var(--gray-light)}
+.stub-total strong{font-family:'Bebas Neue',sans-serif;font-size:28px;color:#fff;line-height:1}
+.stub-note{font-size:11px;line-height:1.6;color:var(--gray);margin-top:12px}
+.stub-side{
+  background:linear-gradient(160deg,#1e0404,#0b0b0e);padding:20px;display:flex;flex-direction:column;
+  align-items:center;justify-content:space-between;gap:12px;text-align:center;
+}
+.stub-side-label{font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gray)}
+.stub-code{font-family:'Oswald',sans-serif;font-size:17px;letter-spacing:.08em;color:#fff;word-break:break-all}
+.barcode{
+  width:100%;height:54px;
+  background:repeating-linear-gradient(90deg,#fff 0 2px,transparent 2px 4px,#fff 4px 5px,transparent 5px 8px,#fff 8px 11px,transparent 11px 13px);
+}
+.stub-admit{font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:.16em;color:var(--red-bright)}
+
+/* ============ TOAST / BACK-TO-TOP / 404 ============ */
+.toast-root{position:fixed;left:20px;bottom:20px;z-index:900;display:flex;flex-direction:column;gap:10px;pointer-events:none}
+.toast{
+  background:#141418;border:1px solid var(--border);border-left:4px solid var(--red);
+  padding:13px 18px;font-size:14px;color:#fff;box-shadow:0 16px 40px rgba(0,0,0,.6);
+  animation:toastIn .3s ease;max-width:380px;
+}
+.toast.success{border-left-color:#6ee787}
+.toast.error{border-left-color:#ff5a5a}
+.toast.info{border-left-color:#c6c9d2}
+@keyframes toastIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.back-to-top{
+  position:fixed;right:20px;bottom:20px;z-index:850;width:46px;height:46px;
+  background:var(--red);color:#fff;font-size:18px;display:flex;align-items:center;justify-content:center;
+  opacity:0;visibility:hidden;transition:all .3s;clip-path:var(--cut);
+}
+.back-to-top.show{opacity:1;visibility:visible}
+.back-to-top:hover{background:var(--red-dark);transform:translateY(-3px)}
+.notfound{text-align:center;padding:80px 0}
+.notfound .nf-logo{width:130px;height:130px;margin:0 auto 24px}
+.notfound h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(70px, 12vw, 180px);line-height:.85;color:var(--red)}
+.notfound h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(28px, 4vw, 48px);letter-spacing:.02em;margin:6px 0 14px}
+.notfound p{color:var(--gray);max-width:460px;margin:0 auto 26px;line-height:1.6}
+
+/* ============ REVEAL ============ */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.8,.2,1)}
+.reveal.visible{opacity:1;transform:none}
+
+/* ============ WIDE SCREENS: FULL WIDTH COLUMNS ============ */
+@media (min-width: 1560px){
+  .events-grid,.news-grid{grid-template-columns:repeat(4, minmax(0, 1fr))}
+  .fighters-grid{grid-template-columns:repeat(4, minmax(0, 1fr))}
+  .media-grid{grid-template-columns:repeat(4, minmax(0, 1fr))}
+  .rank-head,a.rank-row{grid-template-columns:80px 1.5fr 160px 260px 120px}
+  .history-head,.history-row{grid-template-columns:110px 1.5fr 1.3fr 120px 1.2fr 140px}
+  .footer-top{grid-template-columns:1.7fr 1fr 1fr 1fr}
+  .contact-info-grid{grid-template-columns:repeat(4,1fr)}
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:1220px){
+  .nav-links a{padding:10px 9px;font-size:13px}
+  .nav-user{padding:10px 10px}
+  .nav-cta{padding:11px 18px;font-size:13px}
+}
+@media (max-width:1080px){
+  .fighters-grid,.events-grid,.news-grid{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .media-grid{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .event-feature{grid-template-columns:1fr}
+  .event-poster{min-height:390px}
+  .event-info{padding:28px 24px}
+  .newsletter-inner{grid-template-columns:1fr;gap:28px}
+  .tickets-layout{grid-template-columns:1fr}
+  .tickets-summary{position:static}
+  .event-detail-grid,.fighter-profile-grid,.about-hero,.contact-grid{grid-template-columns:1fr}
+  .account-grid{grid-template-columns:1fr}
+  .profile-card{max-width:440px}
+  .rankings-preview-grid{grid-template-columns:1fr;gap:26px}
+  .contact-info-grid{grid-template-columns:repeat(2,1fr)}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .fighter-profile-frame{max-width:560px}
+}
+@media (max-width:900px){
+  .nav-links{display:none}
+  .nav-user{display:none}
+  .nav-cta{display:none}
+  .burger{display:flex}
+  .nav-links.open{
+    display:flex;flex-direction:column;align-items:flex-start;
+    position:absolute;top:84px;left:0;right:0;
+    background:rgba(7,7,9,.98);backdrop-filter:blur(20px);
+    padding:14px 24px 22px;gap:2px;border-bottom:1px solid var(--border);
+  }
+  .nav-links.open a{width:100%;padding:13px 0;font-size:16px}
+  .nav-links.open a::after{display:none}
+  .nav-links.open .mobile-account{display:block!important;color:var(--red-bright)}
+  .section{padding:60px 0}
+  .footer-top{grid-template-columns:1fr 1fr}
+  .fight-bout{grid-template-columns:1fr;gap:14px;padding:18px}
+  .bout-fighter,.bout-fighter.right{flex-direction:row;justify-content:flex-start;text-align:left}
+  .bout-vs{flex-direction:row;flex-wrap:wrap;justify-content:flex-start;padding:0;gap:8px}
+  .bout-vs .bout-tag:last-child{display:none}
+  .rank-head,a.rank-row{grid-template-columns:46px 1fr 96px;gap:10px}
+  .rank-head > *:nth-child(4),.rank-head > *:nth-child(5),
+  a.rank-row > *:nth-child(4),a.rank-row > *:nth-child(5){display:none}
+  .champion-card{grid-template-columns:80px 1fr}
+  .champion-actions{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;width:100%}
+  .auth-layout{grid-template-columns:1fr;gap:26px}
+  .fighter-facts{grid-template-columns:repeat(2,1fr)}
+  .event-detail-poster{min-height:400px}
+}
+@media (max-width:620px){
+  .fighters-grid,.events-grid,.news-grid,.media-grid{grid-template-columns:1fr}
+  .hero-actions{flex-direction:column;align-items:stretch}
+  .btn{width:100%}
+  .event-info{padding:24px 18px}
+  .countdown{flex-wrap:wrap;gap:10px;padding:12px}
+  .cd-item{padding:0 12px}
+  .cd-item:first-child{padding-left:0}
+  .cd-item span{font-size:26px}
+  .footer-top{grid-template-columns:1fr}
+  .newsletter-form{flex-direction:column}
+  .newsletter-form button{width:100%}
+  .hero-bottom{flex-direction:column;align-items:flex-start}
+  .scroll-hint{display:none}
+  .ticket-types{grid-template-columns:1fr}
+  .checkout-form .form-grid{grid-template-columns:1fr}
+  .radio-cards{grid-template-columns:1fr}
+  .ticket-stub{grid-template-columns:1fr}
+  .stub-main{border-right:none;border-bottom:1px dashed rgba(255,255,255,.25)}
+  .stub-side{flex-direction:row;flex-wrap:wrap;justify-content:space-between}
+  .barcode{width:100%}
+  .contact-info-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .fighter-quick-stats{grid-template-columns:repeat(2,1fr)}
+  .account-stats{grid-template-columns:1fr}
+  .toolbar{align-items:stretch}
+  .search-input{min-width:0;flex:1 1 100%}
+  .venue-grid{grid-template-columns:1fr}
+  .poster-cage-tag{display:none}
+  .modal{padding:20px}
+  .order-actions{width:100%}
+  .order-actions .btn{flex:1}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ SVG SPRITE: ЛОГОТИП KFC + СЕТКА ОКТАГОНА ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="kfcRing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#aeb5c0"/>
+      <stop offset="30%" stop-color="#555b65"/>
+      <stop offset="65%" stop-color="#8b929e"/>
+      <stop offset="100%" stop-color="#343840"/>
+    </linearGradient>
+    <linearGradient id="kfcMetal" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="48%" stop-color="#e1e5eb"/>
+      <stop offset="100%" stop-color="#989fa9"/>
+    </linearGradient>
+    <pattern id="octagonCage" width="18" height="18" patternUnits="userSpaceOnUse">
+      <path d="M0 9 L9 0 L18 9 L9 18 Z" fill="none" stroke="#ffffff" stroke-width="0.9" opacity="0.55"/>
+    </pattern>
+  </defs>
+
+  <symbol id="kfc-logo" viewBox="0 0 240 240">
+    <circle cx="120" cy="120" r="111" fill="#09090c" stroke="url(#kfcRing)" stroke-width="9"/>
+    <circle cx="120" cy="120" r="99" fill="#050507" stroke="#1e1e25" stroke-width="2"/>
+    <path d="M115 58 H58 V182 H115" fill="none" stroke="#f0f2f6" stroke-width="7"/>
+    <path d="M125 58 H182 V182 H125" fill="none" stroke="#E10600" stroke-width="7"/>
+    <text x="120" y="129" text-anchor="middle" font-family="'Bebas Neue', Impact, 'Arial Black', sans-serif" font-size="58" font-style="italic" font-weight="900" fill="url(#kfcMetal)" textLength="92" lengthAdjust="spacingAndGlyphs">KFC</text>
+    <line x1="70" y1="140" x2="170" y2="140" stroke="#b9bfc9" stroke-width="1.4"/>
+    <text x="120" y="153" text-anchor="middle" font-family="'Oswald', 'Arial Narrow', sans-serif" font-size="8.4" font-weight="600" fill="#ffffff" textLength="106" lengthAdjust="spacing">KUB FIGHTING CHAMPIONSHIP</text>
+    <text x="120" y="165.5" text-anchor="middle" font-family="'Oswald', 'Arial Narrow', sans-serif" font-size="8" font-weight="600" fill="#E10600" textLength="106" lengthAdjust="spacing">КУБ БОЙЦОВСКИЙ ЧЕМПИОНАТ</text>
+  </symbol>
+</svg>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- ===== TICKER ===== -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ticker-item">KFC 47 · 24 ЯНВАРЯ 2027 · АРЕНА МОСКВА</span>
+    <span class="ticker-item">ТИТУЛЬНЫЙ БОЙ: КУЗНЕЦОВ VS ПЕТРОВ · 5 РАУНДОВ ПО 5 МИНУТ</span>
+    <span class="ticker-item">БИЛЕТЫ НА KFC 47 В ПРОДАЖЕ — ОТ FAN ZONE ДО OCTAGON SIDE</span>
+    <span class="ticker-item">СМЕШАННЫЕ ЕДИНОБОРСТВА (MMA): ОКТАГОН · ПАРТЕР · САБМИШЕНЫ · НОКАУТЫ</span>
+    <span class="ticker-item">KFC 47 · 24 ЯНВАРЯ 2027 · АРЕНА МОСКВА</span>
+    <span class="ticker-item">ТИТУЛЬНЫЙ БОЙ: КУЗНЕЦОВ VS ПЕТРОВ · 5 РАУНДОВ ПО 5 МИНУТ</span>
+    <span class="ticker-item">БИЛЕТЫ НА KFC 47 В ПРОДАЖЕ — ОТ FAN ZONE ДО OCTAGON SIDE</span>
+    <span class="ticker-item">СМЕШАННЫЕ ЕДИНОБОРСТВА (MMA): ОКТАГОН · ПАРТЕР · САБМИШЕНЫ · НОКАУТЫ</span>
+  </div>
+</div>
+
+<!-- ===== NAV ===== -->
+<header class="nav">
+  <div class="container nav-inner">
+    <a href="#/" class="brand" aria-label="KUB Fighting Championship">
+      <svg class="logo-svg"><use href="#kfc-logo"/></svg>
+      <div class="brand-text">
+        <strong>KUB<span>FC</span></strong>
+        <small>Kub Fighting Championship · MMA</small>
+      </div>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#/events" data-nav="events">Турниры</a>
+      <a href="#/fighters" data-nav="fighters">Бойцы</a>
+      <a href="#/rankings" data-nav="rankings">Рейтинги</a>
+      <a href="#/news" data-nav="news">Новости</a>
+      <a href="#/media" data-nav="media">Медиа</a>
+      <a href="#/about" data-nav="about">О лиге</a>
+      <a href="#/account" id="mobileAccount" class="mobile-account">Личный кабинет</a>
+    </nav>
+
+    <div class="nav-right">
+      <a href="#/account" class="nav-user" id="navUser">Войти</a>
+      <a href="#/tickets" class="nav-cta">Купить билет</a>
+      <button class="burger" id="burger" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== APP ===== -->
+<main id="app"></main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#/" class="brand">
+          <svg class="logo-svg"><use href="#kfc-logo"/></svg>
+          <div class="brand-text">
+            <strong>KUB<span>FC</span></strong>
+            <small>Kub Fighting Championship · MMA</small>
+          </div>
+        </a>
+        <p>KUB Fighting Championship — профессиональная лига смешанных единоборств (MMA). Мы создаём бои в октагоне, которые становятся легендами.</p>
+        <div class="socials">
+          <button type="button" data-action="social" aria-label="VK">VK</button>
+          <button type="button" data-action="social" aria-label="Telegram">TG</button>
+          <button type="button" data-action="social" aria-label="YouTube">YT</button>
+          <button type="button" data-action="social" aria-label="Instagram">IG</button>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Лига ММА</h4>
+        <a href="#/events">Турниры</a>
+        <a href="#/fighters">Бойцы</a>
+        <a href="#/rankings">Рейтинги</a>
+        <a href="#/news">Новости</a>
+        <a href="#/media">Медиа</a>
+      </div>
+      <div class="footer-col">
+        <h4>Информация</h4>
+        <a href="#/about">О KUB Fighting Championship</a>
+        <a href="#/about">Правила ММА и октагона</a>
+        <a href="#/tickets">Билеты</a>
+        <a href="#/contact">Контакты</a>
+        <a href="#/account">Личный кабинет</a>
+      </div>
+      <div class="footer-col">
+        <h4>Партнёрам</h4>
+        <a href="#/contact">Спонсорство</a>
+        <a href="#/contact">Медиа-аккредитация</a>
+        <a href="#/contact">Проведение турниров</a>
+        <a href="#/media">Пресс-кит</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 KUB Fighting Championship (KFC). Все права защищены.</span>
+      <span>Смешанные единоборства · Октагон</span>
+    </div>
+  </div>
+</footer>
+
+<div id="modalRoot"></div>
+<div class="toast-root" id="toastRoot"></div>
+<button class="back-to-top" id="backToTop" data-action="to-top" aria-label="Наверх">↑</button>
+
+<script>
+/* ==================== UTILS ==================== */
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+function esc(v) {
+  return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+}
+function pad2(n){ return String(n).padStart(2,'0'); }
+function formatDate(iso) {
+  const d = new Date(iso);
+  return new Intl.DateTimeFormat('ru-RU', { day:'numeric', month:'long', year:'numeric' }).format(d).replace(' г.', '');
+}
+function formatDateShort(iso) {
+  const d = new Date(iso);
+  return `${pad2(d.getDate())}.${pad2(d.getMonth()+1)}.${d.getFullYear()}`;
+}
+function formatDateTime(iso) {
+  const d = new Date(iso);
+  return `${formatDateShort(iso)} · ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+}
+function formatTime(iso) {
+  const d = new Date(iso);
+  return `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+}
+function dayMonth(iso) {
+  const d = new Date(iso);
+  const months = ['ЯНВ','ФЕВ','МАР','АПР','МАЙ','ИЮН','ИЮЛ','АВГ','СЕН','ОКТ','НОЯ','ДЕК'];
+  return { day: pad2(d.getDate()), mon: months[d.getMonth()] };
+}
+function formatPrice(n) { return Number(n).toLocaleString('ru-RU') + ' ₽'; }
+function plural(n, forms) {
+  n = Math.abs(n) % 100; const n1 = n % 10;
+  if (n > 10 && n < 20) return forms[2];
+  if (n1 > 1 && n1 < 5) return forms[1];
+  if (n1 === 1) return forms[0];
+  return forms[2];
+}
+function parseDuration(str) {
+  const [m, s] = str.split(':').map(Number);
+  return m * 60 + s;
+}
+function fmtTime(sec) {
+  sec = Math.max(0, Math.floor(sec));
+  return `${Math.floor(sec/60)}:${pad2(sec%60)}`;
+}
+function formatViews(n) { return Number(n).toLocaleString('ru-RU'); }
+function copyText(text, okMsg = 'Ссылка скопирована') {
+  const done = () => toast(okMsg, 'success');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+  } else fallbackCopy(text, done);
+}
+function fallbackCopy(text, done) {
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); done(); } catch (e) { toast('Не удалось скопировать', 'error'); }
+  ta.remove();
+}
+
+/* ==================== STORAGE ==================== */
+const STORAGE = {
+  user: 'kfc_user', users: 'kfc_users', orders: 'kfc_orders',
+  subscribed: 'kfc_subscribed', messages: 'kfc_messages'
+};
+function storeGet(key, fallback) {
+  try { const v = localStorage.getItem(key); return v == null ? fallback : JSON.parse(v); }
+  catch (e) { return fallback; }
+}
+function storeSet(key, val) {
+  try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+}
+function getUser() { return storeGet(STORAGE.user, null); }
+function setUser(u) { if (u) storeSet(STORAGE.user, u); else { try { localStorage.removeItem(STORAGE.user); } catch(e){} } }
+function getOrders() { return storeGet(STORAGE.orders, []); }
+function saveOrder(o) { const arr = getOrders(); arr.push(o); storeSet(STORAGE.orders, arr); }
+
+/* ==================== DATA ==================== */
+const DIVISIONS = {
+  light: { name: 'Лёгкий вес', limit: 'до 70,3 кг', short: 'Лёгкий' },
+  welter: { name: 'Полусредний вес', limit: 'до 77,1 кг', short: 'Полусредний' },
+  middle: { name: 'Средний вес', limit: 'до 83,9 кг', short: 'Средний' },
+  lightheavy: { name: 'Полутяжёлый вес', limit: 'до 92,9 кг', short: 'Полутяжёлый' },
+  heavy: { name: 'Тяжёлый вес', limit: 'до 120,2 кг', short: 'Тяжёлый' }
+};
+const DIVISION_ORDER = ['light','welter','middle','lightheavy','heavy'];
+const STANCE_RU = { orthodox: 'Ортодокс', southpaw: 'Саутпо' };
+
+const FIGHTERS = [
+  { id:1, name:'Артём Кузнецов', nick:'«Молот»', division:'light', rank:'champ', record:{w:24,l:3,d:0}, ko:11, sub:6, dec:7, age:29, height:178, reach:183, stance:'orthodox', team:'Зал «Молот»', city:'Москва', debut:'2016', style:'Ударник · Грэпплер', bio:'Чемпион KFC в лёгком весе. Начал путь с кикбоксинга, позже добавил борьбу и партер. Отличается взрывной серией в стойке и умением переводить бой в нужный темп.' },
+  { id:2, name:'Дмитрий Петров', nick:'«Танк»', division:'light', rank:1, record:{w:19,l:2,d:0}, ko:9, sub:8, dec:2, age:31, height:180, reach:185, stance:'orthodox', team:'«Танк ММА»', city:'Санкт-Петербург', debut:'2014', style:'Борьба · Партер', bio:'Бывший чемпион лиги, мастер спорта по вольной борьбе. Опасен в клинче и на земле: удушения и рычаги — его главное оружие.' },
+  { id:3, name:'Кирилл Смирнов', nick:'«Вихрь»', division:'light', rank:2, record:{w:17,l:4,d:0}, ko:7, sub:4, dec:6, age:27, height:176, reach:180, stance:'southpaw', team:'«Вихрь Team»', city:'Казань', debut:'2017', style:'Ударник · Клинч', bio:'Левша с жёстким джебом и агрессивным прессингом. Уверенно чувствует себя в разменах и не боится идти вперёд.' },
+  { id:4, name:'Тимур Алиев', nick:'«Стрела»', division:'light', rank:3, record:{w:13,l:2,d:0}, ko:5, sub:4, dec:4, age:26, height:175, reach:179, stance:'orthodox', team:'«Горец»', city:'Махачкала', debut:'2018', style:'Грэпплинг · Самбо', bio:'Универсальный боец с базой самбо. Быстро сокращает дистанцию, контролирует соперника у сетки и ищет болевые приёмы.' },
+  { id:5, name:'Роман Захаров', nick:'«Клинок»', division:'light', rank:4, record:{w:15,l:3,d:0}, ko:8, sub:3, dec:4, age:28, height:177, reach:182, stance:'orthodox', team:'«Клинок»', city:'Екатеринбург', debut:'2016', style:'Кикбоксинг · ММА', bio:'Опытный ударник с точной работой ног. Любит работать вторым номером и ловить соперника на контратаке.' },
+  { id:6, name:'Сергей Волков', nick:'«Хищник»', division:'welter', rank:'champ', record:{w:16,l:1,d:0}, ko:4, sub:8, dec:4, age:30, height:183, reach:188, stance:'orthodox', team:'«Хищник ММА»', city:'Москва', debut:'2015', style:'Джиу-джитсу · Клинч', bio:'Чемпион KFC в полусреднем весе. Обладатель чёрного пояса по БЖЖ, виртуозно работает в партере и умеет завершать бои сабмишенами.' },
+  { id:7, name:'Андрей Крылов', nick:'«Медведь»', division:'welter', rank:1, record:{w:14,l:3,d:0}, ko:10, sub:1, dec:3, age:32, height:185, reach:190, stance:'orthodox', team:'«Медведь»', city:'Пермь', debut:'2013', style:'Муай-тай · Бокс', bio:'Мощный ударник с нокаутирующей силой в обеих руках. Опасен в ближнем бою и на дистанции колена.' },
+  { id:8, name:'Павел Егоров', nick:'«Факел»', division:'welter', rank:2, record:{w:12,l:2,d:0}, ko:6, sub:3, dec:3, age:27, height:181, reach:186, stance:'southpaw', team:'«Факел»', city:'Ростов-на-Дону', debut:'2017', style:'Ударник · Борьба', bio:'Разносторонний боец с хорошим чувством дистанции. Может как разбивать соперника в стойке, так и контролировать в партере.' },
+  { id:9, name:'Никита Громов', nick:'«Шторм»', division:'welter', rank:3, record:{w:11,l:4,d:0}, ko:5, sub:4, dec:2, age:25, height:180, reach:184, stance:'orthodox', team:'«Шторм»', city:'Новосибирск', debut:'2018', style:'БЖЖ · Грэпплинг', bio:'Молодой и голодный до побед боец. Делает ставку на давление и работу в партере, часто завершает бои во втором раунде.' },
+  { id:10, name:'Артур Магомедов', nick:'«Орёл»', division:'welter', rank:4, record:{w:10,l:1,d:0}, ko:4, sub:4, dec:2, age:26, height:182, reach:187, stance:'orthodox', team:'«Орёл»', city:'Махачкала', debut:'2019', style:'Вольная борьба · ММА', bio:'Перспективный полусредневес с отличной базой борьбы. Быстро прогрессирует и уже составляет конкуренцию топам дивизиона.' },
+  { id:11, name:'Максим Орлов', nick:'«Гроза»', division:'middle', rank:'champ', record:{w:12,l:0,d:0}, ko:6, sub:4, dec:2, age:28, height:186, reach:192, stance:'orthodox', team:'«Гроза ММА»', city:'Москва', debut:'2017', style:'Тайский бокс · БЖЖ', bio:'Непобеждённый чемпион среднего веса. Сочетает жёсткие удары коленями и локтями с уверенным контролем на земле.' },
+  { id:12, name:'Вячеслав Дрозд', nick:'«Тайфун»', division:'middle', rank:1, record:{w:14,l:2,d:0}, ko:7, sub:5, dec:2, age:30, height:188, reach:194, stance:'orthodox', team:'«Тайфун»', city:'Минск', debut:'2015', style:'Ударник · Клинч', bio:'Габаритный средневес с тяжёлым ударом. Умеет работать в клинче и наносить удары коленями в корпус.' },
+  { id:13, name:'Илья Макаров', nick:'«Барс»', division:'middle', rank:2, record:{w:11,l:3,d:0}, ko:5, sub:3, dec:3, age:27, height:185, reach:190, stance:'southpaw', team:'«Барс»', city:'Самара', debut:'2017', style:'Борьба · G&P', bio:'Агрессивный борец, который не отпускает соперника после тейкдауна. Опасен серией ударов в партере.' },
+  { id:14, name:'Станислав Ким', nick:'«Тень»', division:'middle', rank:3, record:{w:10,l:2,d:0}, ko:3, sub:5, dec:2, age:29, height:184, reach:189, stance:'orthodox', team:'«Тень»', city:'Владивосток', debut:'2016', style:'Дзюдо · Сабмишены', bio:'Техничный дзюдоист с богатым арсеналом болевых и удушающих. Хорошо читает соперника и ловит ошибки в переходе.' },
+  { id:15, name:'Рустам Гасанов', nick:'«Крепость»', division:'middle', rank:4, record:{w:9,l:2,d:0}, ko:4, sub:2, dec:3, age:25, height:187, reach:193, stance:'orthodox', team:'«Крепость»', city:'Грозный', debut:'2019', style:'Ударник · Борьба', bio:'Физически сильный средневес с хорошей выносливостью. Любит работать первым номером и давить соперника.' },
+  { id:16, name:'Алексей Морозов', nick:'«Кремень»', division:'lightheavy', rank:'champ', record:{w:18,l:3,d:0}, ko:7, sub:6, dec:5, age:32, height:191, reach:198, stance:'orthodox', team:'«Кремень»', city:'Челябинск', debut:'2012', style:'Грэпплинг · G&P', bio:'Чемпион KFC в полутяжёлом весе и ветеран лиги. Опытный стратег, который умеет перестраивать бой по ходу поединка.' },
+  { id:17, name:'Денис Быков', nick:'«Титан»', division:'lightheavy', rank:1, record:{w:12,l:3,d:0}, ko:8, sub:2, dec:2, age:29, height:190, reach:196, stance:'orthodox', team:'«Титан»', city:'Тула', debut:'2016', style:'Нокаутер · Клинч', bio:'Один из самых мощных полутяжей лиги. Обладает нокаутирующим ударом и опасен в размене на близкой дистанции.' },
+  { id:18, name:'Егор Лавров', nick:'«Скала»', division:'lightheavy', rank:2, record:{w:10,l:2,d:0}, ko:5, sub:3, dec:2, age:27, height:192, reach:197, stance:'orthodox', team:'«Скала»', city:'Красноярск', debut:'2017', style:'Борьба · Ударник', bio:'Сбалансированный боец с отличной функционалкой. Может выиграть как в стойке, так и за счёт контроля у сетки.' },
+  { id:19, name:'Марат Хуснуллин', nick:'«Волк»', division:'lightheavy', rank:3, record:{w:9,l:3,d:0}, ko:4, sub:4, dec:1, age:28, height:189, reach:195, stance:'southpaw', team:'«Волк»', city:'Уфа', debut:'2018', style:'БЖЖ · Грэпплинг', bio:'Опасный в партере полутяж, который умеет нестандартно выходить на спину и завершать удушениями.' },
+  { id:20, name:'Иван Соколов', nick:'«Буря»', division:'heavy', rank:'champ', record:{w:15,l:4,d:0}, ko:10, sub:2, dec:3, age:33, height:196, reach:202, stance:'orthodox', team:'«Буря»', city:'Москва', debut:'2011', style:'Нокаутер · Самбо', bio:'Чемпион тяжёлого дивизиона. Ветеран с огромным опытом и тяжёлым ударом — большинство побед завершил нокаутом.' },
+  { id:21, name:'Владимир Титов', nick:'«Гранит»', division:'heavy', rank:1, record:{w:13,l:5,d:0}, ko:9, sub:2, dec:2, age:31, height:198, reach:205, stance:'orthodox', team:'«Гранит»', city:'Омск', debut:'2013', style:'Ударник · Борьба', bio:'Крупный тяжеловес с нокаутирующей мощью. Опасен в первых раундах, когда идёт вперёд и выбрасывает серии.' },
+  { id:22, name:'Глеб Ковалёв', nick:'«Молотобоец»', division:'heavy', rank:2, record:{w:11,l:4,d:0}, ko:8, sub:1, dec:2, age:29, height:195, reach:200, stance:'orthodox', team:'«Молот»', city:'Волгоград', debut:'2015', style:'Бокс · ММА', bio:'Бывший боксёр, перешедший в ММА. Отличается быстрыми руками для тяжёлого веса и умением работать на дистанции.' },
+  { id:23, name:'Арсен Беков', nick:'«Гора»', division:'heavy', rank:3, record:{w:9,l:2,d:0}, ko:6, sub:2, dec:1, age:27, height:197, reach:203, stance:'orthodox', team:'«Кавказ»', city:'Нальчик', debut:'2018', style:'Вольная борьба · Ударник', bio:'Молодой тяжеловес с борцовской базой и хорошим чувством баланса. Быстро прогрессирует и уже входит в топ дивизиона.' }
+];
+
+function getFighter(id) { return FIGHTERS.find(f => f.id === Number(id)); }
+
+function divisionFighters(div) {
+  const list = FIGHTERS.filter(f => f.division === div);
+  const champ = list.find(f => f.rank === 'champ') || null;
+  const ranked = list.filter(f => f.rank !== 'champ').sort((a,b) => a.rank - b.rank);
+  return { champ, ranked };
+}
+
+const EVENTS = [
+  {
+    id: 47, shortTitle: 'KFC 47', title: 'KFC 47: Ночь чемпионов в октагоне',
+    subtitle: 'Ночь чемпионов в октагоне',
+    dateISO: '2027-01-24T19:00:00', city: 'Москва', venue: 'Арена Москва',
+    address: 'Москва, Ходынский бульвар, 3', status: 'upcoming', ticketStatus: 'Продажа билетов',
+    mainTag: 'Титульный бой в лёгком весе · 5 раундов',
+    desc: 'Главный зимний турнир лиги: титульный бой в лёгком весе между Артёмом Кузнецовым и Дмитрием Петровым, а также противостояния топовых бойцов в четырёх дивизионах.',
+    bouts: [
+      { a:1, b:2, division:'light', title:true, rounds:5, card:'main', tag:'Главный бой · Титульный' },
+      { a:6, b:7, division:'welter', rounds:3, card:'main', tag:'Со-главный бой' },
+      { a:11, b:12, division:'middle', rounds:3, card:'main', tag:'Main Card' },
+      { a:16, b:17, division:'lightheavy', rounds:3, card:'main', tag:'Main Card' },
+      { a:3, b:4, division:'light', rounds:3, card:'main', tag:'Main Card' },
+      { a:20, b:21, division:'heavy', rounds:3, card:'main', tag:'Main Card' },
+      { a:8, b:10, division:'welter', rounds:3, card:'prelim', tag:'Прелимы' },
+      { a:18, b:19, division:'lightheavy', rounds:3, card:'prelim', tag:'Прелимы' }
+    ]
+  },
+  {
+    id: 48, shortTitle: 'KFC 48', title: 'KFC 48: Стальной октагон',
+    subtitle: 'Стальной октагон',
+    dateISO: '2027-02-14T19:00:00', city: 'Санкт-Петербург', venue: 'Юбилейный',
+    address: 'Санкт-Петербург, пр. Юрия Гагарина, 8', status: 'upcoming', ticketStatus: 'Продажа билетов',
+    mainTag: 'Титульный бой в полусреднем весе · 5 раундов',
+    desc: 'Турнир в Санкт-Петербурге: Сергей Волков защищает пояс в полусреднем весе против Павла Егорова. В карде — сильнейшие представители среднего и тяжёлого дивизионов.',
+    bouts: [
+      { a:6, b:8, division:'welter', title:true, rounds:5, card:'main', tag:'Главный бой · Титульный' },
+      { a:11, b:13, division:'middle', rounds:3, card:'main', tag:'Со-главный бой' },
+      { a:22, b:23, division:'heavy', rounds:3, card:'main', tag:'Main Card' },
+      { a:2, b:5, division:'light', rounds:3, card:'main', tag:'Main Card' },
+      { a:18, b:19, division:'lightheavy', rounds:3, card:'prelim', tag:'Прелимы' },
+      { a:9, b:10, division:'welter', rounds:3, card:'prelim', tag:'Прелимы' }
+    ]
+  },
+  {
+    id: 49, shortTitle: 'KFC 49', title: 'KFC 49: Гран-при тяжеловесов',
+    subtitle: 'Гран-при тяжеловесов',
+    dateISO: '2027-03-07T18:00:00', city: 'Казань', venue: 'Баскет-холл',
+    address: 'Казань, ул. Спартаковская, 1', status: 'upcoming', ticketStatus: 'Скоро',
+    mainTag: 'Гран-при тяжеловесов · Титульный бой',
+    desc: 'Казань принимает Гран-при тяжёлого веса. В главном бою — чемпион Иван Соколов против Глеба Ковалёва, а также титульный поединок в лёгком дивизионе.',
+    bouts: [
+      { a:20, b:22, division:'heavy', title:true, rounds:5, card:'main', tag:'Главный бой · Титульный' },
+      { a:21, b:23, division:'heavy', rounds:3, card:'main', tag:'Со-главный бой' },
+      { a:1, b:3, division:'light', title:true, rounds:5, card:'main', tag:'Титульный бой · Лёгкий вес' },
+      { a:7, b:9, division:'welter', rounds:3, card:'main', tag:'Main Card' },
+      { a:12, b:14, division:'middle', rounds:3, card:'prelim', tag:'Прелимы' },
+      { a:16, b:18, division:'lightheavy', rounds:3, card:'prelim', tag:'Прелимы' }
+    ]
+  },
+  {
+    id: 50, shortTitle: 'KFC 50', title: 'KFC 50: Юбилейный турнир',
+    subtitle: 'Юбилейный турнир',
+    dateISO: '2027-04-25T19:00:00', city: 'Москва', venue: 'Мегаспорт',
+    address: 'Москва, проспект Мира, 119', status: 'upcoming', ticketStatus: 'Анонс',
+    mainTag: 'Юбилейный турнир · 8 боёв',
+    desc: '50-й юбилейный турнир KUB Fighting Championship в Москве. Три титульных поединка, звёздный кард и специальные гости.',
+    bouts: [
+      { a:1, b:4, division:'light', title:true, rounds:5, card:'main', tag:'Главный бой · Титульный' },
+      { a:6, b:9, division:'welter', title:true, rounds:5, card:'main', tag:'Титульный бой · Полусредний вес' },
+      { a:20, b:23, division:'heavy', title:true, rounds:5, card:'main', tag:'Титульный бой · Тяжёлый вес' },
+      { a:11, b:15, division:'middle', rounds:3, card:'main', tag:'Main Card' },
+      { a:16, b:19, division:'lightheavy', rounds:3, card:'main', tag:'Main Card' },
+      { a:2, b:3, division:'light', rounds:3, card:'main', tag:'Main Card' },
+      { a:7, b:10, division:'welter', rounds:3, card:'prelim', tag:'Прелимы' },
+      { a:12, b:13, division:'middle', rounds:3, card:'prelim', tag:'Прелимы' }
+    ]
+  },
+  {
+    id: 46, shortTitle: 'KFC 46', title: 'KFC 46: Битва за пояс',
+    subtitle: 'Битва за пояс',
+    dateISO: '2026-10-18T19:00:00', city: 'Москва', venue: 'Арена Москва',
+    address: 'Москва, Ходынский бульвар, 3', status: 'past', ticketStatus: 'Завершён',
+    mainTag: 'Результаты турнира',
+    desc: 'Октябрьский турнир в Москве, где Артём Кузнецов защитил пояс в лёгком весе нокаутом, а Максим Орлов и Сергей Волков завершили свои бои сабмишенами.',
+    bouts: [
+      { a:1, b:3, division:'light', title:true, rounds:5, card:'main', tag:'Главный бой · Титульный', result:{ winner:1, method:'KO/TKO', round:3, time:'2:41', decision:null } },
+      { a:11, b:13, division:'middle', rounds:3, card:'main', tag:'Со-главный бой', result:{ winner:11, method:'Сабмишен (удушение сзади)', round:2, time:'4:05', decision:null } },
+      { a:6, b:9, division:'welter', rounds:3, card:'main', tag:'Main Card', result:{ winner:6, method:'Сабмишен (рычаг локтя)', round:1, time:'3:12', decision:null } },
+      { a:16, b:18, division:'lightheavy', rounds:3, card:'main', tag:'Main Card', result:{ winner:16, method:'Единогласное решение', round:3, time:'5:00', decision:'30-27, 29-28, 30-27' } },
+      { a:20, b:22, division:'heavy', rounds:3, card:'main', tag:'Main Card', result:{ winner:20, method:'KO/TKO', round:1, time:'1:58', decision:null } },
+      { a:2, b:5, division:'light', rounds:3, card:'main', tag:'Main Card', result:{ winner:2, method:'Сабмишен (гильотина)', round:2, time:'2:22', decision:null } },
+      { a:7, b:10, division:'welter', rounds:3, card:'prelim', tag:'Прелимы', result:{ winner:7, method:'KO/TKO', round:2, time:'0:47', decision:null } },
+      { a:4, b:5, division:'light', rounds:3, card:'prelim', tag:'Прелимы', result:{ winner:4, method:'Единогласное решение', round:3, time:'5:00', decision:'29-28, 29-28, 29-28' } }
+    ]
+  },
+  {
+    id: 45, shortTitle: 'KFC 45', title: 'KFC 45: Осенний натиск',
+    subtitle: 'Осенний натиск',
+    dateISO: '2026-08-22T19:00:00', city: 'Екатеринбург', venue: 'Екатеринбург-Арена',
+    address: 'Екатеринбург, ул. Реактивная, 12', status: 'past', ticketStatus: 'Завершён',
+    mainTag: 'Результаты турнира',
+    desc: 'Летний выездной турнир в Екатеринбурге: победы чемпионов, зрелищные финиши и первый титульный бой сезона.',
+    bouts: [
+      { a:1, b:5, division:'light', title:true, rounds:5, card:'main', tag:'Главный бой · Титульный', result:{ winner:1, method:'Единогласное решение', round:3, time:'5:00', decision:'30-27, 30-27, 29-28' } },
+      { a:6, b:7, division:'welter', rounds:3, card:'main', tag:'Со-главный бой', result:{ winner:6, method:'Сабмишен (удушение треугольником)', round:2, time:'3:40', decision:null } },
+      { a:11, b:14, division:'middle', rounds:3, card:'main', tag:'Main Card', result:{ winner:11, method:'KO/TKO', round:1, time:'2:15', decision:null } },
+      { a:20, b:21, division:'heavy', rounds:3, card:'main', tag:'Main Card', result:{ winner:20, method:'KO/TKO', round:2, time:'4:02', decision:null } },
+      { a:2, b:3, division:'light', rounds:3, card:'main', tag:'Main Card', result:{ winner:2, method:'Раздельное решение', round:3, time:'5:00', decision:'29-28, 28-29, 29-28' } },
+      { a:16, b:17, division:'lightheavy', rounds:3, card:'prelim', tag:'Прелимы', result:{ winner:16, method:'Сабмишен (кимура)', round:3, time:'2:30', decision:null } }
+    ]
+  }
+];
+
+function getEvent(id) { return EVENTS.find(e => e.id === Number(id)); }
+function getUpcomingEvents() {
+  return EVENTS.filter(e => e.status === 'upcoming').sort((a,b) => new Date(a.dateISO) - new Date(b.dateISO));
+}
+
+const NEWS = [
+  {
+    id: 1, tag: 'Турниры', dateISO: '2026-12-20T12:00:00',
+    title: 'KFC 47: утверждён полный кард турнира в Москве',
+    excerpt: 'Главным событием вечера станет титульный бой в лёгком весе между Артёмом Кузнецовым и Дмитрием Петровым.',
+    body: [
+      'KUB Fighting Championship официально объявила полный кард турнира KFC 47, который пройдёт 24 января 2027 года на «Арене Москва». В главном бою вечера чемпион в лёгком весе Артём Кузнецов встретится с первым номером дивизиона Дмитрием Петровым.',
+      'Поединок продлится пять раундов по пять минут. Для Кузнецова это будет очередная защита пояса, а Петров получит второй шанс стать чемпионом лиги после поражения в 2024 году.',
+      'В со-главном бою полусредневесы Сергей Волков и Андрей Крылов выяснят, кто станет следующим претендентом на титул. Также в карде — Максим Орлов, Алексей Морозов, Иван Соколов и другие топовые бойцы KFC.',
+      'Билеты на турнир уже в продаже: доступны категории Fan Zone, Standard, VIP и Octagon Side. Держатели VIP-билетов получат отдельный вход и доступ в лаунж-зону.'
+    ]
+  },
+  {
+    id: 2, tag: 'Бойцы', dateISO: '2026-12-18T12:00:00',
+    title: 'Максим Орлов продлил контракт с KUB Fighting Championship',
+    excerpt: 'Непобеждённый чемпион среднего веса остаётся в лиге ещё на три сезона и планирует защиту пояса.',
+    body: [
+      'Чемпион KFC в среднем весе Максим Орлов подписал новый долгосрочный контракт с лигой. Соглашение рассчитано на три сезона и предусматривает несколько защит титула.',
+      'Орлов идёт без поражений: 12 побед в 12 боях, шесть нокаутов и четыре сабмишена. В последнем поединке на KFC 46 он заставил сдаться Илью Макарова уже во втором раунде.',
+      '«KFC — это мой дом. Здесь я вырос как боец, здесь хочу провести лучшие годы карьеры. Впереди — защита пояса и большие бои», — заявил Орлов после подписания контракта.',
+      'Следующий выход Орлова в октагон запланирован на KFC 47, где он встретится с Вячеславом Дроздом.'
+    ]
+  },
+  {
+    id: 3, tag: 'Анонсы', dateISO: '2026-12-15T12:00:00',
+    title: 'Гран-при тяжеловесов KFC 49: объявлены все участники',
+    excerpt: 'Восемь тяжеловесов сразятся в сетке плей-офф за звание абсолютного чемпиона лиги.',
+    body: [
+      'В марте 2027 года в Казани стартует Гран-при тяжёлого веса KFC. В турнире примут участие восемь сильнейших тяжеловесов лиги, включая действующего чемпиона Ивана Соколова.',
+      'Формат Гран-при — олимпийская сетка: четвертьфиналы, полуфиналы и финал. Победитель получит специальный пояс абсолютного чемпиона KFC и денежный приз.',
+      'В первом раунде Соколов встретится с Глебом Ковалёвым, Владимир Титов — с Арсеном Бековым. Остальные пары будут объявлены после KFC 48.',
+      'Гран-при станет главным событием весенней части сезона и соберёт лучших тяжеловесов России и ближнего зарубежья.'
+    ]
+  },
+  {
+    id: 4, tag: 'Турниры', dateISO: '2026-12-12T12:00:00',
+    title: 'Билеты на KFC 48 в Санкт-Петербурге уже в продаже',
+    excerpt: 'Турнир «Стальной октагон» пройдёт 14 февраля 2027 года в спортивном комплексе «Юбилейный».',
+    body: [
+      'Открыта продажа билетов на KFC 48, который состоится 14 февраля 2027 года в Санкт-Петербурге. Главным событием станет защита титула в полусреднем весе: Сергей Волков против Павла Егорова.',
+      'В со-главном бою сойдутся чемпион среднего веса Максим Орлов и Илья Макаров, а в тяжёлом весе — Глеб Ковалёв и Арсен Беков.',
+      'Для болельщиков доступны четыре категории билетов: Fan Zone, Standard, VIP и Octagon Side. VIP-зона включает отдельный вход и обслуживание в лаунже.',
+      'Купить билеты можно на сайте лиги в разделе «Билеты». Количество мест ограничено.'
+    ]
+  },
+  {
+    id: 5, tag: 'Интервью', dateISO: '2026-12-10T12:00:00',
+    title: 'Сергей Волков: «Крылов — серьёзный вызов, но пояс останется у меня»',
+    excerpt: 'Чемпион полусреднего веса рассказал о подготовке к со-главному бою KFC 47 и планах на сезон.',
+    body: [
+      'Чемпион KFC в полусреднем весе Сергей Волков поделился ожиданиями от предстоящего поединка с Андреем Крыловым на KFC 47.',
+      '«Крылов — один из самых опасных ударников дивизиона. Я это прекрасно понимаю и готовлюсь очень серьёзно. Но у меня есть преимущество в партере, и я планирую им воспользоваться», — сказал Волков.',
+      'По словам бойца, подготовка проходит в Москве с акцентом на защиту от ударов и переходы в борьбу. «Если бой затянется, я готов работать все три раунда. Но моя цель — финишировать досрочно».',
+      'Поединок Волков — Крылов станет со-главным событием KFC 47. Победитель получит право на следующую защиту титула.'
+    ]
+  },
+  {
+    id: 6, tag: 'Лига', dateISO: '2026-12-08T12:00:00',
+    title: 'KFC запускает любительскую серию KFC Amateur',
+    excerpt: 'Новый проект лиги даст начинающим бойцам ММА шанс попасть в профессиональный ростер KFC.',
+    body: [
+      'KUB Fighting Championship объявляет о запуске любительской серии KFC Amateur. Турниры пройдут в пяти городах России в течение 2027 года.',
+      'Участники будут соревноваться по упрощённым правилам ММА: два раунда по три минуты, обязательная защитная экипировка. Лучшие бойцы получат приглашение на просмотр в профессиональный ростер лиги.',
+      'Заявки принимаются от спортсменов от 18 до 30 лет с опытом любительских соревнований по боксу, борьбе, самбо, дзюдо, кикбоксингу или ММА.',
+      'Подать заявку можно через форму обратной связи на сайте, выбрав тему «Сотрудничество». Старт серии запланирован на весну 2027 года.'
+    ]
+  }
+];
+function getNews(id) { return NEWS.find(n => n.id === Number(id)); }
+
+const MEDIA = [
+  { id:1, title:'Лучшие нокауты KFC 46', category:'Нокауты', duration:'5:12', views:48200, dateISO:'2026-10-21T12:00:00', desc:'Сборник самых ярких досрочных побед октябрьского турнира: мощные удары, добивания и остановки судьи.' },
+  { id:2, title:'KFC 46: Кузнецов vs Смирнов — полный бой', category:'Полные бои', duration:'18:40', views:91400, dateISO:'2026-10-20T12:00:00', desc:'Титульный поединок в лёгком весе целиком: пять раундов борьбы, ударных серий и борьбы характеров.' },
+  { id:3, title:'Бэкстейдж KFC 46: за кулисами октагона', category:'Бэкстейдж', duration:'8:15', views:26300, dateISO:'2026-10-19T12:00:00', desc:'Как бойцы разминаются, настраиваются на бой и выходят в октагон — атмосфера турнирного вечера изнутри.' },
+  { id:4, title:'Интервью с чемпионом: Артём Кузнецов', category:'Интервью', duration:'12:30', views:33100, dateISO:'2026-10-23T12:00:00', desc:'Обладатель пояса в лёгком весе рассказывает о защите титула, подготовке и планах на будущее.' },
+  { id:5, title:'Топ-5 сабмишенов сезона KFC', category:'Хайлайты', duration:'4:48', views:39700, dateISO:'2026-11-05T12:00:00', desc:'Удушения, рычаги и болевые — пять лучших завершений сезона в партере.' },
+  { id:6, title:'KFC 45: Орлов vs Ким — полный бой', category:'Полные бои', duration:'14:22', views:52600, dateISO:'2026-08-25T12:00:00', desc:'Поединок среднего веса в Екатеринбурге: быстрый старт и досрочная победа.' },
+  { id:7, title:'Как устроен октагон KFC', category:'Бэкстейдж', duration:'6:05', views:21800, dateISO:'2026-09-10T12:00:00', desc:'Конструкция клетки, настил, сетка и безопасность бойцов — экскурсия по октагону лиги.' },
+  { id:8, title:'Пресс-конференция KFC 47', category:'Интервью', duration:'22:10', views:18900, dateISO:'2026-12-21T12:00:00', desc:'Главные герои турнира отвечают на вопросы журналистов и обмениваются любезностями перед боями.' }
+];
+function getMedia(id) { return MEDIA.find(m => m.id === Number(id)); }
+
+const TICKET_TYPES = [
+  { id:'fan', name:'Fan Zone', desc:'Трибуна за октагоном: полный обзор зала и атмосфера турнира.', price:1500 },
+  { id:'standard', name:'Standard', desc:'Сектора A–B: центральный обзор октагона.', price:3500 },
+  { id:'vip', name:'VIP', desc:'VIP-трибуна, отдельный вход и лаунж-зона.', price:7500 },
+  { id:'octagon', name:'Octagon Side', desc:'Первый ряд у клетки октагона.', price:15000 }
+];
+const RANK_POINTS = [1050, 920, 840, 760, 700];
+
+/* ==================== SVG / UI HELPERS ==================== */
+const cageSvg = `<svg class="cage-mesh" aria-hidden="true"><rect width="100%" height="100%" fill="url(#octagonCage)"/></svg>`;
+
+function logoBox({ size = 'md', label = '', sub = '' } = {}) {
+  return `<div class="logo-placeholder lp-${size}">
+    ${cageSvg}
+    <div class="lp-inner">
+      <svg class="lp-logo"><use href="#kfc-logo"/></svg>
+      ${label ? `<span class="lp-label">${esc(label)}</span>` : ''}
+      ${sub ? `<span class="lp-sub">${esc(sub)}</span>` : ''}
+    </div>
+  </div>`;
+}
+
+function countdownMarkup(iso) {
+  return `<div class="countdown" data-countdown="${iso}">
+    <div class="cd-item"><span data-cd="d">00</span><small>Дней</small></div>
+    <div class="cd-item"><span data-cd="h">00</span><small>Часов</small></div>
+    <div class="cd-item"><span data-cd="m">00</span><small>Минут</small></div>
+    <div class="cd-item"><span data-cd="s">00</span><small>Секунд</small></div>
+  </div>`;
+}
+
+function breadcrumbs(items) {
+  return `<nav class="breadcrumbs" aria-label="Навигация">${items.map((it, i) => {
+    const last = i === items.length - 1;
+    return last
+      ? `<span class="current">${esc(it.label)}</span>`
+      : `<a href="${it.href}">${esc(it.label)}</a><span class="sep">/</span>`;
+  }).join('')}</nav>`;
+}
+
+function pageHead(label, title, text = '') {
+  return `<div class="page-head reveal">
+    <span class="label">${esc(label)}</span>
+    <h1>${title}</h1>
+    ${text ? `<p>${text}</p>` : ''}
+  </div>`;
+}
+
+function lastNameUpper(f) {
+  const parts = f.name.split(' ');
+  return (parts[parts.length - 1] || f.name).toUpperCase();
+}
+
+function eventPoster(ev, big = false) {
+  return `<div class="event-poster ${big ? 'poster-big' : ''}">
+    ${logoBox({ size: big ? 'xl' : 'lg', label: 'KFC · MMA', sub: `Турнир ${ev.id}` })}
+    <div class="event-poster-top">
+      <div class="event-num"><span>Турнир ММА · Октагон</span>${ev.id}</div>
+      <span class="poster-discipline" ${ev.status === 'past' ? 'style="background:#3a3a42"' : ''}>${ev.status === 'past' ? 'ЗАВЕРШЁН · РЕЗУЛЬТАТЫ' : esc(ev.mainTag)}</span>
+    </div>
+    <div class="poster-bottom">
+      <div class="poster-logo">
+        <svg class="logo-svg"><use href="#kfc-logo"/></svg>
+        <div>
+          <strong>KUB FIGHTING CHAMPIONSHIP</strong>
+          <span>Смешанные единоборства (MMA)</span>
+        </div>
+      </div>
+      <span class="poster-cage-tag">Cage<br>Octagon</span>
+    </div>
+  </div>`;
+}
+
+function eventCard(ev) {
+  const dm = dayMonth(ev.dateISO);
+  return `<article class="event-card reveal">
+    <a class="event-card-link" href="#/events/${ev.id}">
+      <div class="event-card-img">
+        ${logoBox({ size: 'md' })}
+        <div class="event-date"><strong>${dm.day}</strong><span>${dm.mon}</span></div>
+        <span class="event-status-badge ${ev.status === 'past' ? 'past' : ''}">${ev.status === 'past' ? 'РЕЗУЛЬТАТЫ' : 'БИЛЕТЫ'}</span>
+      </div>
+      <div class="event-card-body">
+        <h3>${esc(ev.title)}</h3>
+        <p class="ev-loc">${esc(ev.city)} · ${esc(ev.venue)}</p>
+        <div class="event-card-foot">
+          <span>${ev.bouts.length} ${plural(ev.bouts.length, ['бой','боя','боёв'])} MMA</span>
+          <span class="status">${ev.status === 'upcoming' ? esc(ev.ticketStatus) : 'Завершён'}</span>
+        </div>
+      </div>
+    </a>
+  </article>`;
+}
+
+function fighterCard(f) {
+  const rankText = f.rank === 'champ' ? 'Чемпион' : '#' + f.rank;
+  return `<article class="fighter-card reveal">
+    <a class="fighter-card-link" href="#/fighters/${f.id}">
+      <div class="fighter-img">
+        ${logoBox({ size: 'md' })}
+        <div class="fighter-record">${f.record.w}-${f.record.l}-${f.record.d}</div>
+        <div class="fighter-style-badge">${esc(f.style)}</div>
+        <div class="fighter-info">
+          <h3>${esc(f.name)}</h3>
+          <span class="nick">${esc(f.nick)}</span>
+          <div class="fighter-meta">
+            <span>${esc(DIVISIONS[f.division].name)} (${esc(DIVISIONS[f.division].limit)})</span>
+            <span class="rank">${rankText}</span>
+          </div>
+        </div>
+      </div>
+    </a>
+  </article>`;
+}
+
+function newsCard(n) {
+  return `<article class="news-card reveal">
+    <a class="news-card-link" href="#/news/${n.id}">
+      <div class="news-img">${logoBox({ size: 'md' })}</div>
+      <div class="news-body">
+        <span class="news-tag">${esc(n.tag)}</span>
+        <h3>${esc(n.title)}</h3>
+        <p>${esc(n.excerpt)}</p>
+        <span class="news-date">${formatDate(n.dateISO)}</span>
+      </div>
+    </a>
+  </article>`;
+}
+
+function mediaCard(m) {
+  return `<div class="media-card reveal" data-action="open-video" data-id="${m.id}" role="button" tabindex="0" aria-label="${esc(m.title)}">
+    ${logoBox({ size: 'md' })}
+    <span class="media-cat">${esc(m.category)}</span>
+    <div class="media-play"><i></i></div>
+    <span class="media-duration">${esc(m.duration)}</span>
+    <div class="media-title">${esc(m.title)}</div>
+  </div>`;
+}
+
+function newsletterSection() {
+  return `<section class="newsletter">
+    <div class="container newsletter-inner">
+      <div>
+        <h2>БУДЬ В КУРСЕ БОЁВ В ОКТАГОНЕ</h2>
+        <p>Подпишись на рассылку KUB Fighting Championship — узнавай первым о турнирах, билетах и эксклюзивных материалах MMA.</p>
+      </div>
+      <form class="newsletter-form" id="newsletterForm" novalidate>
+        <input type="email" placeholder="Введите ваш email" aria-label="Email для подписки" required>
+        <button type="submit">Подписаться</button>
+      </form>
+    </div>
+  </section>`;
+}
+
+function eventFeature(ev) {
+  const mainBout = ev.bouts[0];
+  const fa = getFighter(mainBout.a), fb = getFighter(mainBout.b);
+  const div = DIVISIONS[mainBout.division];
+  const smallText = `${mainBout.title ? 'Бой за пояс чемпиона KFC' : 'Главный бой турнира'} · ${div.name} (${div.limit})`;
+  const tagText = mainBout.title ? `Титульный бой · ${div.name} · ${mainBout.rounds} раундов` : `Главный бой · ${div.name}`;
+  return `<div class="event-feature reveal">
+    ${eventPoster(ev)}
+    <div class="event-info">
+      <span class="ev-tag">${esc(tagText)}</span>
+      <h3>${esc(lastNameUpper(fa))} <em>VS</em> ${esc(lastNameUpper(fb))}<small>${esc(smallText)}</small></h3>
+      <div class="event-meta">
+        <div><small>Дата</small><strong>${formatDate(ev.dateISO)}</strong></div>
+        <div><small>Арена</small><strong>${esc(ev.venue)} · ${esc(ev.city)}</strong></div>
+        <div><small>Начало</small><strong>${formatTime(ev.dateISO)} МСК</strong></div>
+      </div>
+      ${ev.status === 'upcoming' ? countdownMarkup(ev.dateISO) : `<div class="event-result-banner">Турнир завершён · Результаты в карде</div>`}
+      <div class="hero-actions" style="margin-top:26px">
+        <a href="#/events/${ev.id}" class="btn btn-outline">Полный кард</a>
+        ${ev.status === 'upcoming' ? `<a href="#/tickets?event=${ev.id}" class="btn btn-red">Купить билет</a>` : `<a href="#/media" class="btn btn-red">Видео турнира</a>`}
+      </div>
+    </div>
+  </div>`;
+}
+
+function boutRow(b, ev) {
+  const fa = getFighter(b.a), fb = getFighter(b.b);
+  const res = b.result;
+  const winA = res && res.winner === fa.id;
+  const winB = res && res.winner === fb.id;
+  const rankText = f => f.rank === 'champ' ? 'Чемпион' : '#' + f.rank;
+  const resultHtml = res ? `<div class="bout-result">
+      <span class="result-badge">${res.decision ? 'Решение' : esc(res.method.split(' ')[0])}</span>
+      <span>Победа: <strong>${esc(getFighter(res.winner).name)}</strong> · ${esc(res.method)}${res.decision ? ` (${esc(res.decision)})` : ` · ${res.round} раунд, ${res.time}`}</span>
+    </div>` : '';
+  return `<div class="fight-bout ${b.card === 'main' ? 'bout-main' : ''} ${res ? 'has-result' : ''} reveal">
+    <div class="bout-fighter ${winA ? 'winner' : (res ? 'loser' : '')}">
+      <div class="bout-avatar"><svg><use href="#kfc-logo"/></svg></div>
+      <div class="bout-info">
+        <a class="bout-name" href="#/fighters/${fa.id}">${esc(fa.name)}</a>
+        <span>${fa.record.w}-${fa.record.l}-${fa.record.d} · ${DIVISIONS[fa.division].short} · ${rankText(fa)}</span>
+      </div>
+    </div>
+    <div class="bout-vs">
+      <span class="bout-tag">${esc(b.tag || (b.card === 'main' ? 'Main Card' : 'Прелимы'))}${b.title ? ' · Титульный' : ''}</span>
+      <span class="vs-badge">VS</span>
+      <span class="bout-tag">${b.rounds} ${plural(b.rounds, ['раунд','раунда','раундов'])} × 5 мин</span>
+    </div>
+    <div class="bout-fighter right ${winB ? 'winner' : (res ? 'loser' : '')}">
+      <div class="bout-avatar"><svg><use href="#kfc-logo"/></svg></div>
+      <div class="bout-info">
+        <a class="bout-name" href="#/fighters/${fb.id}">${esc(fb.name)}</a>
+        <span>${fb.record.w}-${fb.record.l}-${fb.record.d} · ${DIVISIONS[fb.division].short} · ${rankText(fb)}</span>
+      </div>
+    </div>
+    ${resultHtml}
+  </div>`;
+}
+
+/* ==================== VIEWS ==================== */
+function viewHome() {
+  const upcoming = getUpcomingEvents();
+  const nextEv = upcoming[0] || EVENTS[0];
+  const topFighterIds = [1, 6, 11, 16, 20, 2, 7, 12];
+  const topFighters = topFighterIds.map(getFighter).filter(Boolean);
+  const { champ, ranked } = divisionFighters('light');
+  const previewRows = [champ, ...ranked.slice(0, 3)].filter(Boolean);
+  const latestNews = NEWS.slice(0, 4);
+  const latestMedia = MEDIA.slice(0, 4);
+
+  return `
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <span class="hero-label">Профессиональная лига смешанных единоборств (MMA)</span>
+          <h1 class="hero-title">KUB <span>FC</span></h1>
+          <p class="hero-sub">Куб Бойцовский Чемпионат · Октагон</p>
+          <p class="hero-desc"><strong>KUB Fighting Championship (KFC)</strong> — российская лига ММА, где встречаются ударники, борцы и мастера джиу-джитсу. Тейкдауны, партер, ground-and-pound и нокауты — всё то, за что любят смешанные единоборства.</p>
+          <div class="hero-actions">
+            <a href="#/events/${nextEv.id}" class="btn btn-red">Смотреть кард</a>
+            <a href="#/fighters" class="btn btn-outline">Ростер бойцов MMA</a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-bottom">
+        <div class="hero-next">
+          <span class="hero-next-badge"><span class="live-dot"></span>MMA LIVE</span>
+          <div class="hero-next-text">
+            <strong>${esc(nextEv.shortTitle)} · ${formatDate(nextEv.dateISO).toUpperCase()} · ОКТАГОН</strong>
+            <span>${esc(nextEv.venue)} · Главный бой: ${esc(lastNameUpper(getFighter(nextEv.bouts[0].a)))} vs ${esc(lastNameUpper(getFighter(nextEv.bouts[0].b)))}</span>
+          </div>
+        </div>
+        <button class="scroll-hint" type="button" data-action="scroll-next"><span>Листай</span><i></i></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section next-event" id="nextEvent">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="head-row">
+          <div>
+            <span class="label">Следующий турнир MMA</span>
+            <h2>${esc(nextEv.title.toUpperCase())}</h2>
+          </div>
+          <a href="#/events" class="link-more">Все турниры →</a>
+        </div>
+      </div>
+      ${eventFeature(nextEv)}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="head-row">
+          <div>
+            <span class="label">Календарь лиги ММА</span>
+            <h2>БЛИЖАЙШИЕ ТУРНИРЫ</h2>
+          </div>
+          <a href="#/events" class="link-more">Полный календарь →</a>
+        </div>
+      </div>
+      <div class="events-grid">${upcoming.slice(0, 4).map(eventCard).join('')}</div>
+    </div>
+  </section>
+
+  <section class="section fighters">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="head-row">
+          <div>
+            <span class="label">Ростер KUB Fighting Championship</span>
+            <h2>БОЙЦЫ СМЕШАННЫХ ЕДИНОБОРСТВ</h2>
+            <p>Универсалы из мира MMA: ударные техники, вольная и греко-римская борьба, бразильское джиу-джитсу и самбо.</p>
+          </div>
+          <a href="#/fighters" class="link-more">Весь состав →</a>
+        </div>
+      </div>
+      <div class="fighters-grid">${topFighters.map(fighterCard).join('')}</div>
+    </div>
+  </section>
+
+  <section class="section rankings">
+    <div class="container">
+      <div class="rankings-preview-grid">
+        <div class="reveal">
+          <span class="label">Официальный рейтинг ММА</span>
+          <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(40px, 4.8vw, 76px);line-height:.95">РЕЙТИНГ KFC ПО ДИВИЗИОНАМ</h2>
+          <p style="color:var(--gray);margin-top:14px;font-size:15px;line-height:1.65;max-width:620px">Чемпионы и претенденты в пяти весовых категориях. Очки начисляются за победы, досрочные финиши и активность бойца.</p>
+          <div class="hero-actions" style="margin-top:24px">
+            <a href="#/rankings" class="btn btn-red">Полный рейтинг</a>
+            <a href="#/fighters" class="btn btn-outline">Все бойцы</a>
+          </div>
+        </div>
+        <div class="rank-preview-card reveal">
+          ${previewRows.map((f, i) => `<a class="mini-rank-row" href="#/fighters/${f.id}">
+            <span class="rnum">${i === 0 ? 'Ч' : i}</span>
+            <span><strong>${esc(f.name)}</strong><small>${esc(f.nick)} · ${esc(DIVISIONS[f.division].short)} вес</small></span>
+            <span class="rrec">${f.record.w}-${f.record.l}-${f.record.d}</span>
+          </a>`).join('')}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="head-row">
+          <div>
+            <span class="label">Пресс-центр KFC</span>
+            <h2>ПОСЛЕДНИЕ НОВОСТИ ММА</h2>
+          </div>
+          <a href="#/news" class="link-more">Все новости →</a>
+        </div>
+      </div>
+      <div class="news-grid">${latestNews.map(newsCard).join('')}</div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="head-row">
+          <div>
+            <span class="label">Видео из октагона</span>
+            <h2>МЕДИА KFC</h2>
+          </div>
+          <a href="#/media" class="link-more">Все видео →</a>
+        </div>
+      </div>
+      <div class="media-grid">${latestMedia.map(mediaCard).join('')}</div>
+    </div>
+  </section>
+
+  ${newsletterSection()}
+  `;
+}
+
+/* ---------- EVENTS LIST ---------- */
+let eventsFilter = { status: 'all', q: '' };
+
+function viewEvents() {
+  return `
+  <section class="section" style="padding-top:48px">
+    <div class="container">
+      ${breadcrumbs([{ label:'Главная', href:'#/' }, { label:'Турниры' }])}
+      ${pageHead('Календарь лиги ММА', 'ТУРНИРЫ KFC', 'Предстоящие турниры, билеты и результаты прошедших вечеров MMA. Выберите событие, чтобы открыть полный кард и результаты боёв.')}
+      <div class="toolbar reveal">
+        <div class="filter-tabs">
+          <button type="button" class="filter-tab active" data-events-status="all">Все турниры</button>
+          <button type="button" class="filter-tab" data-events-status="upcoming">Предстоящие</button>
+          <button type="button" class="filter-tab" data-events-status="past">Прошедшие</button>
+        </div>
+        <div class="toolbar-right">
+          <input class="search-input" id="eventsSearch" type="search" placeholder="Поиск: название, город, арена...">
+          <span class="events-count" id="eventsCount"></span>
+        </div>
+      </div>
+      <div class="events-grid" id="eventsGrid"></div>
+    </div>
+  </section>`;
+}
+
+function initEventsPage() {
+  eventsFilter = { status: 'all', q: '' };
+  const input = $('#eventsSearch'); if (input) input.value = '';
+  renderEventsGrid();
+}
+
+function renderEventsGrid() {
+  const grid = $('#eventsGrid'); if (!grid) return;
+  let list = EVENTS.slice();
+  if (eventsFilter.status === 'upcoming') list = list.filter(e => e.status === 'upcoming');
+  if (eventsFilter.status === 'past') list = list.filter(e => e.status === 'past');
+  const q = eventsFilter.q.trim().toLowerCase();
+  if (q) list = list.filter(e => (e.title + ' ' + e.city + ' ' + e.venue + ' ' + e.subtitle).toLowerCase().includes(q));
+  list.sort((a,b) => {
+    if (a.status !== b.status) return a.status === 'upcoming' ? -1 : 1;
+    return a.status === 'upcoming' ? new Date(a.dateISO) - new Date(b.dateISO) : new Date(b.dateISO) - new Date(a.dateISO);
+  });
+  grid.innerHTML = list.length ? list.map(eventCard).join('') : `<div class="empty-state"><strong>НИЧЕГО НЕ НАЙДЕНО</strong>Попробуйте изменить фильтр или поисковый запрос.</div>`;
+  const count = $('#eventsCount');
+  if (count) count.textContent = `${list.length} ${plural(list.length, ['турнир','турнира','турниров'])}`;
+  initReveal();
+}
+
+/* ---------- EVENT DETAIL ---------- */
+function viewEventDetail(id) {
+  const ev = getEvent(id);
+  if (!ev) return viewNotFound('Турнир не найден', 'Возможно, турнир перенесён или удалён из календаря.');
+  const mainBouts = ev.bouts.filter(b => b.card === 'main');
+  const prelimBouts = ev.bouts.filter(b => b.card === 'prelim');
+  const mainBout = ev.bouts[0];
+  const fa = getFighter(mainBout.a), fb = getFighter(mainBout.b);
+
+  return `
+  <section class="section event-detail-hero">
+    <div class="container">
+      ${breadcrumbs([{ label:'Главная', href:'#/' }, { label:'Турниры', href:'#/events' }, { label:ev.shortTitle }])}
+      <div class="event-detail-grid">
+        <div class="event-detail-poster reveal">${eventPoster(ev, true)}</div>
+        <div class="event-detail-info reveal">
+          <span class="ev-tag">${ev.status === 'upcoming' ? 'Предстоящий турнир · MMA' : 'Завершённый турнир · Результаты'}</span>
+          <h1>${esc(ev.title)}</h1>
+          <p class="event-detail-lead">${esc(ev.desc)}</p>
+          <div class="event-meta">
+            <div><small>Дата</small><strong>${formatDate(ev.dateISO)}</strong></div>
+            <div><small>Арена</small><strong>${esc(ev.venue)} · ${esc(ev.city)}</strong></div>
+            <div><small>Начало</small><strong>${formatTime(ev.dateISO)} МСК</strong></div>
+            <div><small>Боёв в карде</small><strong>${ev.bouts.length}</strong></div>
+          </div>
+          ${ev.status === 'upcoming' ? countdownMarkup(ev.dateISO) : `<div class="event-result-banner">Турнир завершён · Результаты всех боёв ниже</div>`}
+          <div class="hero-actions" style="margin-top:24px">
+            ${ev.status === 'upcoming' ? `<a href="#/tickets?event=${ev.id}" class="btn btn-red">Купить билет</a>` : `<a href="#/media" class="btn btn-red">Видео турнира</a>`}
+            <button type="button" class="btn btn-outline" data-action="share">Поделиться</button>
+          </div>
+          <p style="font-size:13px;color:var(--gray);margin-top:18px">Главный бой: <strong style="color:#fff">${esc(fa.name)}</strong> vs <strong style="color:#fff">${esc(fb.name)}</strong></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="card-block">
+        <h2 class="sub-heading">MAIN CARD</h2>
+        <div class="fight-card-list">${mainBouts.map(b => boutRow(b, ev)).join('')}</div>
+      </div>
+      ${prelimBouts.length ? `<div class="card-block">
+        <h2 class="sub-heading">ПРЕЛИМЫ</h2>
+        <div class="fight-card-list">${prelimBouts.map(b => boutRow(b, ev)).join('')}</div>
+      </div>` : ''}
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container venue-grid">
+      <div class="venue-card reveal">
+        <span class="label">Место проведения</span>
+        <h3>${esc(ev.venue)}</h3>
+        <p>${esc(ev.address)}</p>
+        <p class="venue-city">${esc(ev.city)}</p>
+        <a class="btn btn-outline btn-sm" style="margin-top:18px" target="_blank" rel="noopener" href="https://yandex.ru/maps/?text=${encodeURIComponent(ev.city + ', ' + ev.venue)}">Открыть в Яндекс.Картах</a>
+      </div>
+      <div class="venue-card reveal">
+        <span class="label">${ev.status === 'upcoming' ? 'Билеты на турнир' : 'Как это было'}</span>
+        ${ev.status === 'upcoming'
+          ? `<div class="ticket-mini-grid">${TICKET_TYPES.map(t => `<div class="ticket-mini"><span>${esc(t.name)}</span><strong>${formatPrice(t.price)}</strong></div>`).join('')}</div>
+             <a href="#/tickets?event=${ev.id}" class="btn btn-red btn-sm" style="margin-top:18px">Купить билет</a>`
+          : `<p style="font-size:15px;line-height:1.65;color:var(--gray-light)">Турнир завершён. Смотрите результаты в карде выше, а лучшие моменты и полные бои — в разделе «Медиа».</p>
+             <a href="#/media" class="btn btn-outline btn-sm" style="margin-top:18px">Смотреть видео</a>`}
+      </div>
+    </div>
+  </section>`;
+}
+
+/* ---------- FIGHTERS LIST ---------- */
+let fightersFilter = { division: 'all', q: '' };
+
+function viewFighters() {
+  const tabs = `<button type="button" class="filter-tab active" data-fighter-div="all">Все дивизионы</button>` +
+    DIVISION_ORDER.map(d => `<button type="button" class="filter-tab" data-fighter-div="${d}">${esc(DIVISIONS[d].name)}</button>`).join('');
+  return `
+  <section class="section" style="padding-top:48px">
+    <div class="container">
+      ${breadcrumbs([{ label:'Главная', href:'#/' }, { label:'Бойцы' }])}
+      ${pageHead('Ростер KUB Fighting Championship', 'БОЙЦЫ ММА', 'Чемпионы, претенденты и молодые проспекты лиги. Выберите бойца, чтобы открыть профиль, статистику и историю боёв.')}
+      <div class="toolbar reveal">
+        <div class="filter-tabs">${tabs}</div>
+        <div class="toolbar-right">
+          <input class="search-input" id="fightersSearch" type="search" placeholder="Поиск: имя, прозвище, команда...">
+          <span class="events-count" id="fightersCount"></span>
+        </div>
+      </div>
+      <div class="fighters-grid" id="fightersGrid"></div>
+    </div>
+  </section>`;
+}
+
+function initFightersPage() {
+  fightersFilter = { division: 'all', q: '' };
+  const input = $('#fightersSearch'); if (input) input.value = '';
+  $$('[data-fighter-div]').forEach(b => b.classList.toggle('active', b.dataset.fighterDiv === 'all'));
+  renderFightersGrid();
+}
+
+function renderFightersGrid() {
+  const grid = $('#fightersGrid'); if (!grid) return;
+  let list = FIGHTERS.slice();
+  if (fightersFilter.division !== 'all') list = list.filter(f => f.division === fightersFilter.division);
+  const q = fightersFilter.q.trim().toLowerCase();
+  if (q) list = list.filter(f => (f.name + ' ' + f.nick + ' ' + f.team + ' ' + f.city + ' ' + f.style).toLowerCase().includes(q));
+  list.sort((a,b) => {
+    const da = DIVISION_ORDER.indexOf(a.division), db = DIVISION_ORDER.indexOf(b.division);
+    if (da !== db) return da - db;
+    const ra = a.rank === 'champ' ? 0 : a.rank, rb = b.rank === 'champ' ? 0 : b.rank;
+    return ra - rb;
+  });
+  grid.innerHTML = list.length ? list.map(fighterCard).join('') : `<div class="empty-state"><strong>БОЙЦЫ НЕ НАЙДЕНЫ</strong>Попробуйте изменить фильтр или поиск.</div>`;
+  const count = $('#fightersCount');
+  if (count) count.textContent = `${list.length} ${plural(list.length, ['боец','бойца','бойцов'])}`;
+  initReveal();
+}
+
+/* ---------- FIGHTER DETAIL ---------- */
+function fighterHistory(f) {
+  const same = FIGHTERS.filter(x => x.division === f.division && x.id !== f.id);
+  const pool = [
+    { eventId: 46, label: 'KFC 46 · Битва за пояс', dateISO: '2026-10-18T12:00:00' },
+    { eventId: 45, label: 'KFC 45 · Осенний натиск', dateISO: '2026-08-22T12:00:00' },
+    { eventId: null, label: 'KFC 44 · Зимний рубеж', dateISO: '2026-06-14T12:00:00' },
+    { eventId: null, label: 'KFC 43 · Кубок Севера', dateISO: '2026-04-11T12:00:00' },
+    { eventId: null, label: 'KFC 42 · Стальной характер', dateISO: '2026-02-08T12:00:00' }
+  ];
+  const isChamp = f.rank === 'champ';
+  const lossIdx = isChamp ? (f.record.l >= 3 ? [3] : []) : (f.record.l >= 2 ? [1, 3] : [0]);
+  const rounds = [3,2,1,3,2,1];
+  const times = ['2:41','4:05','1:18','3:30','0:47','2:12'];
+  return pool.map((ev, i) => {
+    const opp = same[(f.id + i) % same.length];
+    const isLoss = lossIdx.includes(i);
+    let method;
+    if (isLoss) {
+      method = (opp.ko >= opp.sub) ? 'KO/TKO' : (opp.sub > 0 ? 'Сабмишен' : 'Единогласное решение');
+    } else {
+      if (f.ko > 0 && i % 3 === 0) method = 'KO/TKO';
+      else if (f.sub > 0 && i % 3 === 1) method = 'Сабмишен';
+      else if (f.dec > 0) method = 'Единогласное решение';
+      else if (f.ko > 0) method = 'KO/TKO';
+      else method = 'Сабмишен';
+    }
+    const isDec = method.includes('решение');
+    const round = isDec ? 3 : rounds[(f.id + i) % rounds.length];
+    const time = isDec ? '5:00' : times[(f.id + i) % times.length];
+    return { ...ev, opponent: opp, result: isLoss ? 'loss' : 'win', method, round, time };
+  });
+}
+
+function findNextBout(f) {
+  const upcoming = getUpcomingEvents();
+  for (const ev of upcoming) {
+    for (const b of ev.bouts) {
+      if (b.a === f.id || b.b === f.id) {
+        const oppId = b.a === f.id ? b.b : b.a;
+        return { ev, bout: b, opponent: getFighter(oppId) };
+      }
+    }
+  }
+  return null;
+}
+
+function viewFighterDetail(id) {
+  const f = getFighter(id);
+  if (!f) return viewNotFound('Боец не найден', 'Возможно, профиль бойца перемещён или ещё не добавлен.');
+  const totalWins = Math.max(1, f.ko + f.sub + f.dec);
+  const koPct = Math.round(f.ko / totalWins * 100);
+  const subPct = Math.round(f.sub / totalWins * 100);
+  const decPct = Math.max(0, 100 - koPct - subPct);
+  const history = fighterHistory(f);
+  const next = findNextBout(f);
+  const rankText = f.rank === 'champ' ? 'Чемпион дивизиона' : `#${f.rank} в дивизионе`;
+  const div = DIVISIONS[f.division];
+
+  const nextHtml = next ? `<div class="next-bout-card">
+      <span class="label">Следующий бой</span>
+      <strong><a href="#/events/${next.ev.id}">${esc(next.ev.shortTitle)}</a> · ${formatDate(next.ev.dateISO)}</strong>
+      <span>Соперник: <a href="#/fighters/${next.opponent.id}">${esc(next.opponent.name)}</a> ${next.bout.title ? '· Титульный бой' : ''}</span>
+      <a href="#/events/${next.ev.id}" class="link-more">Кард турнира →</a>
+    </div>` : `<div class="next-bout-card">
+      <span class="label">Следующий бой</span>
+      <span>Информация о следующем поединке появится позже.</span>
+    </div>`;
+
+  return `
+  <section class="section" style="padding-top:40px">
+    <div class="container">
+      ${breadcrumbs([{ label:'Главная', href:'#/' }, { label:'Бойцы', href:'#/fighters' }, { label:f.name }])}
+      <div class="fighter-profile-grid">
+        <div class="fighter-profile-visual reveal">
+          <div class="fighter-profile-frame">
+            ${logoBox({ size: 'xl', label: 'KFC · MMA', sub: 'Фото бойца' })}
+            <div class="fighter-record big">${f.record.w}-${f.record.l}-${f.record.d}</div>
+          </div>
+          <div class="fighter-quick-stats">
+            <div><small>Возраст</small><strong>${f.age}</strong></div>
+            <div><small>Рост</small><strong>${f.height} см</strong></div>
+            <div><small>Размах</small><strong>${f.reach} см</strong></div>
+            <div><small>Стойка</small><strong>${STANCE_RU[f.stance] || f.stance}</strong></div>
+          </div>
+        </div>
+        <div class="fighter-profile-info reveal">
+          <span class="label">${esc(div.name)} · ${esc(div.limit)}</span>
+          <h1>${esc(f.name.toUpperCase())}</h1>
+          <span class="nick">${esc(f.nick)}</span>
+          <p class="fighter-bio">${esc(f.bio)}</p>
+          <div class="fighter-facts">
+            <div><small>Рейтинг</small><strong>${rankText}</strong></div>
+            <div><small>Команда</small><strong>${esc(f.team)}</strong></div>
+            <div><small>Город</small><strong>${esc(f.city)}</strong></div>
+            <div><small>Дебют в ММА</small><strong>${esc(f.debut)}</strong></div>
+          </div>
+          <div class="record-breakdown">
+            <h4>Статистика побед</h4>
+            <div class="rb-bar">
+              <span class="rb-ko" style="width:${koPct}%"></span>
+              <span class="rb-sub" style="width:${subPct}%"></span>
+              <span class="rb-dec" style="width:${decPct}%"></span>
+            </div>
+            <div class="rb-legend">
+              <span><i class="dot ko"></i>KO/TKO: ${f.ko}</span>
+              <span><i class="dot sub"></i>Сабмишены: ${f.sub}</span>
+              <span><i class="dot dec"></i>Решения: ${f.dec}</span>
+            </div>
+          </div>
+          ${nextHtml}
+          <div class="hero-actions" style="margin-top:24px">
+            <a href="#/fighters" class="btn btn-outline">Все бойцы</a>
+            <a href="#/rankings" class="btn btn-outline">Рейтинги</a>
+            ${next && next.ev.status === 'upcoming' ? `<a href="#/tickets?event=${next.ev.id}" class="btn btn-red">Купить билет</a>` : ''}
+          </div>
+        </div>
+      </div>
+
+      <div class="fighter-history reveal">
+        <h2 class="sub-heading">ПОСЛЕДНИЕ БОИ</h2>
+        <div class="history-table">
+          <div class="history-head">
+            <span>Дата</span><span>Турнир</span><span>Соперник</span><span>Результат</span><span>Метод</span><span>Раунд / время</span>
+          </div>
+          ${history.map(h => `<div class="history-row">
+            <span>${formatDateShort(h.dateISO)}</span>
+            <span class="hist-event">${h.eventId ? `<a href="#/events/${h.eventId}">${esc(h.label)}</a>` : esc(h.label)}</span>
+            <span class="hist-opp"><a href="#/fighters/${h.opponent.id}">${esc(h.opponent.name)}</a><small>${h.opponent.record.w}-${h.opponent.record.l}-${h.opponent.record.d}</small></span>
+            <span class="hist-res ${h.result}">${h.result === 'win' ? 'Победа' : 'Поражение'}</span>
+            <span>${esc(h.method)}</span>
+            <span>${h.round} раунд · ${h.time}</span>
+          </div>`).join('')}
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
+/* ---------- RANKINGS ---------- */
+let rankingsDiv = 'light';
+
+function viewRankings() {
+  const tabs = DIVISION_ORDER.map(d =>
+    `<button type="button" class="rank-tab ${d === rankingsDiv ? 'active' : ''}" data-rank-div="${d}">${esc(DIVISIONS[d].name)}</button>`
+  ).join('');
+  return `
+  <section class="section rankings" style="padding-top:48px">
+    <div class="container">
+      ${breadcrumbs([{ label:'Главная', href:'#/' }, { label:'Рейтинги' }])}
+      ${pageHead('Официальный рейтинг ММА', 'РЕЙТИНГ KFC ПО ДИВИЗИОНАМ', 'Актуальное положение бойцов смешанных единоборств в весовых категориях лиги. Чемпион стоит отдельно, претенденты пронумерованы по очкам.')}
+      <div class="rank-tabs" id="rankTabs">${tabs}</div>
+      <div id="rankingsContent"></div>
+      <div class="rank-note reveal">Очки начисляются за победы, досрочные финиши и активность бойца. Чемпион дивизиона получает 1200 очков и статус вне рейтинга. Победа над соперником из топ-5 приносит дополнительные бонусные очки.</div>
+    </div>
+  </section>`;
+}
+
+function initRankingsPage() {
+  rankingsDiv = 'light';
+  $$('[data-rank-div]').forEach(b => b.classList.toggle('active', b.dataset.rankDiv === 'light'));
+  renderRankings(rankingsDiv);
+}
+
+function renderRankings(div) {
+  const box = $('#rankingsContent'); if (!box) return;
+  const { champ, ranked } = divisionFighters(div);
+  const d = DIVISIONS[div];
+  let html = '';
+  if (champ) {
+    html += `<div class="champion-card reveal">
+      <div class="champion-logo">${logoBox({ size: 'sm' })}</div>
+      <div class="champion-info">
+        <span class="label">Чемпион · ${esc(d.name)}</span>
+        <h3><a href="#/fighters/${champ.id}">${esc(champ.name)}</a></h3>
+        <span class="nick">${esc(champ.nick)}</span>
+        <p>${esc(champ.style)} · ${esc(champ.team)} · ${esc(champ.city)}</p>
+      </div>
+      <div class="champion-actions">
+        <span class="champion-record">${champ.record.w}-${champ.record.l}-${champ.record.d}</span>
+        <a href="#/fighters/${champ.id}" class="btn btn-red btn-sm">Профиль бойца</a>
+      </div>
+    </div>`;
+  }
+  html += `<div class="rank-table reveal">
+    <div class="rank-head">
+      <span>#</span><span>Боец MMA</span><span>Рекорд</span><span>Финиши</span><span style="text-align:right">Очки</span>
+    </div>
+    ${ranked.length ? ranked.map((f, i) => `<a class="rank-row" href="#/fighters/${f.id}">
+      <span class="rank-num">${f.rank}</span>
+      <div class="rank-fighter">
+        <strong>${esc(f.name)}</strong>
+        <span>${esc(f.nick)} · ${esc(f.style)}</span>
+      </div>
+      <span class="rank-record">${f.record.w}-${f.record.l}-${f.record.d}</span>
+      <span class="rank-finish">${f.ko + f.sub} (${f.ko} KO / ${f.sub} SUB)</span>
+      <span class="rank-points">${RANK_POINTS[i] != null ? RANK_POINTS[i] : 700 - (i - 4) * 40}</span>
+    </a>`).join('') : `<div class="empty-state"><strong>РЕЙТИНГ ФОРМИРУЕТСЯ</strong>Пока в дивизионе нет претендентов.</div>`}
+  </div>`;
+  box.innerHTML = html;
+  initReveal();
+}
+
+/* ---------- NEWS ---------- */
+let newsFilter = { cat: 'all' };
+
+function viewNews() {
+  const cats = ['all', ...new Set(NEWS.map(n => n.tag))];
+  const tabs = cats.map(c => `<button type="button" class="filter-tab ${c === 'all' ? 'active' : ''}" data-news-cat="${esc(c)}">${c === 'all' ? 'Все новости' : esc(c)}</button>`).join('');
+  return `
+  <section class="section" style="padding-top:48px">
+    <div class="container">
+      ${breadcrumbs([{ label:'Главная', href:'#/' }, { label:'Новости' }])}
+      ${pageHead('Пресс-центр KFC', 'НОВОСТИ ММА', 'Анонсы турниров, интервью с бойцами, трансферы и новости лиги.')}
+      <div class="toolbar reveal">
+        <div class="filter-tabs" id="newsTabs">${tabs}</div>
+        <span class="events-count" id="newsCount"></span>
+      </div>
+      <div class="news-grid" id="newsGrid"></div>
+    </div>
+  </section>`;
+}
+
+function initNewsPage() {
+  newsFilter = { cat: 'all' };
+  renderNewsGrid();
+}
+
+function renderNewsGrid() {
+  const grid = $('#newsGrid'); if (!grid) return;
+  let list = NEWS.slice();
+  if (newsFilter.cat !== 'all') list = list.filter(n => n.tag === newsFilter.cat);
+  grid.innerHTML = list.length ? list.map(newsCard).join('') : `<div class="empty-state"><strong>НОВОСТЕЙ НЕТ</strong>В этой категории пока ничего не опубликовано.</div>`;
+  const count = $('#newsCount');
+  if (count) count.textContent = `${list.length} ${plural(list.length, ['новость','новости','новостей'])}`;
+  initReveal();
+}
+
+function viewNewsDetail(id) {
+  const n = getNews(id);
+  if (!n) return viewNotFound('Новость не найдена', 'Возможно, материал был удалён или перемещён.');
+  const related = NEWS.filter(x => x.id !== n.id).slice(0, 4);
+  return `
+  <section class="section" style="padding-top:40px">
+    <div class="container">
+      ${breadcrumbs([{ label:'Главная', href:'#/' }, { label:'Новости', href:'#/news' }, { label:n.tag }])}
+      <article class="article reveal">
+        <div class="news-banner">${logoBox({ size: 'lg', label: 'KFC · NEWS', sub: n.tag })}</div>
+        <div class="article-meta">
+          <span class="news-tag">${esc(n.tag)}</span>
+          <time>${formatDate(n.dateISO)}</time>
+        </div>
+        <h1>${esc(n.title)}</h1>
+        <div class="article-body">${n.body.map(p => `<p>${esc(p)}</p>`).join('')}</div>
+        <div class="article-actions">
+          <a href="#/news" class="btn btn-outline btn-sm">← Все новости</a>
+          <button type="button" class="btn btn-red btn-sm" data-action="share">Поделиться</button>
+        </div>
+      </article>
+      <div class="section-head reveal" style="margin-top:20px">
+        <span class="label">Читайте также</span>
+        <h2 style="font-size:clamp(32px, 3.6vw, 50px)">ДРУГИЕ НОВОСТИ</h2>
+      </div>
+      <div class="news-grid">${related.map(newsCard).join('')}</div>
+    </div>
+  </section>`;
+}
+
+/* ---------- MEDIA ---------- */
+let mediaFilter = 'all';
+
+function viewMedia() {
+  const cats = ['all', ...new Set(MEDIA.map(m => m.category))];
+  const tabs = cats.map(c => `<button type="button" class="filter-tab ${c === 'all' ? 'active' : ''}" data-media-cat="${esc(c)}">${c === 'all' ? 'Все видео' : esc(c)}</button>`).join('');
+  return `
+  <section class="section" style="padding-top:48px">
+    <div class="container">
+      ${breadcrumbs([{ label:'Главная', href:'#/' }, { label:'Медиа' }])}
+      ${pageHead('Видео из октагона', 'МЕДИА KFC', 'Полные бои, лучшие нокауты и сабмишены, бэкстейдж турниров и интервью с бойцами.')}
+      <div class="toolbar reveal">
+        <div class="filter-tabs" id="mediaTabs">${tabs}</div>
+        <span class="events-count" id="mediaCount"></span>
+      </div>
+      <div class="media-grid" id="mediaGrid"></div>
+    </div>
+  </section>`;
+}
+
+function initMediaPage() {
+  mediaFilter = 'all';
+  renderMediaGrid();
+}
+
+function renderMediaGrid() {
+  const grid = $('#mediaGrid'); if (!grid) return;
+  let list = MEDIA.slice();
+  if (mediaFilter !== 'all') list = list.filter(m => m.category === mediaFilter);
+  grid.innerHTML = list.length ? list.map(mediaCard).join('') : `<div class="empty-state"><strong>ВИДЕО НЕ НАЙДЕНО</strong>В этой категории пока нет роликов.</div>`;
+  const count = $('#mediaCount');
+  if (count) count.textContent = `${list.length} ${plural(list.length, ['видео','видео','видео'])}`;
+  initReveal();
+}
+
+/* ---------- TICKETS ---------- */
+let ticketState = {
+  eventId: 47,
+  qty: { fan: 0, standard: 0, vip: 0, octagon: 0 },
+  promo: false
+};
+
+function ensureTicketState(query) {
+  const upcoming = getUpcomingEvents();
+  const requested = Number(query && query.event);
+  const ev = upcoming.find(e => e.id === requested) || upcoming[0];
+  if (ticketState.eventId !== ev.id) {
+    ticketState = { eventId: ev.id, qty: { fan: 0, standard: 0, vip: 0, octagon: 0 }, promo: false };
+  }
+  return ev;
+}
+
+function ticketCardsHTML() {
+  return TICKET_TYPES.map(t => {
+    const q = ticketState.qty[t.id] || 0;
+    return `<div class="ticket-type ${q > 0 ? 'selected' : ''}" data-type="${t.id}">
+      <div class="tt-top"><h4>${esc(t.name)}</h4><span class="tt-price">${formatPrice(t.price)}</span></div>
+      <p>${esc(t.desc)}</p>
+      <div class="tt-qty">
+        <button type="button" class="qty-btn" data-qty="${t.id}" data-delta="-1" aria-label="Уменьшить">−</button>
+        <span class="qty-val">${q}</span>
+        <button type="button" class="qty-btn" data-qty="${t.id}" data-delta="1" aria-label="Увеличить">+</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function calcTicketTotals() {
+  const ev = getEvent(ticketState.eventId) || getUpcomingEvents()[0];
+  const items = TICKET_TYPES.map(t => ({ ...t, qty: ticketState.qty[t.id] || 0 })).filter(t => t.qty > 0);
+  const subtotal = items.reduce((s, t) => s + t.price * t.qty, 0);
+  const discount = ticketState.promo ? Math.round(subtotal * 0.1) : 0;
+  return { ev, items, subtotal, discount, total: subtotal - discount };
+}
+
+function viewTickets(query) {
+  const ev = ensureTicketState(query);
+  const upcoming = getUpcomingEvents();
+  const selectBtns = upcoming.map(e => `<button type="button" class="event-select-btn ${e.id === ticketState.eventId ? 'active' : ''}" data-ticket-event="${e.id}">
+      <strong>${esc(e.shortTitle)}</strong><span>${formatDate(e.dateISO)} · ${esc(e.city)}</span>
+    </button>`).join('');
+
+  return `
+  <section class="section" style="padding-top:44px">
+    <div class="container">
+      ${breadcrumbs([{ label:'Главная', href:'#/' }, { label:'Билеты' }])}
+      ${pageHead('Билеты на турниры', 'КУПИТЬ БИЛЕТ', 'Выберите турнир, категорию места и количество билетов. После оформления вы получите электронный билет с кодом.')}
+      <div class="tickets-layout">
+        <div class="tickets-main">
+          <div class="tickets-block reveal">
+            <h3 class="block-title">1. Выберите турнир</h3>
+            <div class="event-select-row">${selectBtns}</div>
+          </div>
+          <div class="tickets-block reveal">
+            <h3 class="block-title">2. Категории билетов</h3>
+            <div class="ticket-types" id="ticketTypes">${ticketCardsHTML()}</div>
+          </div>
+          <div class="tickets-block reveal">
+            <h3 class="block-title">3. Промокод</h3>
+            <div class="promo-row">
+              <input id="promoInput" type="text" placeholder="Введите промокод (например, KFC2026)" autocomplete="off">
+              <button type="button" class="btn btn-outline btn-sm" data-action="apply-promo">Применить</button>
+            </div>
+            <p class="promo-msg" id="promoMsg"></p>
+          </div>
+          <div class="tickets-block reveal" id="checkout">
+            <h3 class="block-title">4. Оформление заказа</h3>
+            <form id="checkoutForm" class="checkout-form" novalidate>
+              <div class="form-grid">
+                <div class="field"><label for="customerName">Имя и фамилия</label><input id="customerName" name="customerName" type="text" placeholder="Иван Иванов" autocomplete="name"></div>
+                <div class="field"><label for="customerPhone">Телефон</label><input id="customerPhone" name="customerPhone" type="tel" placeholder="+7 900 000-00-00" autocomplete="tel"></div>
+                <div class="field full"><label for="customerEmail">Email для электронного билета</label><input id="customerEmail" name="customerEmail" type="email" placeholder="mail@example.com" autocomplete="email"></div>
+                <div class="field"><label for="delivery">Получение</label>
+                  <select id="delivery" name="delivery">
+                    <option value="email">Электронный билет на email</option>
+                    <option value="boxoffice">Получить на кассе перед турниром</option>
+                  </select>
+                </div>
+                <div class="field full"><label>Способ оплаты (демо)</label>
+                  <div class="radio-cards">
+                    <label class="radio-card"><input type="radio" name="payment" value="card" checked> Банковская карта</label>
+                    <label class="radio-card"><input type="radio" name="payment" value="sbp"> СБП</label>
+                    <label class="radio-card"><input type="radio" name="payment" value="cash"> Наличные на кассе</label>
+                  </div>
+                </div>
+              </div>
+              <div class="form-error" id="checkoutError"></div>
+              <button class="btn btn-red" type="submit">Оплатить и получить билет</button>
+              <p style="font-size:12px;color:var(--gray);margin-top:12px">Нажимая кнопку, вы соглашаетесь с правилами лиги. Это демо-оплата: реальные деньги не списываются.</p>
+            </form>
+          </div>
+        </div>
+        <aside class="tickets-summary" id="ticketSummary"></aside>
+      </div>
+    </div>
+  </section>`;
+}
+
+function initTicketsPage() {
+  updateTicketCards();
+  updateTicketSummary();
+  const input = $('#promoInput'); if (input) input.value = '';
+  const msg = $('#promoMsg'); if (msg) { msg.textContent = ''; msg.className = 'promo-msg'; }
+}
+
+function updateTicketCards() {
+  const box = $('#ticketTypes'); if (!box) return;
+  box.innerHTML = ticketCardsHTML();
+}
+
+function updateTicketSummary() {
+  const box = $('#ticketSummary'); if (!box) return;
+  const { ev, items, subtotal, discount, total } = calcTicketTotals();
+  const totalQty = items.reduce((s, t) => s + t.qty, 0);
+  box.innerHTML = `<div class="summary-card">
+    <h3>Ваш заказ</h3>
+    <div class="summary-event">
+      <strong>${esc(ev.shortTitle)}: ${esc(ev.subtitle)}</strong>
+      <span>${formatDate(ev.dateISO)} · ${esc(ev.city)} · ${esc(ev.venue)}</span>
+    </div>
+    ${items.length ? `<div class="summary-items">${items.map(t => `<div class="summary-item"><span>${esc(t.name)} × ${t.qty}</span><span>${formatPrice(t.price * t.qty)}</span></div>`).join('')}</div>` : `<p class="summary-empty">Билеты не выбраны. Нажмите «+» на нужной категории.</p>`}
+    <div class="summary-rows">
+      <div><span>Сумма</span><span>${formatPrice(subtotal)}</span></div>
+      ${discount ? `<div class="discount"><span>Скидка (KFC2026)</span><span>−${formatPrice(discount)}</span></div>` : ''}
+      <div class="total"><span>Итого</span><span>${formatPrice(total)}</span></div>
+    </div>
+    <p class="summary-note">${items.length ? `${totalQty} ${plural(totalQty, ['билет','билета','билетов'])} · после оплаты вы получите электронный билет с кодом` : 'Выберите категорию билета, чтобы продолжить'}</p>
+  </div>`;
+}
+
+function changeQty(typeId, delta) {
+  if (!Object.prototype.hasOwnProperty.call(ticketState.qty, typeId)) return;
+  ticketState.qty[typeId] = Math.max(0, Math.min(10, (ticketState.qty[typeId] || 0) + delta));
+  updateTicketCards();
+  updateTicketSummary();
+  const err = $('#checkoutError'); if (err) err.textContent = '';
+}
+
+function applyPromo() {
+  const input = $('#promoInput'), msg = $('#promoMsg');
+  if (!input || !msg) return;
+  const code = input.value.trim().toUpperCase();
+  if (!code) { msg.textContent = 'Введите промокод'; msg.className = 'promo-msg error'; return; }
+  if (code === 'KFC2026') {
+    ticketState.promo = true;
+    msg.textContent = 'Промокод KFC2026 применён: скидка 10%';
+    msg.className = 'promo-msg success';
+    updateTicketSummary();
+    toast('Промокод применён', 'success');
+  } else {
+    ticketState.promo = false;
+    msg.textContent = 'Промокод не найден. Попробуйте KFC2026';
+    msg.className = 'promo-msg error';
+    updateTicketSummary();
+  }
+}
+
+/* ---------- ABOUT ---------- */
+function viewAbout() {
+  const rules = [
+    ['Раунды и время', 'Поединки в KFC проходят по правилам смешанных единоборств (MMA). Рейтинговые бои — 3 раунда по 5 минут, титульные и главные бои — 5 раундов по 5 минут. Между раундами — перерыв 1 минута.'],
+    ['Экипировка', 'Обязательны открытые перчатки ММА (4 унции), капа, защитная раковина и шорты без жёстких элементов. Запрещены обувь и посторонние аксессуары.'],
+    ['Запрещённые приёмы', 'Удары в глаза, в горло, в затылок и позвоночник; удары ногой или коленом в голову лежащего соперника; укусы, тычки, захваты за перчатки и шорты; удары в пах; удержание клетки; нанесение ударов после гонга.'],
+    ['Судейство', 'Поединок оценивают три судьи по 10-балльной системе. Победа присуждается по единогласному, раздельному или большинством голосов решению. Досрочные победы: нокаут (KO), технический нокаут (TKO), сдача (сабмишен), дисквалификация или остановка врачом.'],
+    ['Весовые категории', 'В лиге KFC пять мужских дивизионов: лёгкий (до 70,3 кг), полусредний (до 77,1 кг), средний (до 83,9 кг), полутяжёлый (до 92,9 кг) и тяжёлый (до 120,2 кг).'],
+    ['Октагон', 'Поединки проходят в восьмиугольной клетке — октагоне — диаметром 9,1 метра с сеткой из металлических звеньев. Выход в октагон — только через запирающуюся дверь.']
+  ];
+  const weightRows = DIVISION_ORDER.map(d => {
+    const { champ } = divisionFighters(d);
+    return `<div class="weight-row">
+      <strong>${esc(DIVISIONS[d].name)}</strong>
+      <span>${esc(DIVISIONS[d].limit)}</span>
+      <span>${champ ? `<a href="#/fighters/${champ.id}">${esc(champ.name)}</a>` : 'Вакантный пояс'}</span>
+    </div>`;
+  }).join('');
+
+  return `
+  <section class="section" style="padding-top:46px">
+    <div class="container">
+      ${breadcrumbs([{ label:'Главная', href:'#/' }, { label:'О лиге' }])}
+      <div class="about-hero">
+        <div class="about-hero-visual reveal">${logoBox({ size: 'xl', label: 'KUB FIGHTING CHAMPIONSHIP', sub: 'Куб бойцовский чемпионат · MMA' })}</div>
+        <div class="about-hero-text reveal">
+          <span class="label">О лиге</span>
+          <h1>KUB FIGHTING CHAMPIONSHIP</h1>
+          <p>KFC — профессиональная лига смешанных единоборств, основанная в Москве. Мы объединяем ударников, борцов и мастеров партера, чтобы проводить честные и зрелищные бои в октагоне.</p>
+          <p>Каждый турнир KFC — это не просто спортивное событие, а полноценное шоу: строгий спортивный отбор, профессиональное судейство, современная арена и бойцы, готовые выкладываться на сто процентов.</p>
+          <div class="hero-actions" style="margin-top:24px">
+            <a href="#/events" class="btn btn-red">Смотреть турниры</a>
+            <a href="#/tickets" class="btn btn-outline">Купить билет</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card reveal"><strong>47</strong><span>Турниров проведено</span></div>
+        <div class="stat-card reveal"><strong>5</strong><span>Весовых дивизионов</span></div>
+        <div class="stat-card reveal"><strong>120+</strong><span>Бойцов в ростере</span></div>
+        <div class="stat-card reveal"><strong>4</strong><span>Города-хозяина</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:20px">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="label">Формат соревнований</span>
+        <h2>ПРАВИЛА ММА И ОКТАГОНА</h2>
+        <p>Основные положения, которые действуют на всех турнирах KUB Fighting Championship.</p>
+      </div>
+      <div class="acc-list reveal">
+        ${rules.map(([title, text]) => `<div class="acc-item">
+          <button type="button" class="acc-head" data-action="toggle-acc">${esc(title)}<span class="acc-icon"></span></button>
+          <div class="acc-body">${esc(text)}</div>
+        </div>`).join('')}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="label">Весовые категории</span>
+        <h2>ДИВИЗИОНЫ KFC</h2>
+      </div>
+      <div class="weight-table reveal">
+        <div class="weight-row head"><span>Дивизион</span><span>Лимит</span><span>Чемпион</span></div>
+        ${weightRows}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="label">История лиги</span>
+        <h2>ХРОНОЛОГИЯ KFC</h2>
+      </div>
+      <div class="timeline reveal">
+        <div class="timeline-item"><strong>2021</strong><p>Основание KUB Fighting Championship в Москве. Формирование команды и первых дивизионов.</p></div>
+        <div class="timeline-item"><strong>2022</strong><p>Первый турнир KFC 1 и дебютный сезон лиги. Первые чемпионские пояса.</p></div>
+        <div class="timeline-item"><strong>2024</strong><p>30 турниров и выход на арены Санкт-Петербурга и Казани. Расширение ростера до 80+ бойцов.</p></div>
+        <div class="timeline-item"><strong>2026</strong><p>47 турниров, запуск Гран-при тяжеловесов и любительской серии KFC Amateur.</p></div>
+        <div class="timeline-item"><strong>2027</strong><p>План на сезон: 60 турниров, новые города и первые международные поединки.</p></div>
+      </div>
+    </div>
+  </section>
+
+  ${newsletterSection()}`;
+}
+
+/* ---------- CONTACT ---------- */
+function viewContact() {
+  const faq = [
+    ['Как купить билет на турнир?', 'Перейдите в раздел «Билеты», выберите турнир и категорию места, укажите количество билетов, заполните контактные данные и нажмите «Оплатить и получить билет». После оформления вы получите электронный билет с кодом.'],
+    ['Можно ли вернуть билет?', 'Возврат возможен не позднее чем за 48 часов до начала турнира. Для возврата напишите на tickets@kubfc.ru, указав код билета и номер заказа.'],
+    ['Где проходят турниры KFC?', 'Основные арены лиги — «Арена Москва», «Юбилейный» в Санкт-Петербурге, «Баскет-холл» в Казани и «Екатеринбург-Арена».'],
+    ['Как попасть в любительскую серию KFC Amateur?', 'Заполните форму обратной связи, выбрав тему «Сотрудничество», или напишите на info@kubfc.ru. Мы пригласим вас на отборочный просмотр.'],
+    ['Сколько раундов в поединках KFC?', 'Рейтинговые бои — 3 раунда по 5 минут, титульные — 5 раундов по 5 минут. Перерыв между раундами — 1 минута.']
+  ];
+  return `
+  <section class="section" style="padding-top:48px">
+    <div class="container">
+      ${breadcrumbs([{ label:'Главная', href:'#/' }, { label:'Контакты' }])}
+      ${pageHead('Связь с лигой', 'КОНТАКТЫ KFC', 'Вопросы по билетам, спонсорству, медиа-аккредитации или участию в турнирах — напишите нам.')}
+      <div class="contact-info-grid">
+        <div class="info-card reveal"><small>Адрес офиса</small><strong>Москва, Пресненская наб., 12</strong><span>БЦ «Башня Федерация», офис KFC</span></div>
+        <div class="info-card reveal"><small>Телефон</small><strong>+7 (495) 000-47-47</strong><span>Пн–Пт, 10:00–19:00 МСК</span></div>
+        <div class="info-card reveal"><small>Общие вопросы</small><strong>info@kubfc.ru</strong><span>Турниры, сотрудничество, бойцы</span></div>
+        <div class="info-card reveal"><small>Пресс-служба</small><strong>press@kubfc.ru</strong><span>Аккредитация и интервью</span></div>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-panel reveal">
+          <h2>НАПИСАТЬ НАМ</h2>
+          <form id="contactForm" novalidate>
+            <div class="form-grid">
+              <div class="field"><label for="contactName">Ваше имя</label><input id="contactName" name="contactName" type="text" placeholder="Иван Иванов" autocomplete="name"></div>
+              <div class="field"><label for="contactEmail">Email</label><input id="contactEmail" name="contactEmail" type="email" placeholder="mail@example.com" autocomplete="email"></div>
+              <div class="field full"><label for="contactTopic">Тема</label>
+                <select id="contactTopic" name="contactTopic">
+                  <option value="Общие вопросы">Общие вопросы</option>
+                  <option value="Билеты">Билеты</option>
+                  <option value="Спонсорство">Спонсорство</option>
+                  <option value="Медиа-аккредитация">Медиа-аккредитация</option>
+                  <option value="Сотрудничество">Сотрудничество / KFC Amateur</option>
+                </select>
+              </div>
+              <div class="field full"><label for="contactMessage">Сообщение</label><textarea id="contactMessage" name="contactMessage" placeholder="Опишите ваш вопрос..."></textarea></div>
+            </div>
+            <div class="form-error" id="contactError"></div>
+            <button type="submit" class="btn btn-red">Отправить сообщение</button>
+            <div class="form-success" id="contactSuccess"></div>
+          </form>
+          <div class="map-card">
+            ${logoBox({ size: 'lg', label: 'KFC · ОФИС', sub: 'Москва, Пресненская наб., 12' })}
+            <a class="btn btn-outline btn-sm" target="_blank" rel="noopener" href="https://yandex.ru/maps/?text=${encodeURIComponent('Москва, Пресненская набережная, 12')}">Открыть в Яндекс.Картах</a>
+          </div>
+        </div>
+        <div class="contact-panel reveal">
+          <h2>ЧАСТЫЕ ВОПРОСЫ</h2>
+          <div class="acc-list">
+            ${faq.map(([q, a]) => `<div class="acc-item">
+              <button type="button" class="acc-head" data-action="toggle-acc">${esc(q)}<span class="acc-icon"></span></button>
+              <div class="acc-body">${esc(a)}</div>
+            </div>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
+/* ---------- ACCOUNT ---------- */
+function viewAccount() {
+  const user = getUser();
+  if (!user) {
+    return `
+    <section class="section" style="padding-top:48px">
+      <div class="container">
+        ${breadcrumbs([{ label:'Главная', href:'#/' }, { label:'Личный кабинет' }])}
+        <div class="auth-layout">
+          <div class="auth-info reveal">
+            <span class="label">Личный кабинет</span>
+            <h1>ВОЙДИТЕ В КАБИНЕТ KFC</h1>
+            <p>Сохраняйте заказы, просматривайте электронные билеты и управляйте подпиской на рассылку лиги.</p>
+            <ul class="auth-benefits">
+              <li>История заказов и электронные билеты с кодом</li>
+              <li>Быстрое оформление покупки на следующие турниры</li>
+              <li>Подписка на новости и анонсы KFC</li>
+              <li>Доступ к специальным предложениям для болельщиков</li>
+            </ul>
+          </div>
+          <div class="auth-card reveal">
+            <div class="auth-tabs">
+              <button type="button" class="auth-tab active" data-auth-tab="login">Вход</button>
+              <button type="button" class="auth-tab" data-auth-tab="register">Регистрация</button>
+            </div>
+            <form id="loginForm" class="auth-form" novalidate>
+              <div class="field"><label for="loginEmail">Email</label><input id="loginEmail" name="loginEmail" type="email" placeholder="mail@example.com" autocomplete="email"></div>
+              <div class="field"><label for="loginPassword">Пароль</label><input id="loginPassword" name="loginPassword" type="password" placeholder="••••" autocomplete="current-password"></div>
+              <div class="form-error" id="loginError"></div>
+              <button type="submit" class="btn btn-red">Войти</button>
+            </form>
+            <form id="registerForm" class="auth-form hidden" novalidate>
+              <div class="field"><label for="registerName">Имя и фамилия</label><input id="registerName" name="registerName" type="text" placeholder="Иван Иванов" autocomplete="name"></div>
+              <div class="field"><label for="registerEmail">Email</label><input id="registerEmail" name="registerEmail" type="email" placeholder="mail@example.com" autocomplete="email"></div>
+              <div class="field"><label for="registerPassword">Пароль (минимум 4 символа)</label><input id="registerPassword" name="registerPassword" type="password" placeholder="••••" autocomplete="new-password"></div>
+              <div class="form-error" id="registerError"></div>
+              <button type="submit" class="btn btn-red">Зарегистрироваться</button>
+            </form>
+            <p class="auth-hint">Демо-режим: аккаунт и заказы хранятся локально в вашем браузере. Пароль не отправляется на сервер.</p>
+          </div>
+        </div>
+      </div>
+    </section>`;
+  }
+
+  const allOrders = getOrders();
+  const orders = allOrders.filter(o => o.userEmail === user.email || (o.customer && o.customer.email.toLowerCase() === user.email.toLowerCase()))
+    .sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
+  const ticketsCount = orders.reduce((s, o) => s + o.items.reduce((x, it) => x + it.qty, 0), 0);
+  const sub = storeGet(STORAGE.subscribed, null);
+  const subscribed = !!(sub && sub.email);
+  const joined = user.joined ? formatDate(user.joined) : '—';
+
+  const ordersHtml = orders.length ? `<div class="orders-list">${orders.map(o => `<div class="order-card">
+      <div class="order-head">
+        <div><strong>Заказ ${esc(o.id)}</strong><span>${formatDateTime(o.createdAt)}</span></div>
+        <span class="order-status">Оплачен</span>
+      </div>
+      <div class="order-event"><strong>${esc(o.eventTitle)}</strong><span>${formatDate(o.eventDateISO)} · ${esc(o.venue)}</span></div>
+      <div class="order-items">${o.items.map(it => `<div><span>${esc(it.name)} × ${it.qty}</span><span>${formatPrice(it.price * it.qty)}</span></div>`).join('')}</div>
+      <div class="order-foot">
+        <span>Итого: <strong>${formatPrice(o.total)}</strong></span>
+        <div class="order-actions">
+          <button type="button" class="btn btn-outline btn-sm" data-action="show-ticket" data-order="${esc(o.id)}">Показать билет</button>
+          <a href="#/tickets?event=${o.eventId}" class="btn btn-outline btn-sm">Ещё билеты</a>
+        </div>
+      </div>
+    </div>`).join('')}</div>` : `<div class="empty-state"><strong>ЗАКАЗОВ ПОКА НЕТ</strong>Купите билет на ближайший турнир — он появится в вашем личном кабинете.<div style="margin-top:18px"><a href="#/tickets" class="btn btn-red btn-sm">Купить билет</a></div></div>`;
+
+  return `
+  <section class="section" style="padding-top:44px">
+    <div class="container">
+      ${breadcrumbs([{ label:'Главная', href:'#/' }, { label:'Личный кабинет' }])}
+      <div class="account-grid">
+        <aside class="profile-card reveal">
+          <div class="profile-avatar">${logoBox({ size: 'sm' })}</div>
+          <h3>${esc(user.name)}</h3>
+          <div class="p-email">${esc(user.email)}</div>
+          <span class="p-joined">В KFC с ${joined}</span>
+          <div class="profile-actions">
+            <a href="#/tickets" class="btn btn-red btn-sm">Купить билет</a>
+            <button type="button" class="btn btn-outline btn-sm" data-action="logout">Выйти из кабинета</button>
+          </div>
+        </aside>
+        <div>
+          <div class="page-head" style="margin-bottom:22px">
+            <span class="label">Личный кабинет</span>
+            <h1 style="font-size:clamp(38px, 4.6vw, 68px)">МОИ ЗАКАЗЫ И БИЛЕТЫ</h1>
+          </div>
+          <div class="account-stats">
+            <div class="account-stat"><strong>${orders.length}</strong><span>Заказов</span></div>
+            <div class="account-stat"><strong>${ticketsCount}</strong><span>Билетов куплено</span></div>
+            <div class="account-stat"><strong>${subscribed ? 'Да' : 'Нет'}</strong><span>Подписка на рассылку</span></div>
+          </div>
+          <div class="subscription-card reveal">
+            <div>
+              <strong>Рассылка KFC</strong>
+              <span>${subscribed ? `Вы подписаны: ${esc(sub.email)}` : 'Вы пока не подписаны на новости лиги'}</span>
+            </div>
+            ${subscribed ? `<button type="button" class="btn btn-outline btn-sm" data-action="unsubscribe">Отписаться</button>` : `<a href="#/" class="btn btn-outline btn-sm">Подписаться на главной</a>`}
+          </div>
+          ${ordersHtml}
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
+function initAccountPage() {
+  /* listeners are global; nothing extra needed */
+}
+
+/* ---------- 404 ---------- */
+function viewNotFound(title = 'Страница не найдена', text = 'Такой страницы нет или она была перемещена.') {
+  return `<section class="section notfound">
+    <div class="container">
+      <div class="nf-logo"><svg class="logo-svg" style="width:130px;height:130px"><use href="#kfc-logo"/></svg></div>
+      <h1>404</h1>
+      <h2>${esc(title.toUpperCase())}</h2>
+      <p>${esc(text)}</p>
+      <div class="hero-actions" style="justify-content:center">
+        <a href="#/" class="btn btn-red">На главную</a>
+        <a href="#/events" class="btn btn-outline">К турнирам</a>
+      </div>
+    </div>
+  </section>`;
+}
+
+/* ==================== MODALS ==================== */
+const modalRoot = $('#modalRoot');
+let videoState = null;
+
+function openModal(innerHtml) {
+  closeModal();
+  modalRoot.innerHTML = `<div class="modal-backdrop">${innerHtml}</div>`;
+  document.body.classList.add('modal-open');
+}
+
+function closeModal() {
+  if (videoState && videoState.timer) clearInterval(videoState.timer);
+  videoState = null;
+  modalRoot.innerHTML = '';
+  document.body.classList.remove('modal-open');
+}
+
+function openVideo(id) {
+  const m = getMedia(id);
+  if (!m) { toast('Видео не найдено', 'error'); return; }
+  const duration = parseDuration(m.duration);
+  const html = `<div class="modal video-modal" role="dialog" aria-modal="true" aria-label="${esc(m.title)}">
+    <button type="button" class="modal-close" data-action="close-modal" aria-label="Закрыть">×</button>
+    <div class="video-head">
+      <span class="media-cat">${esc(m.category)}</span>
+      <h3>${esc(m.title)}</h3>
+      <span class="video-meta">${formatDate(m.dateISO)} · ${formatViews(m.views)} просмотров · ${esc(m.duration)}</span>
+    </div>
+    <div class="fake-player" id="fakePlayer">
+      ${logoBox({ size: 'lg', label: 'KFC · VIDEO', sub: m.title })}
+      <div class="vp-controls">
+        <button type="button" class="vp-play" id="vpPlay" aria-label="Воспроизвести">▶</button>
+        <div class="vp-bar" id="vpBar"><div class="vp-progress" id="vpProgress"></div></div>
+        <span class="vp-time" id="vpTime">0:00 / ${esc(m.duration)}</span>
+      </div>
+    </div>
+    <p class="video-desc">${esc(m.desc)}</p>
+    <div class="modal-actions">
+      <a href="#/media" class="btn btn-outline btn-sm" data-action="close-modal">Все видео</a>
+      <button type="button" class="btn btn-red btn-sm" data-action="close-modal">Закрыть</button>
+    </div>
+  </div>`;
+  openModal(html);
+  videoState = { id: m.id, duration, current: 0, playing: false, timer: null };
+  const playBtn = $('#vpPlay'), bar = $('#vpBar');
+  if (playBtn) playBtn.addEventListener('click', toggleVideoPlay);
+  if (bar) bar.addEventListener('click', (e) => {
+    const rect = bar.getBoundingClientRect();
+    const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    videoState.current = ratio * videoState.duration;
+    updateVideoPlayer();
+  });
+  updateVideoPlayer();
+}
+
+function toggleVideoPlay() {
+  if (!videoState) return;
+  if (videoState.current >= videoState.duration) videoState.current = 0;
+  if (videoState.playing) {
+    videoState.playing = false;
+    if (videoState.timer) clearInterval(videoState.timer);
+    videoState.timer = null;
+    updateVideoPlayer();
+  } else {
+    videoState.playing = true;
+    updateVideoPlayer();
+    videoState.timer = setInterval(() => {
+      if (!videoState) return;
+      videoState.current = Math.min(videoState.duration, videoState.current + 2);
+      if (videoState.current >= videoState.duration) {
+        videoState.playing = false;
+        clearInterval(videoState.timer);
+        videoState.timer = null;
+      }
+      updateVideoPlayer();
+    }, 200);
+  }
+}
+
+function updateVideoPlayer() {
+  if (!videoState) return;
+  const p = $('#vpProgress'), t = $('#vpTime'), btn = $('#vpPlay');
+  if (p) p.style.width = (videoState.current / videoState.duration * 100) + '%';
+  if (t) t.textContent = `${fmtTime(videoState.current)} / ${fmtTime(videoState.duration)}`;
+  if (btn) btn.textContent = videoState.playing ? '❚❚' : '▶';
+}
+
+function openTicketModal(order, isSuccess) {
+  const itemsHtml = order.items.map(it => `<div class="stub-item"><span>${esc(it.name)} × ${it.qty}</span><span>${formatPrice(it.price * it.qty)}</span></div>`).join('');
+  const html = `<div class="modal ticket-modal" role="dialog" aria-modal="true">
+    <button type="button" class="modal-close" data-action="close-modal" aria-label="Закрыть">×</button>
+    <div class="modal-success-head">
+      ${isSuccess ? `<span class="success-icon">✓</span>` : ''}
+      <h3>${isSuccess ? 'БИЛЕТЫ ОФОРМЛЕНЫ!' : 'ЭЛЕКТРОННЫЙ БИЛЕТ'}</h3>
+      <p>Заказ ${esc(order.id)} · ${isSuccess ? 'Оплата прошла успешно (демо-режим)' : 'Статус: оплачен'}</p>
+    </div>
+    <div class="ticket-stub">
+      <div class="stub-main">
+        <div class="stub-top">
+          <svg class="stub-logo"><use href="#kfc-logo"/></svg>
+          <div>
+            <strong>KUB FIGHTING CHAMPIONSHIP</strong>
+            <span>КУБ БОЙЦОВСКИЙ ЧЕМПИОНАТ · MMA</span>
+          </div>
+        </div>
+        <h4>${esc(order.eventTitle)}</h4>
+        <p class="stub-meta">${formatDate(order.eventDateISO)} · ${esc(order.venue)}</p>
+        <div class="stub-items">${itemsHtml}</div>
+        <div class="stub-total"><span>Итого оплачено</span><strong>${formatPrice(order.total)}</strong></div>
+        <div class="stub-note">Владелец: ${esc(order.customer.name)} · ${esc(order.customer.email)}<br>Телефон: ${esc(order.customer.phone)}<br>Получение: ${esc(order.delivery)} · Оплата: ${esc(order.paymentLabel)}</div>
+      </div>
+      <div class="stub-side">
+        <span class="stub-side-label">КОД БИЛЕТА</span>
+        <strong class="stub-code">${esc(order.code)}</strong>
+        <div class="barcode"></div>
+        <span class="stub-admit">ADMIT ONE · KFC</span>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-outline btn-sm" data-action="copy-code" data-code="${esc(order.code)}">Скопировать код</button>
+      <button type="button" class="btn btn-outline btn-sm" data-action="print-ticket">Распечатать</button>
+      <a href="#/account" class="btn btn-red btn-sm" data-action="close-modal">Личный кабинет</a>
+      <button type="button" class="btn btn-outline btn-sm" data-action="close-modal">Закрыть</button>
+    </div>
+  </div>`;
+  openModal(html);
+}
+
+/* ==================== TOAST ==================== */
+const toastRoot = $('#toastRoot');
+function toast(msg, type = 'info') {
+  const el = document.createElement('div');
+  el.className = `toast ${type}`;
+  el.textContent = msg;
+  toastRoot.appendChild(el);
+  while (toastRoot.children.length > 3) toastRoot.removeChild(toastRoot.firstChild);
+  setTimeout(() => { el.style.opacity = '0'; el.style.transform = 'translateY(8px)'; el.style.transition = 'all .3s'; }, 2600);
+  setTimeout(() => { if (el.parentNode) el.remove(); }, 3000);
+}
+
+/* ==================== ROUTER ==================== */
+const app = $('#app');
+
+function parseHash() {
+  const raw = location.hash.replace(/^#\/?/, '');
+  const [pathPart, queryPart] = raw.split('?');
+  const segs = pathPart.split('/').filter(Boolean);
+  const query = {};
+  if (queryPart) new URLSearchParams(queryPart).forEach((v, k) => { query[k] = v; });
+  return { segs, query };
+}
+
+function renderRoute(opts = {}) {
+  const { segs, query } = parseHash();
+  const [a, b] = segs;
+  let page = 'home';
+  let html = '';
+
+  if (!a) { page = 'home'; html = viewHome(); }
+  else if (a === 'events') { page = 'events'; html = b ? viewEventDetail(b) : viewEvents(); }
+  else if (a === 'fighters') { page = 'fighters'; html = b ? viewFighterDetail(b) : viewFighters(); }
+  else if (a === 'rankings') { page = 'rankings'; html = viewRankings(); }
+  else if (a === 'news') { page = 'news'; html = b ? viewNewsDetail(b) : viewNews(); }
+  else if (a === 'media') { page = 'media'; html = viewMedia(); }
+  else if (a === 'tickets') { page = 'tickets'; html = viewTickets(query); }
+  else if (a === 'about') { page = 'about'; html = viewAbout(); }
+  else if (a === 'contact') { page = 'contact'; html = viewContact(); }
+  else if (a === 'account') { page = 'account'; html = viewAccount(); }
+  else { page = '404'; html = viewNotFound(); }
+
+  closeModal();
+  app.innerHTML = html;
+
+  if (page === 'events' && !b) initEventsPage();
+  if (page === 'fighters' && !b) initFightersPage();
+  if (page === 'news' && !b) initNewsPage();
+  if (page === 'media') initMediaPage();
+  if (page === 'rankings') initRankingsPage();
+  if (page === 'tickets') initTicketsPage();
+  if (page === 'account') initAccountPage();
+
+  updateNav(page);
+  updateUserUI();
+  initReveal();
+  updateCountdowns();
+  if (opts.scroll !== false) window.scrollTo({ top: 0, behavior: 'instant' });
+  closeMobileMenu();
+}
+
+function updateNav(page) {
+  $$('.nav-links a[data-nav]').forEach(a => {
+    a.classList.toggle('active', a.dataset.nav === page);
+  });
+}
+
+function updateUserUI() {
+  const user = getUser();
+  const navUser = $('#navUser');
+  if (navUser) navUser.innerHTML = user ? `<span class="user-dot"></span>${esc(user.name.split(' ')[0])}` : 'Войти';
+  const mob = $('#mobileAccount');
+  if (mob) mob.textContent = user ? `Личный кабинет · ${user.name.split(' ')[0]}` : 'Личный кабинет';
+}
+
+/* ==================== COUNTDOWN / REVEAL / SCROLL ==================== */
+function updateCountdowns() {
+  $$('[data-countdown]').forEach(el => {
+    const target = new Date(el.dataset.countdown).getTime();
+    let diff = target - Date.now();
+    if (diff < 0) diff = 0;
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    const set = (k, v) => { const n = el.querySelector(`[data-cd="${k}"]`); if (n) n.textContent = pad2(v); };
+    set('d', d); set('h', h); set('m', m); set('s', s);
+  });
+}
+setInterval(updateCountdowns, 1000);
+
+let revealObserver = null;
+function initReveal() {
+  if (revealObserver) revealObserver.disconnect();
+  const els = $$('.reveal');
+  if (!('IntersectionObserver' in window)) { els.forEach(el => el.classList.add('visible')); return; }
+  revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(el => revealObserver.observe(el));
+}
+
+const scrollProgress = $('#scrollProgress');
+const backToTop = $('#backToTop');
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const max = h.scrollHeight - h.clientHeight;
+  const pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
+  if (scrollProgress) scrollProgress.style.width = pct + '%';
+  if (backToTop) backToTop.classList.toggle('show', h.scrollTop > 500);
+}, { passive: true });
+
+/* ==================== MOBILE MENU ==================== */
+const burger = $('#burger');
+const navLinksEl = $('#navLinks');
+function closeMobileMenu() {
+  if (burger) burger.classList.remove('active');
+  if (navLinksEl) navLinksEl.classList.remove('open');
+}
+if (burger) burger.addEventListener('click', () => {
+  burger.classList.toggle('active');
+  navLinksEl.classList.toggle('open');
+});
+
+/* ==================== FORM HANDLERS ==================== */
+function handleNewsletter(form) {
+  const input = form.querySelector('input[type="email"]');
+  const email = input.value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { toast('Введите корректный email', 'error'); input.focus(); return; }
+  const cur = storeGet(STORAGE.subscribed, null);
+  if (cur && cur.email && cur.email.toLowerCase() === email.toLowerCase()) {
+    toast('Этот email уже подписан на рассылку', 'info');
+    return;
+  }
+  storeSet(STORAGE.subscribed, { email, date: new Date().toISOString() });
+  toast('Вы подписаны на рассылку KFC!', 'success');
+  input.value = '';
+  const btn = form.querySelector('button');
+  if (btn) { const orig = btn.textContent; btn.textContent = 'Готово ✓'; setTimeout(() => { btn.textContent = orig; }, 2000); }
+}
+
+function handleCheckout(form) {
+  const errEl = $('#checkoutError');
+  if (errEl) errEl.textContent = '';
+  const { ev, items, subtotal, discount, total } = calcTicketTotals();
+  if (!items.length) { if (errEl) errEl.textContent = 'Выберите хотя бы один билет.'; return; }
+  const name = form.customerName.value.trim();
+  const phone = form.customerPhone.value.trim();
+  const email = form.customerEmail.value.trim();
+  const deliveryVal = form.delivery.value;
+  const paymentEl = form.querySelector('input[name="payment"]:checked');
+  const paymentVal = paymentEl ? paymentEl.value : 'card';
+  if (name.length < 2) { if (errEl) errEl.textContent = 'Укажите имя и фамилию.'; form.customerName.focus(); return; }
+  if (phone.replace(/\D/g, '').length < 10) { if (errEl) errEl.textContent = 'Укажите корректный номер телефона.'; form.customerPhone.focus(); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { if (errEl) errEl.textContent = 'Укажите корректный email.'; form.customerEmail.focus(); return; }
+
+  const paymentMap = { card: 'Банковская карта', sbp: 'СБП', cash: 'Наличные на кассе' };
+  const deliveryMap = { email: 'Электронный билет', boxoffice: 'Получение на кассе' };
+  const user = getUser();
+  const order = {
+    id: 'ORD-' + Date.now().toString().slice(-6),
+    code: 'KFC-' + ev.id + '-' + String(Math.floor(1000 + Math.random() * 9000)),
+    eventId: ev.id,
+    eventTitle: ev.title,
+    eventDateISO: ev.dateISO,
+    venue: ev.venue + ' · ' + ev.city,
+    items: items.map(t => ({ typeId: t.id, name: t.name, price: t.price, qty: t.qty })),
+    subtotal, discount, total,
+    customer: { name, phone, email },
+    delivery: deliveryMap[deliveryVal] || 'Электронный билет',
+    paymentLabel: paymentMap[paymentVal] || 'Банковская карта',
+    createdAt: new Date().toISOString(),
+    userEmail: user ? user.email : null
+  };
+  saveOrder(order);
+
+  ticketState.qty = { fan: 0, standard: 0, vip: 0, octagon: 0 };
+  ticketState.promo = false;
+  form.reset();
+  const promoInput = $('#promoInput'); if (promoInput) promoInput.value = '';
+  const promoMsg = $('#promoMsg'); if (promoMsg) { promoMsg.textContent = ''; promoMsg.className = 'promo-msg'; }
+  updateTicketCards();
+  updateTicketSummary();
+  openTicketModal(order, true);
+  toast('Билеты оформлены! Код: ' + order.code, 'success');
+}
+
+function handleContact(form) {
+  const errEl = $('#contactError'), okEl = $('#contactSuccess');
+  if (errEl) errEl.textContent = '';
+  if (okEl) okEl.classList.remove('show');
+  const name = form.contactName.value.trim();
+  const email = form.contactEmail.value.trim();
+  const topic = form.contactTopic.value;
+  const message = form.contactMessage.value.trim();
+  if (name.length < 2) { if (errEl) errEl.textContent = 'Укажите ваше имя.'; form.contactName.focus(); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { if (errEl) errEl.textContent = 'Укажите корректный email.'; form.contactEmail.focus(); return; }
+  if (message.length < 10) { if (errEl) errEl.textContent = 'Опишите вопрос подробнее (минимум 10 символов).'; form.contactMessage.focus(); return; }
+  const msgs = storeGet(STORAGE.messages, []);
+  msgs.push({ name, email, topic, message, createdAt: new Date().toISOString() });
+  storeSet(STORAGE.messages, msgs);
+  form.reset();
+  if (okEl) { okEl.textContent = `Спасибо, ${name}! Ваше сообщение отправлено. Мы ответим на ${email} в ближайшее время.`; okEl.classList.add('show'); }
+  toast('Сообщение отправлено', 'success');
+}
+
+function handleLogin(form) {
+  const errEl = $('#loginError'); if (errEl) errEl.textContent = '';
+  const email = form.loginEmail.value.trim().toLowerCase();
+  const password = form.loginPassword.value;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { if (errEl) errEl.textContent = 'Укажите корректный email.'; return; }
+  if (password.length < 4) { if (errEl) errEl.textContent = 'Пароль должен быть не короче 4 символов.'; return; }
+  const users = storeGet(STORAGE.users, []);
+  const user = users.find(u => u.email.toLowerCase() === email && u.password === password);
+  if (!user) { if (errEl) errEl.textContent = 'Неверный email или пароль. Проверьте данные или зарегистрируйтесь.'; return; }
+  setUser({ name: user.name, email: user.email, joined: user.joined });
+  updateUserUI();
+  toast(`Добро пожаловать, ${user.name}!`, 'success');
+  renderRoute({ scroll: false });
+}
+
+function handleRegister(form) {
+  const errEl = $('#registerError'); if (errEl) errEl.textContent = '';
+  const name = form.registerName.value.trim();
+  const email = form.registerEmail.value.trim().toLowerCase();
+  const password = form.registerPassword.value;
+  if (name.length < 2) { if (errEl) errEl.textContent = 'Укажите имя и фамилию.'; form.registerName.focus(); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { if (errEl) errEl.textContent = 'Укажите корректный email.'; form.registerEmail.focus(); return; }
+  if (password.length < 4) { if (errEl) errEl.textContent = 'Пароль должен быть не короче 4 символов.'; form.registerPassword.focus(); return; }
+  const users = storeGet(STORAGE.users, []);
+  if (users.some(u => u.email.toLowerCase() === email)) {
+    if (errEl) errEl.textContent = 'Пользователь с таким email уже зарегистрирован. Войдите.'; return;
+  }
+  const newUser = { name, email, password, joined: new Date().toISOString() };
+  users.push(newUser);
+  storeSet(STORAGE.users, users);
+  setUser({ name, email, joined: newUser.joined });
+  updateUserUI();
+  toast('Регистрация прошла успешно!', 'success');
+  renderRoute({ scroll: false });
+}
+
+/* ==================== GLOBAL EVENTS ==================== */
+document.addEventListener('click', (e) => {
+  const actionEl = e.target.closest('[data-action]');
+  if (actionEl) {
+    const action = actionEl.dataset.action;
+    if (action === 'close-modal') { closeModal(); }
+    else if (action === 'share') { copyText(location.href, 'Ссылка скопирована'); }
+    else if (action === 'social') { toast('Соцсети KFC: переход в демо-режиме', 'info'); }
+    else if (action === 'to-top') { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    else if (action === 'scroll-next') {
+      const el = $('#nextEvent'); if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+    else if (action === 'apply-promo') { applyPromo(); }
+    else if (action === 'open-video') { openVideo(actionEl.dataset.id); }
+    else if (action === 'toggle-acc') {
+      const item = actionEl.closest('.acc-item');
+      if (item) item.classList.toggle('open');
+    }
+    else if (action === 'show-ticket') {
+      const order = getOrders().find(o => o.id === actionEl.dataset.order);
+      if (order) openTicketModal(order, false);
+    }
+    else if (action === 'copy-code') { copyText(actionEl.dataset.code || '', 'Код билета скопирован'); }
+    else if (action === 'print-ticket') { toast('Билет отправлен на печать (демо)', 'success'); }
+    else if (action === 'unsubscribe') {
+      storeSet(STORAGE.subscribed, null);
+      toast('Вы отписались от рассылки', 'info');
+      renderRoute({ scroll: false });
+    }
+    else if (action === 'logout') {
+      setUser(null);
+      updateUserUI();
+      toast('Вы вышли из кабинета', 'info');
+      renderRoute({ scroll: false });
+    }
+    return;
+  }
+
+  const qtyBtn = e.target.closest('[data-qty]');
+  if (qtyBtn) { changeQty(qtyBtn.dataset.qty, Number(qtyBtn.dataset.delta)); return; }
+
+  const evBtn = e.target.closest('[data-ticket-event]');
+  if (evBtn) { location.hash = `#/tickets?event=${evBtn.dataset.ticketEvent}`; return; }
+
+  const evStatus = e.target.closest('[data-events-status]');
+  if (evStatus) {
+    eventsFilter.status = evStatus.dataset.eventsStatus;
+    $$('[data-events-status]').forEach(b => b.classList.toggle('active', b === evStatus));
+    renderEventsGrid();
+    return;
+  }
+
+  const fDiv = e.target.closest('[data-fighter-div]');
+  if (fDiv) {
+    fightersFilter.division = fDiv.dataset.fighterDiv;
+    $$('[data-fighter-div]').forEach(b => b.classList.toggle('active', b === fDiv));
+    renderFightersGrid();
+    return;
+  }
+
+  const nCat = e.target.closest('[data-news-cat]');
+  if (nCat) {
+    newsFilter.cat = nCat.dataset.newsCat;
+    $$('[data-news-cat]').forEach(b => b.classList.toggle('active', b === nCat));
+    renderNewsGrid();
+    return;
+  }
+
+  const mCat = e.target.closest('[data-media-cat]');
+  if (mCat) {
+    mediaFilter = mCat.dataset.mediaCat;
+    $$('[data-media-cat]').forEach(b => b.classList.toggle('active', b === mCat));
+    renderMediaGrid();
+    return;
+  }
+
+  const rDiv = e.target.closest('[data-rank-div]');
+  if (rDiv) {
+    rankingsDiv = rDiv.dataset.rankDiv;
+    $$('[data-rank-div]').forEach(b => b.classList.toggle('active', b === rDiv));
+    renderRankings(rankingsDiv);
+    return;
+  }
+
+  const aTab = e.target.closest('[data-auth-tab]');
+  if (aTab) {
+    const tab = aTab.dataset.authTab;
+    $$('[data-auth-tab]').forEach(b => b.classList.toggle('active', b === aTab));
+    const loginForm = $('#loginForm'), regForm = $('#registerForm');
+    if (loginForm && regForm) {
+      loginForm.classList.toggle('hidden', tab !== 'login');
+      regForm.classList.toggle('hidden', tab !== 'register');
+    }
+    return;
+  }
+
+  if (e.target.classList.contains('modal-backdrop')) { closeModal(); return; }
+
+  if (e.target.closest('#navLinks a')) closeMobileMenu();
+});
+
+document.addEventListener('input', (e) => {
+  const id = e.target.id;
+  if (id === 'eventsSearch') { eventsFilter.q = e.target.value; renderEventsGrid(); }
+  else if (id === 'fightersSearch') { fightersFilter.q = e.target.value; renderFightersGrid(); }
+});
+
+document.addEventListener('submit', (e) => {
+  const id = e.target.id;
+  if (id === 'newsletterForm') { e.preventDefault(); handleNewsletter(e.target); }
+  else if (id === 'checkoutForm') { e.preventDefault(); handleCheckout(e.target); }
+  else if (id === 'contactForm') { e.preventDefault(); handleContact(e.target); }
+  else if (id === 'loginForm') { e.preventDefault(); handleLogin(e.target); }
+  else if (id === 'registerForm') { e.preventDefault(); handleRegister(e.target); }
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeModal();
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('[data-action="open-video"]')) {
+    e.preventDefault();
+    openVideo(e.target.dataset.id);
+  }
+});
+
+/* ==================== BOOT ==================== */
+window.addEventListener('hashchange', () => renderRoute());
+
+if (!location.hash) {
+  history.replaceState(null, '', '#/');
+}
+updateUserUI();
+renderRoute();
+</script>
+</body>
+</html>
