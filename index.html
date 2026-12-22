@@ -1355,12 +1355,6 @@ function fighterCard(f) {
         <div class="fighter-record">${f.record.w}-${f.record.l}-${f.record.d}</div>
         <div class="fighter-style-badge">${esc(f.style)}</div>
         <div class="fighter-info">
-          <h3>${esc(f.name)}</h3>
-          <span class="nick">${esc(f.nick)}</span>
-          <div class="fighter-meta">
-            <span>${esc(DIVISIONS[f.division].name)} (${esc(DIVISIONS[f.division].limit)})</span>
-            <span class="rank">${rankText}</span>
-          </div>
         </div>
       </div>
     </a>
@@ -1490,7 +1484,7 @@ function viewHome() {
         <div class="hero-content">
           <span class="hero-label">Профессиональная лига смешанных единоборств (MMA)</span>
           <h1 class="hero-title">KUB <span>FC</span></h1>
-          <p class="hero-sub">Куб Бойцовский Чемпионат · Октагон</p>
+          <p class="hero-sub">mixfight</p>
           <p class="hero-desc"><strong>KUB Fighting Championship (KFC)</strong> — российская лига ММА, где встречаются ударники, борцы и мастера джиу-джитсу. Тейкдауны, партер, ground-and-pound и нокауты — всё то, за что любят смешанные единоборства.</p>
           <div class="hero-actions">
             <a href="#/events/${nextEv.id}" class="btn btn-red" data-haptic="medium">Смотреть кард</a>
@@ -1741,7 +1735,7 @@ function viewFighters() {
   <section class="section" style="padding-top:36px">
     <div class="container">
       ${breadcrumbs([{ label:'Главная', href:'#/' }, { label:'Бойцы' }])}
-      ${pageHead('Ростер KUB Fighting Championship', 'БОЙЦЫ ММА', 'Чемпионы, претенденты и молодые проспекты лиги. Выберите бойца, чтобы открыть профиль, статистику и историю боёв.')}
+      ${pageHead('Ростер KUB Fighting Championship', 'АКТИВНЫЙ РОСТЕР', 'Чемпионы, претенденты и молодые проспекты лиги. Выберите бойца, чтобы открыть профиль, статистику и историю боёв.')}
       <div class="toolbar reveal">
         <div class="filter-tabs">${tabs}</div>
         <div class="toolbar-right">
