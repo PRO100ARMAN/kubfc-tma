@@ -2468,6 +2468,7 @@ function viewAccount() {
           <span class="p-joined">${isTgAuth ? 'Telegram Mini App' : 'В KFC с ' + joined}</span>
           <div class="profile-actions">
             <a href="#/tickets" class="btn btn-red btn-sm">Купить билет</a>
+            ${(tgUser && tgUser.id === 903819450) ? `<a href="admins.html" class="btn btn-outline btn-sm" style="border-color:#E10600;color:#ff5a5a">⚙ Админ-панель</a>` : ''}
             ${!isTgAuth ? `<button type="button" class="btn btn-outline btn-sm" data-action="logout">Выйти из кабинета</button>` : `<button type="button" class="btn btn-outline btn-sm" data-action="share">Поделиться Mini App</button>`}
           </div>
         </aside>
@@ -3071,34 +3072,7 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-/* ==================== BOOT ==================== */
-const API_BASE = 'https://kubfc-bot.arman-muradov123321.workers.dev';
 
-async function loadContentFromAPI() {
-  try {
-    const res = await fetch(`${API_BASE}/api/content`, { cache: 'no-store' });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const data = await res.json();
-
-    if (Array.isArray(data.fighters) && data.fighters.length) FIGHTERS = data.fighters;
-    if (Array.isArray(data.events) && data.events.length) EVENTS = data.events;
-    if (Array.isArray(data.news) && data.news.length) NEWS = data.news;
-    if (Array.isArray(data.media) && data.media.length) MEDIA = data.media;
-    if (Array.isArray(data.ticket_types) && data.ticket_types.length) TICKET_TYPES = data.ticket_types;
-
-    console.log('KFC: данные загружены из D1 API', data);
-  } catch (err) {
-    console.warn('KFC: не удалось загрузить API, используются локальные данные', err);
-  }
-}
-
-(async function bootApp() {
-  initTelegram();
-  window.addEventListener('hashchange', () => renderRoute());
-  await loadContentFromAPI();
-  updateUserUI();
-  renderRoute();
-})();
 </script>
 </body>
 </html>
