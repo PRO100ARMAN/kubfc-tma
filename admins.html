@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>KFC — Админ-панель</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;background:#070709;color:#fff;min-height:100vh;padding-bottom:env(safe-area-inset-bottom,0px)}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select,textarea{font-family:inherit}
+
+:root{
+  --red:#E10600;--red-bright:#ff1e14;--red-dark:#A80400;
+  --dark:#0e0e11;--dark-2:#141418;--border:rgba(255,255,255,.1);
+  --gray:#8a8d96;--gray-light:#c6c9d2;
+  --cut:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
+}
+.container{width:100%;max-width:1400px;margin:0 auto;padding:0 clamp(14px,3vw,32px)}
+
+.topbar{
+  position:sticky;top:0;z-index:50;background:rgba(7,7,9,.95);
+  backdrop-filter:blur(16px);border-bottom:1px solid var(--border);
+  padding:14px 0;
+}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-badge{
+  font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:.04em;
+  border-left:4px solid var(--red);padding-left:10px;line-height:1;
+}
+.brand-badge span{color:var(--red)}
+.brand small{font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:.16em;color:var(--gray);text-transform:uppercase;display:block;margin-top:2px}
+.top-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  font-family:'Oswald',sans-serif;font-size:13px;font-weight:600;
+  text-transform:uppercase;letter-spacing:.06em;padding:10px 16px;
+  transition:all .2s;clip-path:var(--cut);white-space:nowrap;
+}
+.btn-red{background:var(--red);color:#fff}
+.btn-red:hover{background:var(--red-dark)}
+.btn-outline{border:1px solid rgba(255,255,255,.25);color:#fff;background:rgba(0,0,0,.3)}
+.btn-outline:hover{border-color:var(--red);background:rgba(225,6,0,.12)}
+.btn-sm{padding:7px 12px;font-size:12px}
+.btn-danger{border:1px solid rgba(255,80,80,.4);color:#ff8080;background:rgba(255,60,60,.08)}
+.btn-danger:hover{background:rgba(255,60,60,.2);border-color:#ff5050}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 24px}
+.tab{
+  font-family:'Oswald',sans-serif;font-size:13px;font-weight:600;
+  text-transform:uppercase;letter-spacing:.08em;padding:10px 16px;
+  border:1px solid var(--border);color:var(--gray-light);
+  clip-path:var(--cut);background:rgba(255,255,255,.02);transition:all .2s;
+}
+.tab:hover{border-color:rgba(225,6,0,.5);color:#fff}
+.tab.active{background:var(--red);border-color:var(--red);color:#fff}
+
+.card{
+  background:var(--dark-2);border:1px solid var(--border);padding:20px;
+  margin-bottom:18px;text-align:left;
+}
+.card h2{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:.02em;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.card-head-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.card-head-row h2{margin:0}
+
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.field{display:flex;flex-direction:column;gap:5px;text-align:left}
+.field.full{grid-column:1/-1}
+.field label{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray)}
+.field input,.field select,.field textarea{
+  padding:11px 12px;background:rgba(255,255,255,.04);border:1px solid var(--border);
+  color:#fff;font-size:14px;outline:none;width:100%;
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--red)}
+.field select option{background:#15151a;color:#fff}
+.field textarea{min-height:90px;resize:vertical}
+.checkbox-row{display:flex;align-items:center;gap:8px;padding-top:22px}
+.checkbox-row input{width:18px;height:18px;accent-color:var(--red)}
+.form-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+
+.table-wrap{overflow-x:auto;border:1px solid var(--border);background:#101013}
+table{width:100%;border-collapse:collapse;min-width:680px;text-align:left;font-size:13.5px}
+th{
+  font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--gray);padding:12px 14px;border-bottom:1px solid var(--border);white-space:nowrap;
+}
+td{padding:11px 14px;border-bottom:1px solid var(--border);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(225,6,0,.05)}
+.row-actions{display:flex;gap:6px;flex-wrap:wrap}
+.badge{
+  display:inline-block;padding:2px 7px;font-family:'Oswald',sans-serif;
+  font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+  background:rgba(225,6,0,.2);border:1px solid rgba(225,6,0,.5);color:#ff9a95;
+}
+
+.auth-gate{
+  max-width:560px;margin:80px auto;background:var(--dark-2);
+  border:1px solid var(--border);border-left:4px solid var(--red);padding:28px;text-align:left;
+}
+.auth-gate h1{font-family:'Bebas Neue',sans-serif;font-size:34px;letter-spacing:.02em;margin-bottom:10px}
+.auth-gate p{color:var(--gray-light);font-size:14.5px;line-height:1.6;margin-bottom:16px}
+.auth-gate code{background:rgba(255,255,255,.08);padding:2px 6px;font-size:13px;color:#ffd0cd}
+
+.toast-root{position:fixed;left:16px;right:16px;bottom:20px;z-index:900;display:flex;flex-direction:column;align-items:flex-start;gap:8px;pointer-events:none}
+.toast{background:#141418;border:1px solid var(--border);border-left:4px solid var(--red);padding:12px 16px;font-size:13.5px;color:#fff;box-shadow:0 14px 36px rgba(0,0,0,.7);max-width:420px}
+.toast.success{border-left-color:#6ee787}
+.toast.error{border-left-color:#ff5a5a}
+.hidden{display:none!important}
+.empty{text-align:center;padding:30px;color:var(--gray);font-size:14px}
+.hint{font-size:12px;color:var(--gray);margin-top:6px}
+@media (max-width:640px){
+  .card{padding:14px}
+  .btn{padding:9px 12px;font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container topbar-inner">
+    <div class="brand">
+      <div class="brand-badge">KUB<span>FC</span></div>
+      <div>
+        <strong style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.04em">АДМИН-ПАНЕЛЬ</strong>
+        <small>Управление лигой KFC · Краснодар</small>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span id="adminUser" class="badge hidden"></span>
+      <a href="index.html" class="btn btn-outline btn-sm">← На сайт</a>
+      <button type="button" class="btn btn-outline btn-sm" onclick="loadAll()">Обновить</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Заглушка для не-админов -->
+  <div id="gate" class="auth-gate hidden">
+    <h1>ДОСТУП ЗАКРЫТ</h1>
+    <p id="gateText">Откройте эту страницу внутри Telegram Mini App под аккаунтом администратора.</p>
+    <p class="hint">Ваш Telegram ID должен быть добавлен в таблицу <code>admins</code> базы данных D1.</p>
+    <a href="index.html" class="btn btn-red" style="margin-top:12px">Вернуться в Mini App</a>
+  </div>
+
+  <!-- Сама админка -->
+  <div id="adminApp" class="hidden">
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-tab="fighters">Бойцы</button>
+      <button class="tab" data-tab="events">Турниры</button>
+      <button class="tab" data-tab="bouts">Карды / Бои</button>
+      <button class="tab" data-tab="news">Новости</button>
+      <button class="tab" data-tab="media">Медиа</button>
+      <button class="tab" data-tab="tickets">Билеты</button>
+      <button class="tab" data-tab="orders">Заказы</button>
+    </div>
+
+    <!-- БОЙЦЫ -->
+    <section id="sec-fighters" class="tab-sec">
+      <div class="card">
+        <div class="card-head-row">
+          <h2 id="fighterFormTitle">ДОБАВИТЬ БОЙЦА</h2>
+          <button class="btn btn-outline btn-sm" onclick="resetFighterForm()">Очистить форму</button>
+        </div>
+        <form id="fighterForm">
+          <input type="hidden" id="f_id">
+          <div class="form-grid">
+            <div class="field"><label>Имя и фамилия *</label><input id="f_name" required placeholder="Саидбеков Ибрагим"></div>
+            <div class="field"><label>Прозвище</label><input id="f_nick" placeholder="«Молот»"></div>
+            <div class="field"><label>Короткое имя в карде</label><input id="f_fightLabel" placeholder="САИДБЕКОВ"></div>
+            <div class="field"><label>Дивизион *</label>
+              <select id="f_division">
+                <option value="light">Лёгкий вес</option>
+                <option value="welter">Полусредний вес</option>
+                <option value="middle">Средний вес</option>
+                <option value="lightheavy">Полутяжёлый вес</option>
+                <option value="heavy">Тяжёлый вес</option>
+              </select>
+            </div>
+            <div class="field"><label>Рейтинг (champ / 1..10)</label><input id="f_rank" placeholder="champ или 1"></div>
+            <div class="field"><label>Победы (W)</label><input id="f_w" type="number" value="0"></div>
+            <div class="field"><label>Поражения (L)</label><input id="f_l" type="number" value="0"></div>
+            <div class="field"><label>Ничьи (D)</label><input id="f_d" type="number" value="0"></div>
+            <div class="field"><label>KO/TKO</label><input id="f_ko" type="number" value="0"></div>
+            <div class="field"><label>Сабмишены (SUB)</label><input id="f_sub" type="number" value="0"></div>
+            <div class="field"><label>Решения (DEC)</label><input id="f_dec" type="number" value="0"></div>
+            <div class="field"><label>Возраст</label><input id="f_age" type="number"></div>
+            <div class="field"><label>Рост, см</label><input id="f_height" type="number"></div>
+            <div class="field"><label>Размах, см</label><input id="f_reach" type="number"></div>
+            <div class="field"><label>Стойка</label>
+              <select id="f_stance">
+                <option value="orthodox">Ортодокс</option>
+                <option value="southpaw">Саутпо</option>
+              </select>
+            </div>
+            <div class="field"><label>Команда</label><input id="f_team" placeholder="KFC Team"></div>
+            <div class="field"><label>Город</label><input id="f_city" value="Краснодар"></div>
+            <div class="field"><label>Дебют</label><input id="f_debut" value="2026"></div>
+            <div class="field"><label>Стиль</label><input id="f_style" placeholder="Ударник · Грэпплер"></div>
+            <div class="field full"><label>Фото (путь или URL)</label><input id="f_photo" placeholder="images/ibrahim.jpg"></div>
+            <div class="field full"><label>Био</label><textarea id="f_bio" placeholder="Краткая биография бойца"></textarea></div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-red">Сохранить бойца</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>СПИСОК БОЙЦОВ</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Имя</th><th>Дивизион</th><th>Рейтинг</th><th>Рекорд</th><th>Действия</th></tr></thead>
+            <tbody id="fightersTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ТУРНИРЫ -->
+    <section id="sec-events" class="tab-sec hidden">
+      <div class="card">
+        <div class="card-head-row">
+          <h2 id="eventFormTitle">ДОБАВИТЬ ТУРНИР</h2>
+          <button class="btn btn-outline btn-sm" onclick="resetEventForm()">Очистить форму</button>
+        </div>
+        <form id="eventForm">
+          <input type="hidden" id="e_id">
+          <div class="form-grid">
+            <div class="field"><label>Короткое название</label><input id="e_shortTitle" placeholder="KFC 4"></div>
+            <div class="field full"><label>Название *</label><input id="e_title" required placeholder="KFC 4: Битва в Краснодаре"></div>
+            <div class="field"><label>Подзаголовок</label><input id="e_subtitle" placeholder="Битва в Краснодаре"></div>
+            <div class="field"><label>Дата и время *</label><input id="e_dateISO" type="datetime-local" required></div>
+            <div class="field"><label>Город</label><input id="e_city" value="Краснодар"></div>
+            <div class="field"><label>Арена</label><input id="e_venue" value="ул. Новороссийская 212/2"></div>
+            <div class="field"><label>Адрес</label><input id="e_address" value="Краснодар, ул. Новороссийская, 212/2"></div>
+            <div class="field"><label>Статус</label>
+              <select id="e_status">
+                <option value="upcoming">Предстоящий (upcoming)</option>
+                <option value="past">Завершённый (past)</option>
+              </select>
+            </div>
+            <div class="field"><label>Статус билетов</label><input id="e_ticketStatus" placeholder="Продажа билетов"></div>
+            <div class="field"><label>Главный тег</label><input id="e_mainTag" placeholder="Титульный бой в лёгком весе · 5 раундов"></div>
+            <div class="field full"><label>Описание</label><textarea id="e_desc"></textarea></div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-red">Сохранить турнир</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>СПИСОК ТУРНИРОВ</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Название</th><th>Дата</th><th>Статус</th><th>Действия</th></tr></thead>
+            <tbody id="eventsTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- БОИ / КАРДЫ -->
+    <section id="sec-bouts" class="tab-sec hidden">
+      <div class="card">
+        <h2>ДОБАВИТЬ БОЙ В КАРД</h2>
+        <form id="boutForm">
+          <div class="form-grid">
+            <div class="field"><label>Турнир *</label><select id="b_eventId" required></select></div>
+            <div class="field"><label>Боец A *</label><select id="b_fighterA" required></select></div>
+            <div class="field"><label>Боец B *</label><select id="b_fighterB" required></select></div>
+            <div class="field"><label>Дивизион</label>
+              <select id="b_division">
+                <option value="light">Лёгкий</option>
+                <option value="welter">Полусредний</option>
+                <option value="middle">Средний</option>
+                <option value="lightheavy">Полутяжёлый</option>
+                <option value="heavy">Тяжёлый</option>
+              </select>
+            </div>
+            <div class="field"><label>Раундов</label><input id="b_rounds" type="number" value="3"></div>
+            <div class="field"><label>Часть карда</label>
+              <select id="b_card">
+                <option value="main">Main Card</option>
+                <option value="prelim">Прелимы</option>
+              </select>
+            </div>
+            <div class="field"><label>Тег боя</label><input id="b_tag" placeholder="Главный бой · Титульный"></div>
+            <div class="checkbox-row"><input type="checkbox" id="b_title"><label for="b_title" style="font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-light)">Титульный бой</label></div>
+            <div class="field"><label>Победитель (если завершён)</label><select id="b_winner"><option value="">— нет —</option></select></div>
+            <div class="field"><label>Метод</label><input id="b_method" placeholder="KO/TKO или Сабмишен"></div>
+            <div class="field"><label>Раунд победы</label><input id="b_winRound" type="number"></div>
+            <div class="field"><label>Время победы</label><input id="b_time" placeholder="2:41"></div>
+            <div class="field full"><label>Решение судей (если решение)</label><input id="b_decision" placeholder="30-27, 29-28, 30-27"></div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-red">Добавить бой</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-head-row">
+          <h2>БОИ ПО ТУРНИРАМ</h2>
+          <select id="boutFilterEvent" style="padding:9px 12px;background:#18181e;border:1px solid var(--border);color:#fff"></select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Бой</th><th>Дивизион</th><th>Кард</th><th>Результат</th><th>Действия</th></tr></thead>
+            <tbody id="boutsTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- НОВОСТИ -->
+    <section id="sec-news" class="tab-sec hidden">
+      <div class="card">
+        <div class="card-head-row">
+          <h2 id="newsFormTitle">ДОБАВИТЬ НОВОСТЬ</h2>
+          <button class="btn btn-outline btn-sm" onclick="resetNewsForm()">Очистить форму</button>
+        </div>
+        <form id="newsForm">
+          <input type="hidden" id="n_id">
+          <div class="form-grid">
+            <div class="field"><label>Тег</label><input id="n_tag" value="Турниры" placeholder="Турниры / Бойцы / Лига"></div>
+            <div class="field"><label>Дата</label><input id="n_dateISO" type="datetime-local"></div>
+            <div class="field full"><label>Заголовок *</label><input id="n_title" required></div>
+            <div class="field full"><label>Краткое описание</label><input id="n_excerpt"></div>
+            <div class="field full"><label>Текст новости (каждый абзац с новой строки)</label><textarea id="n_body"></textarea></div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-red">Сохранить новость</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>СПИСОК НОВОСТЕЙ</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Тег</th><th>Заголовок</th><th>Дата</th><th>Действия</th></tr></thead>
+            <tbody id="newsTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- МЕДИА -->
+    <section id="sec-media" class="tab-sec hidden">
+      <div class="card">
+        <div class="card-head-row">
+          <h2 id="mediaFormTitle">ДОБАВИТЬ ВИДЕО</h2>
+          <button class="btn btn-outline btn-sm" onclick="resetMediaForm()">Очистить форму</button>
+        </div>
+        <form id="mediaForm">
+          <input type="hidden" id="m_id">
+          <div class="form-grid">
+            <div class="field full"><label>Название *</label><input id="m_title" required></div>
+            <div class="field"><label>Категория</label><input id="m_category" placeholder="Нокауты / Полные бои / Интервью"></div>
+            <div class="field"><label>Длительность</label><input id="m_duration" placeholder="5:12"></div>
+            <div class="field"><label>Просмотры</label><input id="m_views" type="number" value="0"></div>
+            <div class="field"><label>Дата</label><input id="m_dateISO" type="datetime-local"></div>
+            <div class="field full"><label>Описание</label><textarea id="m_desc"></textarea></div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-red">Сохранить видео</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>СПИСОК ВИДЕО</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Название</th><th>Категория</th><th>Длительность</th><th>Действия</th></tr></thead>
+            <tbody id="mediaTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- БИЛЕТЫ -->
+    <section id="sec-tickets" class="tab-sec hidden">
+      <div class="card">
+        <h2>ДОБАВИТЬ / ИЗМЕНИТЬ КАТЕГОРИЮ БИЛЕТОВ</h2>
+        <form id="ticketForm">
+          <div class="form-grid">
+            <div class="field"><label>ID категории (латиницей) *</label><input id="t_id" required placeholder="fan / standard / vip / octagon"></div>
+            <div class="field"><label>Турнир *</label><select id="t_eventId" required></select></div>
+            <div class="field"><label>Название *</label><input id="t_name" required placeholder="Fan Zone"></div>
+            <div class="field"><label>Цена, ₽ *</label><input id="t_price" type="number" required placeholder="1500"></div>
+            <div class="field"><label>Всего мест *</label><input id="t_qtyTotal" type="number" required value="100"></div>
+            <div class="field"><label>Осталось *</label><input id="t_qtyLeft" type="number" required value="100"></div>
+            <div class="field full"><label>Описание</label><input id="t_desc"></div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-red">Сохранить категорию</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>КАТЕГОРИИ БИЛЕТОВ</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Турнир</th><th>Название</th><th>Цена</th><th>Осталось / Всего</th><th>Действия</th></tr></thead>
+            <tbody id="ticketsTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ЗАКАЗЫ -->
+    <section id="sec-orders" class="tab-sec hidden">
+      <div class="card">
+        <h2>ПОСЛЕДНИЕ ЗАКАЗЫ</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Код</th><th>Турнир</th><th>Клиент</th><th>Сумма</th><th>Статус</th><th>Дата</th></tr></thead>
+            <tbody id="ordersTable"><tr><td colspan="7" class="empty">Заказы появятся здесь после подключения реальной оплаты</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div class="toast-root" id="toastRoot"></div>
+
+<script>
+const API_BASE = 'https://kubfc-bot.arman-muradov123321.workers.dev';
+const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+
+let DATA = { fighters: [], events: [], news: [], media: [], ticket_types: [] };
+let INIT_DATA = '';
+
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function toast(msg, type='info'){
+  const root = document.getElementById('toastRoot');
+  const el = document.createElement('div');
+  el.className = 'toast ' + type;
+  el.textContent = msg;
+  root.appendChild(el);
+  setTimeout(()=>el.remove(), 3200);
+}
+function initTelegram(){
+  if (!tg) return;
+  try {
+    tg.ready(); tg.expand();
+    if (tg.setHeaderColor) tg.setHeaderColor('#070709');
+    if (tg.setBackgroundColor) tg.setBackgroundColor('#070709');
+  } catch(e){}
+  INIT_DATA = (tg && tg.initData) ? tg.initData : (sessionStorage.getItem('kfc_initData') || '');
+}
+function apiFetch(path, opts = {}){
+  const headers = Object.assign({
+    'Content-Type': 'application/json',
+    'X-Telegram-Init-Data': INIT_DATA
+  }, opts.headers || {});
+  return fetch(API_BASE + path, Object.assign({}, opts, { headers, cache: 'no-store' }))
+    .then(async r => {
+      let json = null;
+      try { json = await r.json(); } catch(e){}
+      if (!r.ok) throw new Error((json && json.error) || ('HTTP ' + r.status));
+      return json;
+    });
+}
+
+async function checkAdmin(){
+  try {
+    const res = await apiFetch('/api/admin/me');
+    if (!res.ok) throw new Error(res.error || 'Нет доступа');
+    document.getElementById('gate').classList.add('hidden');
+    document.getElementById('adminApp').classList.remove('hidden');
+    const badge = document.getElementById('adminUser');
+    badge.textContent = 'ADMIN: ' + (res.user.username ? '@' + res.user.username : res.user.id);
+    badge.classList.remove('hidden');
+  } catch (err) {
+    document.getElementById('gate').classList.remove('hidden');
+    document.getElementById('gateText').textContent = 'Доступ только для администратора из Telegram. Причина: ' + err.message;
+  }
+}
+
+async function loadAll(){
+  try {
+    const res = await fetch(API_BASE + '/api/content', { cache: 'no-store' });
+    const data = await res.json();
+    DATA = {
+      fighters: data.fighters || [],
+      events: data.events || [],
+      news: data.news || [],
+      media: data.media || [],
+      ticket_types: data.ticket_types || []
+    };
+    renderFighters();
+    renderEvents();
+    renderBouts();
+    renderNews();
+    renderMedia();
+    renderTickets();
+    fillSelects();
+  } catch (err) {
+    toast('Ошибка загрузки данных: ' + err.message, 'error');
+  }
+}
+
+/* ---------- РЕНДЕР ТАБЛИЦ ---------- */
+function renderFighters(){
+  const tb = document.getElementById('fightersTable');
+  if (!DATA.fighters.length) { tb.innerHTML = '<tr><td colspan="6" class="empty">Нет бойцов</td></tr>'; return; }
+  tb.innerHTML = DATA.fighters.map(f => `<tr>
+    <td>${f.id}</td>
+    <td><strong>${esc(f.name)}</strong><br><span style="color:var(--gray);font-size:12px">${esc(f.nick||'')}</span></td>
+    <td>${esc(f.division)}</td>
+    <td>${esc(f.rank)}</td>
+    <td>${f.record.w}-${f.record.l}-${f.record.d}</td>
+    <td><div class="row-actions">
+      <button class="btn btn-outline btn-sm" onclick="editFighter(${f.id})">Изменить</button>
+      <button class="btn btn-danger btn-sm" onclick="deleteEntity('fighters', ${f.id}, 'бойца')">Удалить</button>
+    </div></td>
+  </tr>`).join('');
+}
+
+function renderEvents(){
+  const tb = document.getElementById('eventsTable');
+  if (!DATA.events.length) { tb.innerHTML = '<tr><td colspan="5" class="empty">Нет турниров</td></tr>'; return; }
+  tb.innerHTML = DATA.events.map(e => `<tr>
+    <td>${e.id}</td>
+    <td><strong>${esc(e.title)}</strong></td>
+    <td>${esc(e.dateISO ? e.dateISO.slice(0,16).replace('T',' ') : '')}</td>
+    <td>${esc(e.status)}</td>
+    <td><div class="row-actions">
+      <button class="btn btn-outline btn-sm" onclick="editEvent(${e.id})">Изменить</button>
+      <button class="btn btn-danger btn-sm" onclick="deleteEntity('events', ${e.id}, 'турнир')">Удалить</button>
+    </div></td>
+  </tr>`).join('');
+}
+
+function renderBouts(){
+  const sel = document.getElementById('boutFilterEvent');
+  const evId = Number(sel.value || (DATA.events[0] && DATA.events[0].id));
+  const ev = DATA.events.find(e => e.id === evId);
+  const tb = document.getElementById('boutsTable');
+  if (!ev || !ev.bouts || !ev.bouts.length) { tb.innerHTML = '<tr><td colspan="6" class="empty">В этом турнире пока нет боёв</td></tr>'; return; }
+  const getName = id => (DATA.fighters.find(f => f.id === id) || {}).name || ('#' + id);
+  tb.innerHTML = ev.bouts.map(b => `<tr>
+    <td>${b.id || '—'}</td>
+    <td><strong>${esc(getName(b.a))}</strong> vs <strong>${esc(getName(b.b))}</strong></td>
+    <td>${esc(b.division)}</td>
+    <td>${esc(b.card)}${b.title ? ' · Титульный' : ''}</td>
+    <td>${b.result ? `${esc(getName(b.result.winner))} (${esc(b.result.method)})` : '—'}</td>
+    <td><button class="btn btn-danger btn-sm" onclick="deleteEntity('bouts', ${b.id}, 'бой')">Удалить</button></td>
+  </tr>`).join('');
+}
+
+function renderNews(){
+  const tb = document.getElementById('newsTable');
+  if (!DATA.news.length) { tb.innerHTML = '<tr><td colspan="5" class="empty">Нет новостей</td></tr>'; return; }
+  tb.innerHTML = DATA.news.map(n => `<tr>
+    <td>${n.id}</td>
+    <td>${esc(n.tag)}</td>
+    <td><strong>${esc(n.title)}</strong></td>
+    <td>${esc(n.dateISO ? n.dateISO.slice(0,10) : '')}</td>
+    <td><div class="row-actions">
+      <button class="btn btn-outline btn-sm" onclick="editNews(${n.id})">Изменить</button>
+      <button class="btn btn-danger btn-sm" onclick="deleteEntity('news', ${n.id}, 'новость')">Удалить</button>
+    </div></td>
+  </tr>`).join('');
+}
+
+function renderMedia(){
+  const tb = document.getElementById('mediaTable');
+  if (!DATA.media.length) { tb.innerHTML = '<tr><td colspan="5" class="empty">Нет медиа</td></tr>'; return; }
+  tb.innerHTML = DATA.media.map(m => `<tr>
+    <td>${m.id}</td>
+    <td><strong>${esc(m.title)}</strong></td>
+    <td>${esc(m.category)}</td>
+    <td>${esc(m.duration)}</td>
+    <td><div class="row-actions">
+      <button class="btn btn-outline btn-sm" onclick="editMedia(${m.id})">Изменить</button>
+      <button class="btn btn-danger btn-sm" onclick="deleteEntity('media', ${m.id}, 'видео')">Удалить</button>
+    </div></td>
+  </tr>`).join('');
+}
+
+function renderTickets(){
+  const tb = document.getElementById('ticketsTable');
+  if (!DATA.ticket_types.length) { tb.innerHTML = '<tr><td colspan="6" class="empty">Нет категорий билетов</td></tr>'; return; }
+  tb.innerHTML = DATA.ticket_types.map(t => `<tr>
+    <td>${esc(t.id)}</td>
+    <td>KFC ${t.eventId}</td>
+    <td><strong>${esc(t.name)}</strong></td>
+    <td>${t.price} ₽</td>
+    <td>${t.qtyLeft ?? '—'}</td>
+    <td><div class="row-actions">
+      <button class="btn btn-outline btn-sm" onclick="editTicket('${esc(t.id)}')">Изменить</button>
+      <button class="btn btn-danger btn-sm" onclick="deleteEntity('ticket-types', '${esc(t.id)}', 'категорию')">Удалить</button>
+    </div></td>
+  </tr>`).join('');
+}
+
+function fillSelects(){
+  const evOpts = DATA.events.map(e => `<option value="${e.id}">KFC ${e.id} — ${esc(e.shortTitle || e.title)}</option>`).join('');
+  const bEv = document.getElementById('b_eventId');
+  const bFilter = document.getElementById('boutFilterEvent');
+  const tEv = document.getElementById('t_eventId');
+  if (bEv) bEv.innerHTML = evOpts;
+  if (tEv) tEv.innerHTML = evOpts;
+  if (bFilter && !bFilter.innerHTML) {
+    bFilter.innerHTML = evOpts;
+    bFilter.onchange = renderBouts;
+  }
+  const fOpts = DATA.fighters.map(f => `<option value="${f.id}">${esc(f.name)} (${esc(f.division)})</option>`).join('');
+  const bA = document.getElementById('b_fighterA');
+  const bB = document.getElementById('b_fighterB');
+  const bW = document.getElementById('b_winner');
+  if (bA) bA.innerHTML = fOpts;
+  if (bB) bB.innerHTML = fOpts;
+  if (bW) bW.innerHTML = '<option value="">— нет —</option>' + fOpts;
+}
+
+/* ---------- ДЕЙСТВИЯ CRUD ---------- */
+async function deleteEntity(entity, id, label){
+  if (!confirm(`Точно удалить ${label} (ID ${id})?`)) return;
+  try {
+    await apiFetch(`/api/admin/${entity}?id=${encodeURIComponent(id)}`, { method: 'DELETE' });
+    toast('Удалено', 'success');
+    await loadAll();
+  } catch (err) {
+    toast('Ошибка удаления: ' + err.message, 'error');
+  }
+}
+
+/* --- БОЙЦЫ --- */
+function editFighter(id){
+  const f = DATA.fighters.find(x => x.id === id);
+  if (!f) return;
+  document.getElementById('f_id').value = f.id;
+  document.getElementById('f_name').value = f.name || '';
+  document.getElementById('f_nick').value = f.nick || '';
+  document.getElementById('f_fightLabel').value = f.fightLabel || '';
+  document.getElementById('f_division').value = f.division || 'light';
+  document.getElementById('f_rank').value = f.rank || '';
+  document.getElementById('f_w').value = f.record.w;
+  document.getElementById('f_l').value = f.record.l;
+  document.getElementById('f_d').value = f.record.d;
+  document.getElementById('f_ko').value = f.ko || 0;
+  document.getElementById('f_sub').value = f.sub || 0;
+  document.getElementById('f_dec').value = f.dec || 0;
+  document.getElementById('f_age').value = f.age || '';
+  document.getElementById('f_height').value = f.height || '';
+  document.getElementById('f_reach').value = f.reach || '';
+  document.getElementById('f_stance').value = f.stance || 'orthodox';
+  document.getElementById('f_team').value = f.team || '';
+  document.getElementById('f_city').value = f.city || 'Краснодар';
+  document.getElementById('f_debut').value = f.debut || '2026';
+  document.getElementById('f_style').value = f.style || '';
+  document.getElementById('f_photo').value = f.photo || '';
+  document.getElementById('f_bio').value = f.bio || '';
+  document.getElementById('fighterFormTitle').textContent = 'РЕДАКТИРОВАТЬ БОЙЦА #' + f.id;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function resetFighterForm(){
+  document.getElementById('fighterForm').reset();
+  document.getElementById('f_id').value = '';
+  document.getElementById('fighterFormTitle').textContent = 'ДОБАВИТЬ БОЙЦА';
+}
+document.getElementById('fighterForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const id = document.getElementById('f_id').value;
+  const payload = {
+    name: document.getElementById('f_name').value.trim(),
+    nick: document.getElementById('f_nick').value.trim(),
+    fightLabel: document.getElementById('f_fightLabel').value.trim(),
+    division: document.getElementById('f_division').value,
+    rank: document.getElementById('f_rank').value.trim(),
+    w: Number(document.getElementById('f_w').value || 0),
+    l: Number(document.getElementById('f_l').value || 0),
+    d: Number(document.getElementById('f_d').value || 0),
+    ko: Number(document.getElementById('f_ko').value || 0),
+    sub: Number(document.getElementById('f_sub').value || 0),
+    dec: Number(document.getElementById('f_dec').value || 0),
+    age: document.getElementById('f_age').value ? Number(document.getElementById('f_age').value) : null,
+    height: document.getElementById('f_height').value ? Number(document.getElementById('f_height').value) : null,
+    reach: document.getElementById('f_reach').value ? Number(document.getElementById('f_reach').value) : null,
+    stance: document.getElementById('f_stance').value,
+    team: document.getElementById('f_team').value.trim(),
+    city: document.getElementById('f_city').value.trim(),
+    debut: document.getElementById('f_debut').value.trim(),
+    style: document.getElementById('f_style').value.trim(),
+    photo: document.getElementById('f_photo').value.trim(),
+    bio: document.getElementById('f_bio').value.trim()
+  };
+  if (id) payload.id = Number(id);
+  try {
+    await apiFetch('/api/admin/fighters', { method: 'POST', body: JSON.stringify(payload) });
+    toast('Боец сохранён', 'success');
+    resetFighterForm();
+    await loadAll();
+  } catch (err) {
+    toast('Ошибка: ' + err.message, 'error');
+  }
+});
+
+/* --- ТУРНИРЫ --- */
+function editEvent(id){
+  const e = DATA.events.find(x => x.id === id);
+  if (!e) return;
+  document.getElementById('e_id').value = e.id;
+  document.getElementById('e_shortTitle').value = e.shortTitle || '';
+  document.getElementById('e_title').value = e.title || '';
+  document.getElementById('e_subtitle').value = e.subtitle || '';
+  document.getElementById('e_dateISO').value = e.dateISO ? e.dateISO.slice(0,16) : '';
+  document.getElementById('e_city').value = e.city || 'Краснодар';
+  document.getElementById('e_venue').value = e.venue || '';
+  document.getElementById('e_address').value = e.address || '';
+  document.getElementById('e_status').value = e.status || 'upcoming';
+  document.getElementById('e_ticketStatus').value = e.ticketStatus || '';
+  document.getElementById('e_mainTag').value = e.mainTag || '';
+  document.getElementById('e_desc').value = e.desc || '';
+  document.getElementById('eventFormTitle').textContent = 'РЕДАКТИРОВАТЬ ТУРНИР #' + e.id;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function resetEventForm(){
+  document.getElementById('eventForm').reset();
+  document.getElementById('e_id').value = '';
+  document.getElementById('eventFormTitle').textContent = 'ДОБАВИТЬ ТУРНИР';
+}
+document.getElementById('eventForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const id = document.getElementById('e_id').value;
+  const payload = {
+    shortTitle: document.getElementById('e_shortTitle').value.trim(),
+    title: document.getElementById('e_title').value.trim(),
+    subtitle: document.getElementById('e_subtitle').value.trim(),
+    dateISO: document.getElementById('e_dateISO').value,
+    city: document.getElementById('e_city').value.trim(),
+    venue: document.getElementById('e_venue').value.trim(),
+    address: document.getElementById('e_address').value.trim(),
+    status: document.getElementById('e_status').value,
+    ticketStatus: document.getElementById('e_ticketStatus').value.trim(),
+    mainTag: document.getElementById('e_mainTag').value.trim(),
+    desc: document.getElementById('e_desc').value.trim()
+  };
+  if (id) payload.id = Number(id);
+  try {
+    await apiFetch('/api/admin/events', { method: 'POST', body: JSON.stringify(payload) });
+    toast('Турнир сохранён', 'success');
+    resetEventForm();
+    await loadAll();
+  } catch (err) {
+    toast('Ошибка: ' + err.message, 'error');
+  }
+});
+
+/* --- БОИ --- */
+document.getElementById('boutForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const payload = {
+    eventId: Number(document.getElementById('b_eventId').value),
+    fighterA: Number(document.getElementById('b_fighterA').value),
+    fighterB: Number(document.getElementById('b_fighterB').value),
+    division: document.getElementById('b_division').value,
+    rounds: Number(document.getElementById('b_rounds').value || 3),
+    card: document.getElementById('b_card').value,
+    tag: document.getElementById('b_tag').value.trim(),
+    title: document.getElementById('b_title').checked,
+    winner: document.getElementById('b_winner').value ? Number(document.getElementById('b_winner').value) : null,
+    method: document.getElementById('b_method').value.trim() || null,
+    round: document.getElementById('b_winRound').value ? Number(document.getElementById('b_winRound').value) : null,
+    time: document.getElementById('b_time').value.trim() || null,
+    decision: document.getElementById('b_decision').value.trim() || null
+  };
+  try {
+    await apiFetch('/api/admin/bouts', { method: 'POST', body: JSON.stringify(payload) });
+    toast('Бой добавлен', 'success');
+    await loadAll();
+  } catch (err) {
+    toast('Ошибка: ' + err.message, 'error');
+  }
+});
+
+/* --- НОВОСТИ --- */
+function editNews(id){
+  const n = DATA.news.find(x => x.id === id);
+  if (!n) return;
+  document.getElementById('n_id').value = n.id;
+  document.getElementById('n_tag').value = n.tag || '';
+  document.getElementById('n_dateISO').value = n.dateISO ? n.dateISO.slice(0,16) : '';
+  document.getElementById('n_title').value = n.title || '';
+  document.getElementById('n_excerpt').value = n.excerpt || '';
+  document.getElementById('n_body').value = (n.body || []).join('\n');
+  document.getElementById('newsFormTitle').textContent = 'РЕДАКТИРОВАТЬ НОВОСТЬ #' + n.id;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function resetNewsForm(){
+  document.getElementById('newsForm').reset();
+  document.getElementById('n_id').value = '';
+  document.getElementById('newsFormTitle').textContent = 'ДОБАВИТЬ НОВОСТЬ';
+}
+document.getElementById('newsForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const id = document.getElementById('n_id').value;
+  const payload = {
+    tag: document.getElementById('n_tag').value.trim(),
+    dateISO: document.getElementById('n_dateISO').value || new Date().toISOString(),
+    title: document.getElementById('n_title').value.trim(),
+    excerpt: document.getElementById('n_excerpt').value.trim(),
+    body: document.getElementById('n_body').value
+  };
+  if (id) payload.id = Number(id);
+  try {
+    await apiFetch('/api/admin/news', { method: 'POST', body: JSON.stringify(payload) });
+    toast('Новость сохранена', 'success');
+    resetNewsForm();
+    await loadAll();
+  } catch (err) {
+    toast('Ошибка: ' + err.message, 'error');
+  }
+});
+
+/* --- МЕДИА --- */
+function editMedia(id){
+  const m = DATA.media.find(x => x.id === id);
+  if (!m) return;
+  document.getElementById('m_id').value = m.id;
+  document.getElementById('m_title').value = m.title || '';
+  document.getElementById('m_category').value = m.category || '';
+  document.getElementById('m_duration').value = m.duration || '';
+  document.getElementById('m_views').value = m.views || 0;
+  document.getElementById('m_dateISO').value = m.dateISO ? m.dateISO.slice(0,16) : '';
+  document.getElementById('m_desc').value = m.desc || '';
+  document.getElementById('mediaFormTitle').textContent = 'РЕДАКТИРОВАТЬ ВИДЕО #' + m.id;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function resetMediaForm(){
+  document.getElementById('mediaForm').reset();
+  document.getElementById('m_id').value = '';
+  document.getElementById('mediaFormTitle').textContent = 'ДОБАВИТЬ ВИДЕО';
+}
+document.getElementById('mediaForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const id = document.getElementById('m_id').value;
+  const payload = {
+    title: document.getElementById('m_title').value.trim(),
+    category: document.getElementById('m_category').value.trim(),
+    duration: document.getElementById('m_duration').value.trim() || '0:00',
+    views: Number(document.getElementById('m_views').value || 0),
+    dateISO: document.getElementById('m_dateISO').value || new Date().toISOString(),
+    desc: document.getElementById('m_desc').value.trim()
+  };
+  if (id) payload.id = Number(id);
+  try {
+    await apiFetch('/api/admin/media', { method: 'POST', body: JSON.stringify(payload) });
+    toast('Видео сохранено', 'success');
+    resetMediaForm();
+    await loadAll();
+  } catch (err) {
+    toast('Ошибка: ' + err.message, 'error');
+  }
+});
+
+/* --- БИЛЕТЫ --- */
+function editTicket(id){
+  const t = DATA.ticket_types.find(x => x.id === id);
+  if (!t) return;
+  document.getElementById('t_id').value = t.id;
+  document.getElementById('t_eventId').value = t.eventId;
+  document.getElementById('t_name').value = t.name;
+  document.getElementById('t_price').value = t.price;
+  document.getElementById('t_qtyTotal').value = t.qtyTotal ?? t.qtyLeft ?? 0;
+  document.getElementById('t_qtyLeft').value = t.qtyLeft ?? 0;
+  document.getElementById('t_desc').value = t.desc || '';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.getElementById('ticketForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const payload = {
+    id: document.getElementById('t_id').value.trim(),
+    eventId: Number(document.getElementById('t_eventId').value),
+    name: document.getElementById('t_name').value.trim(),
+    price: Number(document.getElementById('t_price').value),
+    qtyTotal: Number(document.getElementById('t_qtyTotal').value),
+    qtyLeft: Number(document.getElementById('t_qtyLeft').value),
+    desc: document.getElementById('t_desc').value.trim()
+  };
+  try {
+    await apiFetch('/api/admin/ticket-types', { method: 'POST', body: JSON.stringify(payload) });
+    toast('Категория билетов сохранена', 'success');
+    await loadAll();
+  } catch (err) {
+    toast('Ошибка: ' + err.message, 'error');
+  }
+});
+
+/* --- ВКЛАДКИ --- */
+document.getElementById('tabs').addEventListener('click', (e) => {
+  const btn = e.target.closest('.tab');
+  if (!btn) return;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.tab-sec').forEach(s => s.classList.add('hidden'));
+  const sec = document.getElementById('sec-' + btn.dataset.tab);
+  if (sec) sec.classList.remove('hidden');
+});
+
+/* --- СТАРТ --- */
+(async function init(){
+  initTelegram();
+  await checkAdmin();
+  await loadAll();
+  try {
+    const ordersRes = await apiFetch('/api/admin/orders');
+    if (ordersRes.ok && ordersRes.orders && ordersRes.orders.length) {
+      document.getElementById('ordersTable').innerHTML = ordersRes.orders.map(o => `<tr>
+        <td>${esc(o.id)}</td>
+        <td>${esc(o.code || '')}</td>
+        <td>KFC ${o.event_id}</td>
+        <td>${esc(o.customer_name || '')}<br><span style="color:var(--gray);font-size:12px">${esc(o.customer_phone || '')}</span></td>
+        <td>${o.total} ₽</td>
+        <td>${esc(o.status || '')}</td>
+        <td>${esc((o.created_at || '').slice(0,16).replace('T',' '))}</td>
+      </tr>`).join('');
+    }
+  } catch(e){}
+})();
+</script>
+</body>
+</html>
